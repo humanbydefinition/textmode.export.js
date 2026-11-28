@@ -366,6 +366,11 @@ describe('JSONExporter', () => {
 		[LayerBlendMode.COLOR_BURN, 'colorBurn'],
 		[LayerBlendMode.DIFFERENCE, 'difference'],
 		[LayerBlendMode.EXCLUSION, 'exclusion'],
+		[LayerBlendMode.HSL_HUE, 'hslHue'],
+		[LayerBlendMode.HSL_SATURATION, 'hslSaturation'],
+		[LayerBlendMode.HSL_COLOR, 'hslColor'],
+		[LayerBlendMode.HSL_LUMINOSITY, 'hslLuminosity'],
+		[LayerBlendMode.DIVIDE, 'divide'],
 	] as const)('serializes LayerBlendMode.%s as %s', (mode, expectedName) => {
 		const exporter = new JSONExporter();
 		const document = expectLayerStackDocument(
