@@ -153,6 +153,28 @@ describe('SVGExporter', () => {
 		expect(svg).toContain('<rect');
 	});
 
+	it('preserves distinct glyph colors and alpha as SVG-compatible paint attributes', () => {
+		const t = createTextmodifierMock();
+		const framebuffer = t.layers.base.drawFramebuffer!;
+		const originalRead = framebuffer.readPixels;
+		vi.spyOn(framebuffer, 'readPixels').mockImplementation((attachment) =>
+			attachment === 1 ? Uint8Array.from([255, 0, 0, 128, 0, 255, 0, 0]) : originalRead(attachment)
+		);
+		const svg = new SVGExporter().$generateSVG(t);
+		const document = new DOMParser().parseFromString(svg, 'image/svg+xml');
+		const paths = Array.from(document.querySelectorAll('path'));
+		const rects = Array.from(document.querySelectorAll('rect'));
+		expect(paths.map((path) => [path.getAttribute('fill'), path.getAttribute('fill-opacity')])).toEqual([
+			['#ff0000', String(128 / 255)],
+			['#00ff00', '0'],
+		]);
+		expect(rects.map((rect) => [rect.getAttribute('fill'), rect.getAttribute('fill-opacity')])).toEqual([
+			['#000000', '1'],
+			['#0000ff', String(128 / 255)],
+		]);
+		expect(svg).not.toContain('rgba(');
+	});
+
 	it('exports a selected layer background without painting its cleared cells twice', () => {
 		const t = createTextmodifierMock();
 		Object.defineProperty(t.layers.base, 'background', {
@@ -168,9 +190,9 @@ describe('SVGExporter', () => {
 		});
 		const exporter = new SVGExporter();
 		const svg = exporter.$generateSVG(t, { background: 'layer' });
-		expect(svg).toContain('<rect width="16" height="16" fill="rgba(8,12,28,0.5019607843137255)"/>');
+		expect(svg).toContain('<rect width="16" height="16" fill="#080c1c" fill-opacity="0.5019607843137255"/>');
 		expect(svg).not.toContain('<rect x="0" y="0"');
-		expect(svg).toContain('fill="rgba(200,100,50,0.5019607843137255)"');
+		expect(svg).toContain('fill="#c86432" fill-opacity="0.5019607843137255"');
 		expect(svg.indexOf('<rect width=')).toBeLessThan(svg.indexOf('<path'));
 		const noCells = exporter.$generateSVG(t, { background: 'layer', includeBackgroundRectangles: false });
 		expect(noCells.match(/<rect/g) ?? []).toHaveLength(1);
@@ -180,7 +202,7 @@ describe('SVGExporter', () => {
 			configurable: true,
 		});
 		expect(exporter.$generateSVG(t, { background: 'layer' })).toContain(
-			'<rect x="0" y="0" width="8" height="16" fill="rgba(8,12,28,0.5019607843137255)"/>'
+			'<rect x="0" y="0" width="8" height="16" fill="#080c1c" fill-opacity="0.5019607843137255"/>'
 		);
 	});
 
@@ -196,7 +218,7 @@ describe('SVGExporter', () => {
 		});
 		const exporter = new SVGExporter();
 		expect(exporter.$generateSVG(t, { background: 'layer', layer: t.testLayer })).toContain(
-			'fill="rgba(100,40,20,1)"'
+			'fill="#642814" fill-opacity="1"'
 		);
 		Object.defineProperty(t.testLayer, 'background', { value: null, configurable: true });
 		expect(exporter.$generateSVG(t, { background: 'layer', layer: t.testLayer })).not.toContain('<rect width="16"');
@@ -214,7 +236,7 @@ describe('SVGExporter', () => {
 			import('./types').SVGExportOptions['background']
 		>;
 		expect(exporter.$generateSVG(t, { background })).toContain(
-			'<rect width="16" height="16" fill="rgba(10,20,30,1)"/>'
+			'<rect width="16" height="16" fill="#0a141e" fill-opacity="1"/>'
 		);
 	});
 
@@ -228,12 +250,34 @@ describe('SVGExporter', () => {
 
 	it('switches to stroke mode when configured', () => {
 		const exporter = new SVGExporter();
-		const svg = exporter.$generateSVG(createTextmodifierMock(), {
+		const t = createTextmodifierMock();
+		const framebuffer = t.layers.base.drawFramebuffer!;
+		const originalRead = framebuffer.readPixels;
+		vi.spyOn(framebuffer, 'readPixels').mockImplementation((attachment) =>
+			attachment === 1 ? Uint8Array.from([255, 0, 0, 128, 0, 255, 0, 255]) : originalRead(attachment)
+		);
+		const svg = exporter.$generateSVG(t, {
 			drawMode: 'stroke',
 			strokeWidth: 2.5,
 		});
 		expect(svg).toContain('stroke-width="2.5"');
 		expect(svg).toContain('fill="none"');
+		const document = new DOMParser().parseFromString(svg, 'image/svg+xml');
+		expect(Array.from(document.querySelectorAll('path')).map((path) => path.getAttribute('stroke'))).toEqual([
+			'#ff0000',
+			'#00ff00',
+		]);
+		expect(document.querySelector('rect[stroke="#0000ff"]')?.getAttribute('stroke-opacity')).toBe(
+			String(128 / 255)
+		);
+		expect(document.querySelector('path')?.getAttribute('stroke-opacity')).toBe(String(128 / 255));
+	});
+
+	it('rejects invalid explicit background channels before inserting them into SVG', () => {
+		const background = { r: '1" onload="alert(1)', g: 0, b: 0, a: 255 } as unknown as NonNullable<
+			import('./types').SVGExportOptions['background']
+		>;
+		expect(() => new SVGExporter().$generateSVG(createTextmodifierMock(), { background })).toThrow(TypeError);
 	});
 
 	it('generates SVG from a selected user layer', () => {
