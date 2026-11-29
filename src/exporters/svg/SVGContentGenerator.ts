@@ -4,6 +4,15 @@ import type { TextmodeGrid } from 'textmode.js';
 import type { GlyphData, TextmodeFont } from 'textmode.js';
 import { resolveGlyphByEncodedValue } from '../base';
 
+function paintAttributes(color: RGBA, kind: 'fill' | 'stroke'): string {
+	const { r, g, b, a } = color;
+	if (![r, g, b, a].every((channel) => Number.isInteger(channel) && channel >= 0 && channel <= 255)) {
+		throw new TypeError('[textmode-export] SVG colors must have integer RGBA channels from 0 to 255.');
+	}
+	const hex = [r, g, b].map((channel) => channel.toString(16).padStart(2, '0')).join('');
+	return `${kind}="#${hex}" ${kind}-opacity="${a / 255}"`;
+}
+
 /**
  * Generates SVG content and markup from processed cell data.
  * This class handles the creation of SVG elements, groups, and styling.
@@ -82,12 +91,11 @@ export class SVGContentGenerator {
 		if (!options.includeBackgroundRectangles || cellData.secondaryColor.a === 0) return '';
 
 		const { position } = cellData;
-		const { r, g, b, a } = cellData.secondaryColor;
-		const color = `rgba(${r},${g},${b},${a / 255})`;
+		const paint = paintAttributes(cellData.secondaryColor, options.drawMode === 'stroke' ? 'stroke' : 'fill');
 
 		return options.drawMode === 'stroke'
-			? `<rect x="${position.cellX}" y="${position.cellY}" width="${gridInfo.cellWidth}" height="${gridInfo.cellHeight}" stroke="${color}" fill="none" stroke-width="${options.strokeWidth}"/>`
-			: `<rect x="${position.cellX}" y="${position.cellY}" width="${gridInfo.cellWidth}" height="${gridInfo.cellHeight}" fill="${color}"/>`;
+			? `<rect x="${position.cellX}" y="${position.cellY}" width="${gridInfo.cellWidth}" height="${gridInfo.cellHeight}" ${paint} fill="none" stroke-width="${options.strokeWidth}"/>`
+			: `<rect x="${position.cellX}" y="${position.cellY}" width="${gridInfo.cellWidth}" height="${gridInfo.cellHeight}" ${paint}/>`;
 	}
 
 	/**
@@ -121,12 +129,11 @@ export class SVGContentGenerator {
 
 		if (!pathData) return '';
 
-		const { r, g, b, a } = cellData.primaryColor;
-		const color = `rgba(${r},${g},${b},${a / 255})`;
+		const paint = paintAttributes(cellData.primaryColor, options.drawMode === 'stroke' ? 'stroke' : 'fill');
 
 		return options.drawMode === 'stroke'
-			? `<path d="${pathData}" stroke="${color}" stroke-width="${options.strokeWidth}" fill="none"/>`
-			: `<path d="${pathData}" fill="${color}"/>`;
+			? `<path d="${pathData}" ${paint} stroke-width="${options.strokeWidth}" fill="none"/>`
+			: `<path d="${pathData}" ${paint}/>`;
 	}
 
 	/**
@@ -180,8 +187,7 @@ export class SVGContentGenerator {
 	): string {
 		const parts = [this.$generateSVGHeader(grid), '<g id="ascii-cells">'];
 		if (background && background.a > 0) {
-			const { r, g, b, a } = background;
-			parts.push(`<rect width="${grid.width}" height="${grid.height}" fill="rgba(${r},${g},${b},${a / 255})"/>`);
+			parts.push(`<rect width="${grid.width}" height="${grid.height}" ${paintAttributes(background, 'fill')}/>`);
 		}
 
 		// Add each cell
