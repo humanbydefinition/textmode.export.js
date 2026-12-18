@@ -426,7 +426,7 @@ export interface TextmodeExportAPI {
 	 * ```ts
 	 * const layer = t.toJSON({ target: 'selected', layer: t.layers.base, colorMode: 'hex', includeMetadata: true });
 	 * const stack = t.toJSON(); // The full layer stack is the default.
-	 * console.log(layer.frames[0].layers[0].grid, stack.formatVersion); // 4.0.0
+	 * console.log(layer.frames[0].layers[0].grid, stack.formatVersion); // 4.1.0
 	 * ```
 	 *
 	 * @see {@link https://code.textmode.art/api/textmode.export.js/interfaces/TextmodeExportAPI#tojson | TextmodeExportAPI.toJSON API reference}

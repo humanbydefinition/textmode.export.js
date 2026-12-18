@@ -10,6 +10,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { LayerBlendMode, type Textmodifier, type TextmodeLayer } from 'textmode.js';
 import { decodeTextmodeDocument } from '@textmode/document';
 import { getFontReference } from './font-reference';
+import { getGlyphSourceReference, getTilesetReference, isTilesetAtlas } from './tileset-reference';
 import { JSONExporter } from './JSONExporter';
 import type { TextmodeDocumentJSON } from '@textmode/document';
 
@@ -159,7 +160,7 @@ describe('JSONExporter', () => {
 
 		expect(document).not.toHaveProperty('$schema');
 		expect(document.format).toBe('textmode.document');
-		expect(document.formatVersion).toBe('4.0.0');
+		expect(document.formatVersion).toBe('4.1.0');
 		expect(document).not.toHaveProperty('target');
 		expect(document.frames[0].layers).toHaveLength(2);
 		expect(document.frames[0].layers[0].grid).toEqual({
@@ -296,7 +297,7 @@ describe('JSONExporter', () => {
 
 		expect(document).not.toHaveProperty('$schema');
 		expect(document.format).toBe('textmode.document');
-		expect(document.formatVersion).toBe('4.0.0');
+		expect(document.formatVersion).toBe('4.1.0');
 		expect(document).not.toHaveProperty('target');
 		expect(document.metadata).toBeUndefined();
 		expect(document).not.toHaveProperty('canvas');
@@ -375,7 +376,7 @@ describe('JSONExporter', () => {
 			})
 		);
 
-		expect(document.formatVersion).toBe('4.0.0');
+		expect(document.formatVersion).toBe('4.1.0');
 		expect(document.frames[0].layers[1].blendMode).toBe(expectedName);
 	});
 
@@ -466,7 +467,7 @@ describe('JSONExporter', () => {
 		expect(blob.type).toBe('application/json;charset=utf-8');
 		const text = await readBlobAsText(blob);
 		expect(text).toContain('"format":"textmode.document"');
-		expect(text).toContain('"formatVersion":"4.0.0"');
+		expect(text).toContain('"formatVersion":"4.1.0"');
 		expect(text).not.toContain('"target"');
 		expect(text).not.toContain('$schema');
 		expect(text).not.toContain('schemas');
@@ -524,7 +525,7 @@ const serializationBaseline: Record<string, string> = {
 		'afc4ab68439465c4b1b43ea7add49a515d5610ebe92352729242c3980345fc4a',
 };
 const schema = JSON.parse(
-	readFileSync(fileURLToPath(import.meta.resolve('@textmode/document/schema/4.0')), 'utf8')
+	readFileSync(fileURLToPath(import.meta.resolve('@textmode/document/schema/4.1')), 'utf8')
 ) as object;
 const schemaValidator = new Ajv2020({ validateFormats: true });
 addFormats(schemaValidator, { mode: 'full' });
@@ -544,7 +545,7 @@ describe('extracted protocol compatibility', () => {
 			new Date('2026-09-21T12:00:00.000Z')
 		);
 		const compatibility = JSON.parse(json);
-		expect(compatibility.formatVersion).toBe('4.0.0');
+		expect(compatibility.formatVersion).toBe('4.1.0');
 		const frame = compatibility.frames[0];
 		delete compatibility.frames;
 		compatibility.layers = frame.layers;
@@ -587,6 +588,115 @@ describe('automatic font references', () => {
 		});
 		expect(doc).not.toHaveProperty('metadata');
 		expect(doc.frames[0].layers.every((layer) => layer.font?.id)).toBe(true);
+	});
+});
+
+describe('tileset references and JSON export', () => {
+	function createTilesetMock(name = 'MiniTiles') {
+		// 2 tiles of 2x1 pixels: tile 0 (' ') = white+black, tile 1 ('!') = red+green
+		const tilePixels = Uint8Array.from([255, 255, 255, 255, 0, 0, 0, 255, 255, 0, 0, 255, 0, 255, 0, 255]);
+		const copyTilePixels = vi.fn(() => tilePixels.slice());
+		const source = {
+			tileWidth: 2,
+			tileHeight: 1,
+			count: 2,
+			columns: 2,
+			rows: 1,
+			marginX: 0,
+			marginY: 0,
+			spacingX: 0,
+			spacingY: 0,
+			hasExplicitMap: false,
+			characters: [' ', '!'],
+			name,
+			copyTilePixels,
+		};
+		const tileset = {
+			characters: [
+				{ character: ' ', unicode: 32, color: [0, 0, 0] as [number, number, number] },
+				{ character: '!', unicode: 33, color: [1 / 255, 0, 0] as [number, number, number] },
+			],
+			sourceData: source,
+		};
+		return { tileset: tileset as unknown as import('textmode.js').TextmodeTileset, source, copyTilePixels };
+	}
+
+	it('caches tileset references per sourceData, distinguishes remap/native, and rejects getFontReference on tilesets', () => {
+		const { tileset, copyTilePixels } = createTilesetMock();
+		expect(isTilesetAtlas(tileset)).toBe(true);
+		expect(() => getFontReference(tileset as unknown as import('textmode.js').TextmodeFont)).toThrow(
+			/getTilesetReference/
+		);
+
+		const remap = getTilesetReference(tileset, 'remap');
+		const native = getTilesetReference(tileset, 'native');
+		expect(copyTilePixels).toHaveBeenCalledOnce();
+		expect(remap.id).toMatch(/^tileset-v1-sha256:[0-9a-f]{64}$/);
+		expect(native.id).toBe(remap.id);
+		expect(remap.colorMode).toBe('remap');
+		expect(native.colorMode).toBe('native');
+		expect(getGlyphSourceReference(tileset, { colorMode: 'native' })).toEqual({
+			kind: 'tileset',
+			tileset: native,
+		});
+	});
+
+	it('exports remap and native tileset layers as valid v4.1.0 documents and distinguishes cleared cells from tile 0', () => {
+		const { tileset } = createTilesetMock('SpriteSheet');
+		const makeLayer = (
+			useTileColors: boolean,
+			charPixels: Uint8Array,
+			fgPixels: Uint8Array,
+			bgPixels: Uint8Array
+		) =>
+			({
+				grid: { cols: 2, rows: 1, cellWidth: 16, cellHeight: 8, width: 32, height: 8 },
+				font: tileset,
+				drawFramebuffer: {
+					readPixels: (att: number) => (att === 0 ? charPixels : att === 1 ? fgPixels : bgPixels),
+				},
+				isVisible: () => true,
+				opacity: () => 1,
+				blendMode: () => LayerBlendMode.NORMAL,
+				offset: () => ({ x: 0, y: 0 }),
+				rotateZ: () => 0,
+				useTileColors: () => useTileColors,
+			}) as unknown as TextmodeLayer;
+
+		// Cell 0: slot 0 (' ') with transparent fg/bg in native mode -> must promote fg alpha so it is not treated as empty!
+		// Cell 1: cleared slot 65535 -> must stay fg alpha 0!
+		const nativeLayer = makeLayer(
+			true,
+			Uint8Array.from([0, 0, 0, 0, 255, 255, 0, 0]),
+			Uint8Array.from([0, 0, 0, 0, 255, 0, 0, 255]),
+			Uint8Array.from([0, 0, 0, 0, 0, 0, 0, 0])
+		);
+		const remapLayer = makeLayer(
+			false,
+			Uint8Array.from([1, 0, 0, 0, 255, 255, 0, 0]),
+			Uint8Array.from([255, 255, 0, 255, 0, 0, 0, 0]),
+			Uint8Array.from([0, 0, 0, 255, 0, 0, 0, 0])
+		);
+		const tm = {
+			layers: { base: remapLayer, all: [nativeLayer] },
+		} as unknown as Textmodifier;
+
+		const doc = new JSONExporter().$generateJSONData(tm, { target: 'all', colorMode: 'hex' });
+		expect(validateExport(doc), JSON.stringify(validateExport.errors)).toBe(true);
+		const decoded = decodeTextmodeDocument(doc);
+		expect(decoded.ok).toBe(true);
+
+		const [l0, l1] = doc.frames[0].layers;
+		expect(l0.font).toBeUndefined();
+		expect(l0.tileset).toMatchObject({ name: 'SpriteSheet', colorMode: 'remap' });
+		expect(l1.font).toBeUndefined();
+		expect(l1.tileset).toMatchObject({ name: 'SpriteSheet', colorMode: 'native' });
+
+		// Native layer: slot 0 promoted to #ffffffff, cleared slot 65535 zeroed to #00000000
+		expect(l1.cells.rows[0][0].character).toBe(' ');
+		expect(l1.cells.rows[0][0].foreground).toBe('#ffffffff');
+		expect(l1.cells.rows[0][1].character).toBe(' ');
+		expect(l1.cells.rows[0][1].foreground).toBe('#00000000');
 	});
 });
 

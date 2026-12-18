@@ -26,6 +26,7 @@ export interface ResolvedLayerExportTarget {
 	layer: TextmodeLayer;
 	grid: TextmodeGrid;
 	font: TextmodeFont | TextmodeTileset;
+	useTileColors: boolean;
 	drawFramebuffer: TextmodeFramebuffer;
 }
 
@@ -100,12 +101,18 @@ export function resolveLayerExportTarget(textmodifier: Textmodifier, layer?: Tex
 		throw new Error('[textmode-export] Cannot export an uninitialized layer.');
 	}
 
+	const useTileColors =
+		typeof (targetLayer as { useTileColors?: () => boolean }).useTileColors === 'function'
+			? Boolean((targetLayer as { useTileColors: () => boolean }).useTileColors())
+			: false;
+
 	return {
 		id,
 		label: getLayerLabel(id, targetLayer),
 		layer: targetLayer,
 		grid,
 		font,
+		useTileColors,
 		drawFramebuffer,
 	};
 }

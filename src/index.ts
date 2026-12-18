@@ -151,3 +151,9 @@ if (typeof window !== 'undefined') {
 }
 
 export { getFontReference } from './exporters/json/font-reference';
+export {
+	getTilesetReference,
+	getGlyphSourceReference,
+	isTilesetAtlas,
+	type GlyphSourceReference,
+} from './exporters/json/tileset-reference';
