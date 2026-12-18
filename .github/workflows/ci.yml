@@ -60,9 +60,32 @@ jobs:
             - name: Run project checks
               run: npm run check
 
+    check-browser:
+        name: Browser acceptance
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v7
+
+            - name: Setup Node.js
+              uses: actions/setup-node@v7
+              with:
+                  node-version-file: .nvmrc
+                  cache: 'npm'
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Install Chromium
+              run: npx playwright install --with-deps chromium
+
+            - name: Run browser acceptance
+              run: npm run test:browser -- --project=chromium
+
     release:
         name: Release
-        needs: [check, check-latest]
+        needs: [check, check-latest, check-browser]
         runs-on: ubuntu-latest
         if: github.event_name == 'push' && (github.ref == 'refs/heads/beta' || github.ref == 'refs/heads/main')
         environment:

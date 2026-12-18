@@ -45,6 +45,7 @@
 		"docs:dev": "textmode-docs watch",
 		"docs:build": "textmode-docs build",
 		"docs:check": "textmode-docs check",
+		"test:browser": "playwright test",
 		"preview": "textmode-build preview",
 		"test": "textmode-build test",
 		"test:watch": "textmode-build test:watch",
@@ -69,6 +70,7 @@
 		"mediabunny": "1.66.7"
 	},
 	"devDependencies": {
+		"@playwright/test": "^1.66.1",
 		"@textmode/build": "^0.4.0",
 		"@textmode/docs": "^0.7.0",
 		"@textmode/lint": "^0.2.0",

@@ -33,6 +33,7 @@ describe('CURATED_DEFAULTS', () => {
 
 	it('defines values for svg', () => {
 		expect(CURATED_DEFAULTS.svg).toEqual({
+			target: 'all',
 			includeBackgroundRectangles: true,
 			drawMode: 'fill',
 			strokeWidth: 1,

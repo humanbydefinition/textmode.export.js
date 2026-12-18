@@ -1,29 +1,21 @@
 /**
  * @title ExportPlugin.svgExport
  */
+const fontSource = 'https://cdn.jsdelivr.net/gh/damianvila/font-bescii@v2.0/fonts/v2.0/Bescii-Mono.ttf';
 const size = window.innerWidth < 700 ? 8 : 16;
 const t = textmode.create({
 	width: window.innerWidth,
 	height: window.innerHeight,
 	fontSize: size,
+	fontSource,
 	plugins: [ExportPlugin],
 });
-const labelLayer = t.layers.add({ fontSize: size });
+const labelLayer = t.layers.add({ fontSize: size, fontSource });
+labelLayer.blendMode(t.BLEND_SCREEN);
+labelLayer.offset(5, -3);
+labelLayer.opacity(0.9);
 t.exportOverlay.hide();
-const FONT_URL = 'https://cdn.jsdelivr.net/gh/damianvila/font-bescii@main/fonts/v2.0/Bescii-Mono.ttf';
-let status = 'LOADING VECTOR FONT';
-let ready = false;
-t.setup(async () => {
-	try {
-		// Vector font outlines let the SVG exporter draw the characters as paths.
-		await t.loadFont(FONT_URL);
-		ready = true;
-		status = 'CLICK TO SAVE SVG';
-	} catch {
-		status = 'FONT LOAD FAILED';
-	}
-});
-
+let status = 'CLICK TO SAVE SVG';
 function drawLabel(rows) {
 	const left = -Math.floor((labelLayer.grid.cols - 1) / 2) + 2;
 	const top = -Math.floor(labelLayer.grid.rows / 2) + 2;
@@ -41,7 +33,6 @@ function drawLabel(rows) {
 	});
 	t.pop();
 }
-
 t.draw(() => {
 	t.background(8, 12, 28);
 	t.cellColor(0, 0, 0, 0);
@@ -65,33 +56,32 @@ t.draw(() => {
 		}
 	}
 });
-
-function saveLandscape() {
-	if (!ready) return;
+function saveSVG(selected = false) {
 	try {
-		const svg = t.toSVG({ background: 'layer' });
-		t.saveSVG({ filename: 'character-landscape', background: 'layer' });
-		status = `SVG ${svg.length} CHARS SAVED`;
+		const options = selected ? { target: 'selected', layer: t.layers.base } : { background: 'layer' };
+		const svg = t.toSVG(options);
+		t.saveSVG({ ...options, filename: selected ? 'character-landscape-base' : 'character-landscape' });
+		status = `${selected ? 'BASE SVG' : 'SVG'} ${svg.length} CHARS SAVED`;
 	} catch (error) {
 		status = error instanceof Error ? error.message : 'SVG EXPORT FAILED';
 	}
 }
-t.mousePressed(saveLandscape);
-t.touchStarted(saveLandscape);
-
+function exportGesture(position) {
+	saveSVG(position.x < 0);
+}
+t.mousePressed(({ position }) => exportGesture(position));
+t.touchStarted(({ touch }) => exportGesture(touch));
 labelLayer.draw(() => {
 	t.clear();
 	drawLabel([
 		['EXPORTPLUGIN.SVGEXPORT', [120, 240, 180]],
-		['------------------------------------', [70, 100, 140]],
 		['CONCEPT: CHARACTER SVG', [140, 210, 255]],
-		['A vector font supplies glyph paths.', [140, 160, 190]],
-		['toSVG builds; saveSVG downloads.', [140, 160, 190]],
-		['CLICK: SAVE SVG', [255, 200, 80]],
-		[`STATUS: ${status.slice(0, 32)}`, [140, 255, 200]],
+		['Vector paths with screen blending.', [140, 160, 190]],
+		['RIGHT: ALL LAYERS', [140, 160, 190]],
+		['LEFT: BASE ONLY', [140, 160, 190]],
+		[`STATUS: ${status.slice(0, 30)}`, [140, 255, 200]],
 	]);
 });
-
 t.windowResized(() => {
 	t.resizeCanvas(window.innerWidth, window.innerHeight);
 	const nextSize = window.innerWidth < 700 ? 8 : 16;

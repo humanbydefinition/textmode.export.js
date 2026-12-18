@@ -1,14 +1,16 @@
 /**
  * @title ExportPlugin.defaults
  */
+const fontSource = 'https://cdn.jsdelivr.net/gh/damianvila/font-bescii@v2.0/fonts/v2.0/Bescii-Mono.ttf';
 const size = window.innerWidth < 700 ? 8 : 16;
 const t = textmode.create({
 	width: window.innerWidth,
 	height: window.innerHeight,
 	fontSize: size,
+	fontSource,
 	plugins: [ExportPlugin],
 });
-const labelLayer = t.layers.add({ fontSize: size });
+const labelLayer = t.layers.add({ fontSize: size, fontSource });
 t.exportOverlay.show();
 const placeOverlay = () =>
 	t.exportOverlay.setPosition({
@@ -20,7 +22,7 @@ const presets = [
 	{ name: 'TXT', x: -18, y: 1, patch: { format: 'txt', txt: { preserveTrailingSpaces: true } } },
 	{ name: 'JSON', x: -9, y: 1, patch: { format: 'json', json: { target: 'selected', pretty: false } } },
 	{ name: 'IMAGE', x: 0, y: 1, patch: { format: 'image', image: { format: 'webp', scale: 2 } } },
-	{ name: 'SVG', x: -18, y: 7, patch: { format: 'svg', svg: { drawMode: 'stroke' } } },
+	{ name: 'SVG BASE', x: -18, y: 7, patch: { format: 'svg', svg: { target: 'selected', drawMode: 'stroke' } } },
 	{ name: 'GIF', x: -9, y: 7, patch: { format: 'gif', gif: { frameRate: 24 } } },
 	{ name: 'VIDEO', x: 0, y: 7, patch: { format: 'video', video: { format: 'webm', frameRate: 30 } } },
 ];
@@ -83,12 +85,10 @@ t.mousePressed(({ position }) => gesture(position.x, position.y));
 t.touchStarted(({ touch }) => gesture(touch.x, touch.y));
 labelLayer.draw(() => {
 	t.clear();
-	const activeFormat = t.exportOverlay.getDefaults().format;
 	drawLabel([
 		['EXPORTPLUGIN.DEFAULTS', [120, 240, 180]],
-		['------------------------------------', [70, 100, 140]],
-		['CLICK A TILE OR RESET', [255, 200, 80]],
-		[`FORMAT: ${activeFormat.toUpperCase()}`, [140, 255, 200]],
+		['SVG BASE: SELECTED / RESET: ALL', [255, 200, 80]],
+		[`FORMAT: ${t.exportOverlay.getDefaults().format.toUpperCase()}`, [140, 255, 200]],
 	]);
 });
 t.windowResized(() => {

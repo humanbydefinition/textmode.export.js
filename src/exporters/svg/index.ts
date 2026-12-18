@@ -7,6 +7,7 @@ export { SVGPathGenerator } from './SVGPathGenerator.js';
 // Export types
 export type {
 	SVGExportOptions,
+	SVGExportTarget,
 	SVGGenerationOptions,
 	SVGCellData,
 	FramebufferData,

@@ -51,6 +51,14 @@ export interface SVGCellData {
 }
 
 /**
+ * Selects either one layer's legacy SVG or the complete managed layer stack.
+ *
+ * @category Layer data export
+ * @see {@link https://code.textmode.art/api/textmode.export.js/type-aliases/SVGExportTarget | SVGExportTarget API reference}
+ */
+export type SVGExportTarget = 'selected' | 'all';
+
+/**
  * Framebuffer data extracted for SVG generation.
  */
 export interface FramebufferData {
@@ -68,6 +76,14 @@ export interface FramebufferData {
  */
 export type SVGExportOptions = LayerExportOptions & {
 	/**
+	 * Selects the export scope. Defaults to `'all'`. In all mode, `layer` is ignored and
+	 * the canvas backing-store dimensions define the SVG viewport. Use `'selected'` to
+	 * keep the legacy single-layer crop and styling; it defaults to the base layer. Every
+	 * exported layer must use a `TextmodeFont`; SVG export rejects tileset layers.
+	 */
+	target?: SVGExportTarget;
+
+	/**
 	 * The filename to save the SVG file as.
 	 *
 	 * If not provided, a default filename is used.
@@ -75,14 +91,17 @@ export type SVGExportOptions = LayerExportOptions & {
 	filename?: string;
 
 	/**
-	 * Canvas backdrop behind the selected layer. Defaults to `'transparent'`.
-	 * `'layer'` uses the background explicitly set on the selected layer, and a
-	 * TextmodeColor supplies an explicit backdrop. This is independent of cell backgrounds.
+	 * Canvas backdrop. Defaults to `'transparent'`. In selected mode, `'layer'` uses
+	 * that layer's explicit background. In all mode, it uses the base layer background
+	 * and each user layer's background outside its transformed grid. A TextmodeColor
+	 * supplies one backdrop behind the selected layer or the full stack. This is
+	 * independent of cell backgrounds.
 	 */
 	background?: 'transparent' | 'layer' | color.TextmodeColor;
 
 	/**
-	 * Whether to include cell background rectangles in the SVG output.
+	 * Whether to include cell background rectangles in the SVG output. This does not
+	 * remove an explicit or layer backdrop or outside-grid layer backgrounds.
 	 *
 	 * When `false`, cell rectangles are omitted; an explicit backdrop still applies.
 	 *
@@ -102,7 +121,8 @@ export type SVGExportOptions = LayerExportOptions & {
 	drawMode?: 'fill' | 'stroke';
 
 	/**
-	 * The stroke width to use when drawMode is set to `'stroke'`.
+	 * The stroke width to use when drawMode is set to `'stroke'`. It must be finite and
+	 * nonnegative in stroke mode; zero is valid.
 	 *
 	 * Defaults to `1.0`.
 	 */
@@ -121,9 +141,11 @@ export interface GlyphPath {
  * Internal options used by SVG generation (with all defaults applied).
  */
 export interface SVGGenerationOptions {
+	target: SVGExportTarget;
 	includeBackgroundRectangles: boolean;
 	drawMode: 'fill' | 'stroke';
 	strokeWidth: number;
+	background: 'transparent' | 'layer' | RGBA;
 	filename?: string;
 	layer?: LayerExportOptions['layer'];
 }

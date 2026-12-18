@@ -37,13 +37,18 @@ export type JSONOverlayDefaults = Pick<JSONExportOptions, 'target' | 'pretty' | 
 export type ImageOverlayDefaults = Pick<ImageExportOptions, 'format' | 'scale'>;
 
 /**
- * Default SVG export fields controlled by the export overlay.
+ * Default SVG export fields controlled by the export overlay. The curated
+ * target is `'all'`; `resetDefaults('svg')` restores that value. Set
+ * `target: 'selected'` to keep the legacy single-layer SVG in the overlay.
  *
  * @category Overlay
  *
  * @see {@link https://code.textmode.art/api/textmode.export.js/type-aliases/SVGOverlayDefaults | SVGOverlayDefaults API reference}
  */
-export type SVGOverlayDefaults = Pick<SVGExportOptions, 'includeBackgroundRectangles' | 'drawMode' | 'strokeWidth'>;
+export type SVGOverlayDefaults = Pick<
+	SVGExportOptions,
+	'target' | 'includeBackgroundRectangles' | 'drawMode' | 'strokeWidth'
+>;
 
 /**
  * Default GIF export fields controlled by the export overlay.
@@ -349,7 +354,10 @@ export interface TextmodeExportAPI {
 	copyCanvas(options?: ImageExportOptions): Promise<void>;
 
 	/**
-	 * Downloads the selected layer as an SVG file.
+	 * Downloads all managed layers as an SVG file by default.
+	 * Pass `target: 'selected'` to keep the legacy single-layer output. In that mode,
+	 * `layer` selects the layer and defaults to the base layer. SVG export requires
+	 * every exported layer to use a `TextmodeFont`; tileset layers cause an error.
 	 *
 	 * @param options Export options.
 	 *
@@ -377,7 +385,10 @@ export interface TextmodeExportAPI {
 	saveStrings(options?: TXTExportOptions): void;
 
 	/**
-	 * Generates SVG markup for the selected layer.
+	 * Generates SVG markup for all managed layers by default.
+	 * Pass `target: 'selected'` to keep the legacy single-layer output. In that mode,
+	 * `layer` selects the layer and defaults to the base layer. SVG export requires
+	 * every exported layer to use a `TextmodeFont`; tileset layers cause an error.
 	 *
 	 * @param options Export options.
 	 * @returns The SVG content representing the artwork.
@@ -387,7 +398,8 @@ export interface TextmodeExportAPI {
 	 *
 	 * @example
 	 * ```ts
-	 * const svg = t.toSVG({ layer: t.layers.base, drawMode: 'stroke', strokeWidth: 1.5 });
+	 * const svg = t.toSVG({ drawMode: 'stroke', strokeWidth: 1.5 });
+	 * const selected = t.toSVG({ target: 'selected', layer: detailLayer });
 	 * ```
 	 *
 	 * @see {@link https://code.textmode.art/api/textmode.export.js/interfaces/TextmodeExportAPI#tosvg | TextmodeExportAPI.toSVG API reference}

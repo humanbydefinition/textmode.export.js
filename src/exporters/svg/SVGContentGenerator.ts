@@ -168,6 +168,32 @@ export class SVGContentGenerator {
 		return parts.join('');
 	}
 
+	/** Generates the legacy cell body without adding an SVG document wrapper. */
+	public $generateCellsContent(
+		cellDataArray: SVGCellData[],
+		grid: TextmodeGrid,
+		fontInfo: TextmodeFont,
+		options: SVGGenerationOptions,
+		background?: RGBA,
+		skipClearedBackground = false
+	): string {
+		const parts: string[] = [];
+		for (const cellData of cellDataArray) {
+			const cellColor = cellData.secondaryColor;
+			const redundantClear =
+				skipClearedBackground &&
+				background !== undefined &&
+				background.a > 0 &&
+				cellData.encodedGlyphSlot === 65535 &&
+				cellColor.r === background.r &&
+				cellColor.g === background.g &&
+				cellColor.b === background.b &&
+				cellColor.a === background.a;
+			parts.push(this.$generateCellContent(cellData, grid, fontInfo, options, redundantClear));
+		}
+		return parts.join('');
+	}
+
 	/**
 	 * Generates the complete SVG content from cell data
 	 *
@@ -190,20 +216,9 @@ export class SVGContentGenerator {
 			parts.push(`<rect width="${grid.width}" height="${grid.height}" ${paintAttributes(background, 'fill')}/>`);
 		}
 
-		// Add each cell
-		for (const cellData of cellDataArray) {
-			const cellColor = cellData.secondaryColor;
-			const redundantClear =
-				skipClearedBackground &&
-				background !== undefined &&
-				background.a > 0 &&
-				cellData.encodedGlyphSlot === 65535 &&
-				cellColor.r === background.r &&
-				cellColor.g === background.g &&
-				cellColor.b === background.b &&
-				cellColor.a === background.a;
-			parts.push(this.$generateCellContent(cellData, grid, fontInfo, options, redundantClear));
-		}
+		parts.push(
+			this.$generateCellsContent(cellDataArray, grid, fontInfo, options, background, skipClearedBackground)
+		);
 
 		parts.push(this.$generateSVGFooter());
 		return parts.join('');
