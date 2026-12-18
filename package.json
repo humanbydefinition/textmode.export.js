@@ -15,14 +15,14 @@
 			"onFail": "error"
 		}
 	},
-	"main": "./dist/textmode.export.umd.js",
+	"main": "./dist/textmode.export.esm.js",
 	"module": "./dist/textmode.export.esm.js",
 	"types": "./dist/types/index.d.ts",
 	"exports": {
 		".": {
 			"types": "./dist/types/index.d.ts",
-			"import": "./dist/textmode.export.esm.js",
-			"require": "./dist/textmode.export.umd.js"
+			"unpkg": "./dist/textmode.export.umd.js",
+			"default": "./dist/textmode.export.esm.js"
 		}
 	},
 	"sideEffects": [
