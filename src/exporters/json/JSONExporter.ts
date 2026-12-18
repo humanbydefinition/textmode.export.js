@@ -1,5 +1,5 @@
 import type { Textmodifier, TextmodeLayer } from 'textmode.js';
-import { LayerBlendMode, TextmodeTileset } from 'textmode.js';
+import { LayerBlendMode } from 'textmode.js';
 import {
 	FileHandler,
 	resolveLayerStackExportTargets,
@@ -7,6 +7,7 @@ import {
 	type ResolvedLayerStackExportTarget,
 } from '../base';
 import { getFontReference } from './font-reference';
+import { getTilesetReference, isTilesetAtlas } from './tileset-reference';
 import { JSONDataExtractor } from './JSONDataExtractor';
 import packageJson from '../../../package.json';
 import {
@@ -40,6 +41,11 @@ const JSON_BLEND_MODE_NAMES: Readonly<Record<LayerBlendMode, string>> = {
 	[LayerBlendMode.COLOR_BURN]: 'colorBurn',
 	[LayerBlendMode.DIFFERENCE]: 'difference',
 	[LayerBlendMode.EXCLUSION]: 'exclusion',
+	[LayerBlendMode.HSL_HUE]: 'hslHue',
+	[LayerBlendMode.HSL_SATURATION]: 'hslSaturation',
+	[LayerBlendMode.HSL_COLOR]: 'hslColor',
+	[LayerBlendMode.HSL_LUMINOSITY]: 'hslLuminosity',
+	[LayerBlendMode.DIVIDE]: 'divide',
 };
 
 /**
@@ -158,9 +164,13 @@ export class JSONExporter {
 		target: ResolvedLayerStackExportTarget,
 		generationOptions: JSONGenerationOptions
 	): TextmodeDocumentLayer {
+		const glyphSource = isTilesetAtlas(target.font)
+			? { tileset: getTilesetReference(target.font, target.useTileColors ? 'native' : 'remap') }
+			: { font: getFontReference(target.font) };
+
 		return {
 			id: target.id,
-			...(!(target.font instanceof TextmodeTileset) ? { font: getFontReference(target.font) } : {}),
+			...glyphSource,
 			visible: target.visible,
 			opacity: target.opacity,
 			blendMode: JSON_BLEND_MODE_NAMES[target.blendMode],
