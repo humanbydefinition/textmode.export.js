@@ -51,6 +51,7 @@ type BrowserWindow = Window & { multiLayerSVG: BrowserAPI };
 async function openFixture(page: Page): Promise<void> {
 	await page.goto('/tests/browser/fixtures/multi-layer-svg.html');
 	await page.waitForFunction(() => Boolean((window as BrowserWindow).multiLayerSVG?.ready));
+	await page.waitForFunction(() => !(window as BrowserWindow).multiLayerSVG.t.loading._shouldRender);
 	const frameCount = await page.evaluate(() => (window as BrowserWindow).multiLayerSVG.t.frameCount);
 	await page.evaluate(() => (window as BrowserWindow).multiLayerSVG.t.redraw(2));
 	await page.waitForFunction(
@@ -77,6 +78,7 @@ function pixel(pixels: readonly number[], width: number, x: number, y: number): 
 function compareFlatPixels(reference: readonly number[], output: readonly number[], width: number, height: number) {
 	let compared = 0;
 	let maximumChannelDifference = 0;
+	let worstPixel: { x: number; y: number; reference: number[]; actual: number[] } | undefined;
 	for (let y = 2; y < height - 2; y++) {
 		for (let x = 2; x < width - 2; x++) {
 			const center = pixel(reference, width, x, y);
@@ -93,11 +95,14 @@ function compareFlatPixels(reference: readonly number[], output: readonly number
 			if (!flat) continue;
 			const actual = pixel(output, width, x, y);
 			const difference = Math.max(...actual.map((channel, index) => Math.abs(channel - center[index]!)));
-			maximumChannelDifference = Math.max(maximumChannelDifference, difference);
+			if (difference > maximumChannelDifference) {
+				maximumChannelDifference = difference;
+				worstPixel = { x, y, reference: center, actual };
+			}
 			compared++;
 		}
 	}
-	return { compared, maximumChannelDifference };
+	return { compared, maximumChannelDifference, worstPixel };
 }
 
 test('captures the full stack at canvas size', async ({ page }) => {
@@ -123,7 +128,7 @@ test('matches the settled canvas pixels in Chromium', async ({ page, browserName
 	const result = await capture(page);
 	const fidelity = compareFlatPixels(result.canvasPixels, result.svgPixels, result.width, result.height);
 	expect(fidelity.compared).toBeGreaterThan(20);
-	expect(fidelity.maximumChannelDifference).toBeLessThanOrEqual(2);
+	expect(fidelity.maximumChannelDifference, JSON.stringify(fidelity.worstPixel)).toBeLessThanOrEqual(2);
 });
 
 test('uses backing-store dimensions at pixel density two', async ({ page }) => {
@@ -193,7 +198,10 @@ test('matches mapped CSS blend modes on flat opaque swatches in Chromium', async
 		const result = await capture(page);
 		const fidelity = compareFlatPixels(result.canvasPixels, result.svgPixels, result.width, result.height);
 		expect(fidelity.compared, `${mode} has flat comparison samples`).toBeGreaterThan(20);
-		expect(fidelity.maximumChannelDifference, `${mode} flat pixel difference`).toBeLessThanOrEqual(2);
+		expect(
+			fidelity.maximumChannelDifference,
+			`${mode} flat pixel difference: ${JSON.stringify(fidelity.worstPixel)}`
+		).toBeLessThanOrEqual(2);
 	}
 });
 
@@ -206,7 +214,7 @@ test('matches opaque additive swatches and records its partial-alpha difference 
 	const opaque = await page.evaluate(() => (window as BrowserWindow).multiLayerSVG.captureAdditive(255));
 	const opaqueFidelity = compareFlatPixels(opaque.canvasPixels, opaque.svgPixels, opaque.width, opaque.height);
 	expect(opaqueFidelity.compared).toBeGreaterThan(20);
-	expect(opaqueFidelity.maximumChannelDifference).toBeLessThanOrEqual(2);
+	expect(opaqueFidelity.maximumChannelDifference, JSON.stringify(opaqueFidelity.worstPixel)).toBeLessThanOrEqual(2);
 
 	const translucent = await page.evaluate(() => (window as BrowserWindow).multiLayerSVG.captureAdditive(128));
 	let alphaDifferenceCount = 0;

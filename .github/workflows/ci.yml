@@ -83,6 +83,14 @@ jobs:
             - name: Run browser acceptance
               run: npm run test:browser -- --project=chromium
 
+            - name: Upload browser failure traces
+              if: failure()
+              uses: actions/upload-artifact@v4
+              with:
+                  name: browser-acceptance-results
+                  path: /tmp/textmode.export.js-playwright-results/
+                  if-no-files-found: ignore
+
     release:
         name: Release
         needs: [check, check-latest, check-browser]

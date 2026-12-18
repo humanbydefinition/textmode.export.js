@@ -1,6 +1,6 @@
 import { LayerBlendMode, textmode } from 'textmode.js';
 import type { TextmodeLayer, Textmodifier } from 'textmode.js';
-import { ExportPlugin } from 'textmode.export.js';
+import { ExportPlugin } from '../../../src/index.js';
 import type { SVGExportOptions, SVGExportTarget } from '../../../src/exporters/svg/types.js';
 
 interface CaptureResult {
@@ -251,7 +251,7 @@ const api: BrowserFixtureAPI = {
 	},
 	async captureDensity(target = 'all') {
 		await createDensityScene();
-		while (!densityReady || !densityTextmodifier) {
+		while (!densityReady || !densityTextmodifier || densityTextmodifier.loading._shouldRender) {
 			await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
 		}
 		const previousFrameCount = densityTextmodifier.frameCount;
