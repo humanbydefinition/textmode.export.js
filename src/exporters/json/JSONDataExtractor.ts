@@ -1,8 +1,8 @@
 import type { TextmodeGrid } from 'textmode.js';
 import type { TextmodeFont, TextmodeTileset } from 'textmode.js';
-import { DataExtractor, resolveGlyphByEncodedValue, type ResolvedLayerExportTarget } from '../base';
-import { pixelsToRGBA } from '../../utils/pixels';
-import type { JSONCellData } from './types';
+import { DataExtractor, resolveGlyphByEncodedValue, type ResolvedLayerExportTarget } from '../base/index.js';
+import { pixelsToRGBA } from '../../utils/pixels.js';
+import type { JSONCellData } from './types.js';
 
 /**
  * Extracts structured cell data from the base textmode layer for JSON export.

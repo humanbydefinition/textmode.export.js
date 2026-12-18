@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { VideoRecorder } from './VideoRecorder';
-import type { VideoFrameDriverLike, VideoGenerationOptions } from './types';
+import { VideoRecorder } from './VideoRecorder.js';
+import type { VideoFrameDriverLike, VideoGenerationOptions } from './types.js';
 
 const mediabunnyMock = vi.hoisted(() => ({
 	canvasSourceConfigs: [] as Array<Record<string, unknown>>,

@@ -1,4 +1,4 @@
-import type { GlyphPath } from './types';
+import type { GlyphPath } from './types.js';
 import type { TextmodeFont } from 'textmode.js';
 
 /**

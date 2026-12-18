@@ -1,22 +1,22 @@
-export { DataExtractor } from './DataExtractor';
-export { FileHandler } from './FileHandler';
-export { FilenamePolicy } from './FilenamePolicy';
-export { getEncodedGlyphValueFromColor, resolveGlyphByEncodedValue } from './CharacterResolver';
+export { DataExtractor } from './DataExtractor.js';
+export { FileHandler } from './FileHandler.js';
+export { FilenamePolicy } from './FilenamePolicy.js';
+export { getEncodedGlyphValueFromColor, resolveGlyphByEncodedValue } from './CharacterResolver.js';
 export {
 	createLayerTargetProvider,
 	getLayerTargetId,
 	getLayerTargetOptions,
 	resolveLayerExportTarget,
 	resolveLayerStackExportTargets,
-} from './LayerTarget';
+} from './LayerTarget.js';
 export type {
 	LayerExportOptions,
 	LayerTargetOption,
 	LayerTargetProvider,
 	ResolvedLayerExportTarget,
 	ResolvedLayerStackExportTarget,
-} from './LayerTarget';
-export type { ExportFrameContext, PrepareExportFrame } from './FramePreparation';
+} from './LayerTarget.js';
+export type { ExportFrameContext, PrepareExportFrame } from './FramePreparation.js';
 export {
 	ExclusiveCaptureGate,
 	FrameSequenceDriver,
@@ -24,10 +24,10 @@ export {
 	createFrameSequenceAbortError,
 	frameTiming,
 	isFrameSequenceAbortError,
-} from './frame-sequence';
+} from './frame-sequence/index.js';
 export type {
 	FrameSequenceDriverLike,
 	FrameSequenceRenderOptions,
 	FrameSequenceStagingSurface,
 	PostDrawSubscription,
-} from './frame-sequence';
+} from './frame-sequence/index.js';

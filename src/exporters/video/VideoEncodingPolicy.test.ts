@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createVideoEncodingPlan } from './VideoEncodingPolicy';
-import type { VideoGenerationOptions } from './types';
+import { createVideoEncodingPlan } from './VideoEncodingPolicy.js';
+import type { VideoGenerationOptions } from './types.js';
 
 function createOptions(overrides: Partial<VideoGenerationOptions> = {}): VideoGenerationOptions {
 	return {

@@ -2,9 +2,9 @@
 
 import type { Textmodifier } from 'textmode.js';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { overlayClasses } from '../utils/classes';
-import { OverlayPositionStorage } from './OverlayPositionStorage';
-import { PositionService } from './PositionService';
+import { overlayClasses } from '../utils/classes.js';
+import { OverlayPositionStorage } from './OverlayPositionStorage.js';
+import { PositionService } from './PositionService.js';
 
 let storageKeyIndex = 0;
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Textmodifier } from 'textmode.js';
 import type { TextmodeLayer } from 'textmode.js';
-import { TXTExporter } from './TXTExporter';
+import { TXTExporter } from './TXTExporter.js';
 
 function createLayerMock(characters: string): TextmodeLayer {
 	const glyphs = [...characters].map((character) => ({

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
 import { describe, expect, it } from 'vitest';
-import { DefaultsStore } from './DefaultsStore';
+import { DefaultsStore } from './DefaultsStore.js';
 
 describe('DefaultsStore', () => {
 	it('starts with the curated defaults', () => {

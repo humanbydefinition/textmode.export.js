@@ -5,17 +5,17 @@ import {
 	resolveLayerStackExportTargets,
 	type ResolvedLayerExportTarget,
 	type ResolvedLayerStackExportTarget,
-} from '../base';
-import { getFontReference } from './font-reference';
-import { getTilesetReference, isTilesetAtlas } from './tileset-reference';
-import { JSONDataExtractor } from './JSONDataExtractor';
-import packageJson from '../../../package.json';
+} from '../base/index.js';
+import { getFontReference } from './font-reference.js';
+import { getTilesetReference, isTilesetAtlas } from './tileset-reference.js';
+import { JSONDataExtractor } from './JSONDataExtractor.js';
+import packageJson from '../../../package.json' with { type: 'json' };
 import {
 	TEXTMODE_DOCUMENT_FORMAT,
 	TEXTMODE_DOCUMENT_FORMAT_VERSION,
 	TEXTMODE_OBJECT_ROWS_ENCODING,
 } from '@textmode/document';
-import type { JSONCellData, JSONExportOptions, JSONGenerationOptions } from './types';
+import type { JSONCellData, JSONExportOptions, JSONGenerationOptions } from './types.js';
 import type {
 	TextmodeDocumentCellCollection,
 	TextmodeDocumentColor,

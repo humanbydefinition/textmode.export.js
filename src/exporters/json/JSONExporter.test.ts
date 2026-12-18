@@ -1,17 +1,18 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import Ajv2020 from 'ajv/dist/2020.js';
-import addFormats from 'ajv-formats';
-import packageJson from '../../../package.json';
+import { Ajv2020 } from 'ajv/dist/2020.js';
+import addFormatsModule from 'ajv-formats';
+import type { FormatsPlugin } from 'ajv-formats';
+import packageJson from '../../../package.json' with { type: 'json' };
 // @vitest-environment jsdom
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { LayerBlendMode, type Textmodifier, type TextmodeLayer } from 'textmode.js';
 import { decodeTextmodeDocument } from '@textmode/document';
-import { getFontReference } from './font-reference';
-import { getGlyphSourceReference, getTilesetReference, isTilesetAtlas } from './tileset-reference';
-import { JSONExporter } from './JSONExporter';
+import { getFontReference } from './font-reference.js';
+import { getGlyphSourceReference, getTilesetReference, isTilesetAtlas } from './tileset-reference.js';
+import { JSONExporter } from './JSONExporter.js';
 import type { TextmodeDocumentJSON } from '@textmode/document';
 
 function sourceData() {
@@ -527,6 +528,7 @@ const serializationBaseline: Record<string, string> = {
 const schema = JSON.parse(
 	readFileSync(fileURLToPath(import.meta.resolve('@textmode/document/schema/4.1')), 'utf8')
 ) as object;
+const addFormats = addFormatsModule as unknown as FormatsPlugin;
 const schemaValidator = new Ajv2020({ validateFormats: true });
 addFormats(schemaValidator, { mode: 'full' });
 const validateExport = schemaValidator.compile(schema);
@@ -702,7 +704,7 @@ describe('tileset references and JSON export', () => {
 
 describe('JSON frame sequence', () => {
 	it('captures independent snapshots with stable IDs and validates the complete v4 file', async () => {
-		const { JSONSequenceExporter } = await import('./JSONSequenceExporter');
+		const { JSONSequenceExporter } = await import('./JSONSequenceExporter.js');
 		const modifier = createTextmodifierMock();
 		const base = modifier.layers.base;
 		const original = modifier.testLayer;
@@ -711,7 +713,7 @@ describe('JSON frame sequence', () => {
 		const states: string[] = [];
 		const driver = {
 			canvas: document.createElement('canvas'),
-			$render: async (options: import('../base').FrameSequenceRenderOptions) => {
+			$render: async (options: import('../base/index.js').FrameSequenceRenderOptions) => {
 				for (let frameIndex = 0; frameIndex < options.frameCount; frameIndex++) {
 					if (frameIndex === 1) all.splice(0, 1, replacement, original);
 					if (frameIndex === 2) all.splice(0, 2, original);
@@ -741,7 +743,7 @@ describe('JSON frame sequence', () => {
 	});
 
 	it('rejects invalid options and checks cancellation before capturing', async () => {
-		const { JSONSequenceExporter } = await import('./JSONSequenceExporter');
+		const { JSONSequenceExporter } = await import('./JSONSequenceExporter.js');
 		const factory = vi.fn();
 		const exporter = new JSONSequenceExporter(createTextmodifierMock(), vi.fn(), factory);
 		await expect(exporter.$generateBlob({ frameCount: 0 })).rejects.toMatchObject({
@@ -759,11 +761,11 @@ describe('JSON frame sequence', () => {
 	});
 
 	it('enforces cumulative cell limits before extracting the next frame', async () => {
-		const { JSONSequenceExporter } = await import('./JSONSequenceExporter');
+		const { JSONSequenceExporter } = await import('./JSONSequenceExporter.js');
 		const modifier = createTextmodifierMock();
 		const driver = {
 			canvas: document.createElement('canvas'),
-			$render: async (options: import('../base').FrameSequenceRenderOptions) => {
+			$render: async (options: import('../base/index.js').FrameSequenceRenderOptions) => {
 				Object.assign(modifier.layers.base.grid!, { cols: 16_777_217, rows: 1 });
 				await options.onFrame({ frameIndex: 0, canvas: document.createElement('canvas') });
 			},
@@ -775,11 +777,11 @@ describe('JSON frame sequence', () => {
 	});
 
 	it('fails when the explicitly selected layer is removed during capture', async () => {
-		const { JSONSequenceExporter } = await import('./JSONSequenceExporter');
+		const { JSONSequenceExporter } = await import('./JSONSequenceExporter.js');
 		const modifier = createTextmodifierMock();
 		const driver = {
 			canvas: document.createElement('canvas'),
-			$render: async (options: import('../base').FrameSequenceRenderOptions) => {
+			$render: async (options: import('../base/index.js').FrameSequenceRenderOptions) => {
 				(modifier.layers.all as TextmodeLayer[]).splice(0, 1);
 				await options.onFrame({ frameIndex: 0, canvas: document.createElement('canvas') });
 			},
@@ -795,8 +797,8 @@ describe('JSON frame sequence', () => {
 
 describe('JSON sequence capture failures', () => {
 	it('normalizes frame timeouts and reports the failure', async () => {
-		const { JSONSequenceExporter } = await import('./JSONSequenceExporter');
-		const { FrameSequenceError } = await import('../base');
+		const { JSONSequenceExporter } = await import('./JSONSequenceExporter.js');
+		const { FrameSequenceError } = await import('../base/index.js');
 		const driver = {
 			canvas: document.createElement('canvas'),
 			$render: async () => {
@@ -812,11 +814,11 @@ describe('JSON sequence capture failures', () => {
 	});
 
 	it('aborts after a captured frame without publishing a result', async () => {
-		const { JSONSequenceExporter } = await import('./JSONSequenceExporter');
+		const { JSONSequenceExporter } = await import('./JSONSequenceExporter.js');
 		const controller = new AbortController();
 		const driver = {
 			canvas: document.createElement('canvas'),
-			$render: async (options: import('../base').FrameSequenceRenderOptions) => {
+			$render: async (options: import('../base/index.js').FrameSequenceRenderOptions) => {
 				await options.onFrame({ frameIndex: 0, canvas: document.createElement('canvas') });
 				controller.abort();
 				await options.onFrame({ frameIndex: 1, canvas: document.createElement('canvas') });

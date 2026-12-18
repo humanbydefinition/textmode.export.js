@@ -2,7 +2,7 @@
 
 import type { Textmodifier } from 'textmode.js';
 import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from 'vitest';
-import { FrameSequenceDriver, type FrameSequenceError, type PostDrawSubscription } from '../base';
+import { FrameSequenceDriver, type FrameSequenceError, type PostDrawSubscription } from '../base/index.js';
 
 type PostDrawHook = Parameters<PostDrawSubscription>[0];
 

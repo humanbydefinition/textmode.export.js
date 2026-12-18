@@ -2,14 +2,14 @@
 
 import { describe, expect, it, vi } from 'vitest';
 import type { TextmodeLayer } from 'textmode.js';
-import type { LayerTargetProvider } from '../exporters/base';
-import { getExportFormatDefinitions } from './formatRegistry';
-import { EventBus } from './core/EventBus';
-import { ExportService } from './services/ExportService';
-import type { OverlayEvents } from './models/OverlayEvents';
-import type { TextmodeExportAPI } from '../types';
-import { CURATED_DEFAULTS } from './config/ExportDefaults';
-import { DefaultsStore } from './config/DefaultsStore';
+import type { LayerTargetProvider } from '../exporters/base/index.js';
+import { getExportFormatDefinitions } from './formatRegistry.js';
+import { EventBus } from './core/EventBus.js';
+import { ExportService } from './services/ExportService.js';
+import type { OverlayEvents } from './models/OverlayEvents.js';
+import type { TextmodeExportAPI } from '../types.js';
+import { CURATED_DEFAULTS } from './config/ExportDefaults.js';
+import { DefaultsStore } from './config/DefaultsStore.js';
 
 describe('getExportFormatDefinitions', () => {
 	it('keeps ZIP out of the six overlay format families', () => {

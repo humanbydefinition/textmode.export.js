@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { ImageExporter } from '../image';
-import { SVGExporter } from '../svg';
-import { TXTExporter } from '../txt';
-import { createZIPFrameSerializerRegistry } from './FrameSerializerRegistry';
+import { ImageExporter } from '../image/index.js';
+import { SVGExporter } from '../svg/index.js';
+import { TXTExporter } from '../txt/index.js';
+import { createZIPFrameSerializerRegistry } from './FrameSerializerRegistry.js';
 
 describe('ZIP frame serializer registry', () => {
 	afterEach(() => vi.restoreAllMocks());

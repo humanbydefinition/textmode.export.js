@@ -1,11 +1,11 @@
 import type { Textmodifier } from 'textmode.js';
 
-import { SVGExporter, type SVGExportOptions } from '../exporters/svg';
-import { ImageExporter, type ImageExportOptions } from '../exporters/image';
-import { TXTExporter, type TXTExportOptions } from '../exporters/txt';
-import { GIFExporter, type GIFExportOptions } from '../exporters/gif';
-import { VideoExporter } from '../exporters/video/VideoExporter';
-import type { VideoExportOptions } from '../exporters/video';
+import { SVGExporter, type SVGExportOptions } from '../exporters/svg/index.js';
+import { ImageExporter, type ImageExportOptions } from '../exporters/image/index.js';
+import { TXTExporter, type TXTExportOptions } from '../exporters/txt/index.js';
+import { GIFExporter, type GIFExportOptions } from '../exporters/gif/index.js';
+import { VideoExporter } from '../exporters/video/VideoExporter.js';
+import type { VideoExportOptions } from '../exporters/video/index.js';
 import {
 	JSONExporter,
 	JSONSequenceExporter,
@@ -13,14 +13,14 @@ import {
 	normalizeJSONSequenceError,
 	type JSONExportOptions,
 	type JSONSequenceExportOptions,
-} from '../exporters/json';
-import { ZIPExporter, type ZIPExportOptions } from '../exporters/zip';
-import { createExportOverlay } from '../overlay';
-import type { OverlayController } from '../overlay/core/OverlayController';
-import { createLayerTargetProvider, ExclusiveCaptureGate } from '../exporters/base';
-import { normalizeVideoExportError } from '../exporters/video/errors';
-import { normalizeZIPExportError } from '../exporters/zip/errors';
-import type { ExportDefaults, ExportDefaultsPatch, ExportOverlayController, TextmodeExportAPI } from '../types';
+} from '../exporters/json/index.js';
+import { ZIPExporter, type ZIPExportOptions } from '../exporters/zip/index.js';
+import { createExportOverlay } from '../overlay/index.js';
+import type { OverlayController } from '../overlay/core/OverlayController.js';
+import { createLayerTargetProvider, ExclusiveCaptureGate } from '../exporters/base/index.js';
+import { normalizeVideoExportError } from '../exporters/video/errors.js';
+import { normalizeZIPExportError } from '../exporters/zip/errors.js';
+import type { ExportDefaults, ExportDefaultsPatch, ExportOverlayController, TextmodeExportAPI } from '../types.js';
 
 export const EXPORT_API_METHOD_KEYS: ReadonlyArray<Exclude<keyof TextmodeExportAPI, 'exportOverlay'>> = [
 	'saveCanvas',

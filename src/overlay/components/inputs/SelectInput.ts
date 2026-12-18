@@ -1,5 +1,5 @@
-import { Component } from '../base/Component';
-import { overlayClasses } from '../../utils/classes';
+import { Component } from '../base/Component.js';
+import { overlayClasses } from '../../utils/classes.js';
 
 export interface SelectOption<TValue extends string = string> {
 	value: TValue;

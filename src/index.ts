@@ -46,9 +46,9 @@
  */
 
 import type { TextmodePlugin, TextmodePluginContext } from 'textmode.js';
-import './augmentations';
-import { EXPORT_API_METHOD_KEYS, TextmodeExportController } from './runtime/TextmodeExportController';
-import packageJson from '../package.json';
+import './augmentations/index.js';
+import { EXPORT_API_METHOD_KEYS, TextmodeExportController } from './runtime/TextmodeExportController.js';
+import packageJson from '../package.json' with { type: 'json' };
 
 // Re-export all types for consumers
 export type {
@@ -62,20 +62,20 @@ export type {
 	SVGOverlayDefaults,
 	TXTOverlayDefaults,
 	VideoOverlayDefaults,
-} from './types';
-export type { TextmodeExportAPI, ExportOverlayController } from './types';
-export type { ImageExportOptions } from './exporters/image';
-export type { SVGExportOptions } from './exporters/svg';
-export type { TXTExportOptions } from './exporters/txt';
-export { JSONSequenceExportError } from './exporters/json';
+} from './types.js';
+export type { TextmodeExportAPI, ExportOverlayController } from './types.js';
+export type { ImageExportOptions } from './exporters/image/index.js';
+export type { SVGExportOptions } from './exporters/svg/index.js';
+export type { TXTExportOptions } from './exporters/txt/index.js';
+export { JSONSequenceExportError } from './exporters/json/index.js';
 export type {
 	JSONSequenceExportOptions,
 	JSONSequenceExportProgress,
 	JSONSequenceExportErrorCode,
-} from './exporters/json';
-export type { JSONExportTarget, JSONExportColorMode, JSONExportOptions } from './exporters/json';
-export type { GIFExportOptions, GIFExportProgress } from './exporters/gif';
-export { ZIPExportError } from './exporters/zip';
+} from './exporters/json/index.js';
+export type { JSONExportTarget, JSONExportColorMode, JSONExportOptions } from './exporters/json/index.js';
+export type { GIFExportOptions, GIFExportProgress } from './exporters/gif/index.js';
+export { ZIPExportError } from './exporters/zip/index.js';
 export type {
 	ZIPCaptureOptions,
 	ZIPExportErrorCode,
@@ -84,7 +84,7 @@ export type {
 	ZIPExportState,
 	ZIPFrameFormat,
 	ZIPFrameOptionsMap,
-} from './exporters/zip';
+} from './exporters/zip/index.js';
 export type {
 	VideoBitrateMode,
 	VideoExportFormat,
@@ -96,8 +96,8 @@ export type {
 	VideoQualityLevel,
 	VideoSaveDestination,
 	VideoRecordingState,
-} from './exporters/video';
-export type { LayerExportOptions } from './exporters/base';
+} from './exporters/video/index.js';
+export type { LayerExportOptions } from './exporters/base/index.js';
 
 /**
  * Default export plugin instance for the standard textmode.js workflow.
@@ -150,10 +150,10 @@ if (typeof window !== 'undefined') {
 	window.ExportPlugin = ExportPlugin;
 }
 
-export { getFontReference } from './exporters/json/font-reference';
+export { getFontReference } from './exporters/json/font-reference.js';
 export {
 	getTilesetReference,
 	getGlyphSourceReference,
 	isTilesetAtlas,
 	type GlyphSourceReference,
-} from './exporters/json/tileset-reference';
+} from './exporters/json/tileset-reference.js';

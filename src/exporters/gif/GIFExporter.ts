@@ -1,8 +1,8 @@
 import type { Textmodifier } from 'textmode.js';
 import { applyPalette, GIFEncoder, quantize, type GIFPalette } from 'gifenc';
-import { FileHandler, FrameSequenceDriver, type PostDrawSubscription } from '../base';
-import { GIFWorkerClient } from './GIFWorkerClient';
-import type { GIFExportOptions, GIFGenerationOptions } from './types';
+import { FileHandler, FrameSequenceDriver, type PostDrawSubscription } from '../base/index.js';
+import { GIFWorkerClient } from './GIFWorkerClient.js';
+import type { GIFExportOptions, GIFGenerationOptions } from './types.js';
 
 /** Deterministic, bounded-memory GIF exporter. */
 export class GIFExporter {

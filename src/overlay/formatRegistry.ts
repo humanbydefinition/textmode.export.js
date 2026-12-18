@@ -1,9 +1,9 @@
-import { GIFBlade, ImageBlade, JSONBlade, SVGBlade, TextBlade, VideoBlade } from './blades';
-import type { ExportFormat } from './types';
-import type { FormatDefinition } from './models/FormatDefinition';
-import type { LayerTargetProvider } from '../exporters/base';
-import type { ExportDefaults } from './types';
-import { createExportDefaults } from './config/ExportDefaults';
+import { GIFBlade, ImageBlade, JSONBlade, SVGBlade, TextBlade, VideoBlade } from './blades/index.js';
+import type { ExportFormat } from './types.js';
+import type { FormatDefinition } from './models/FormatDefinition.js';
+import type { LayerTargetProvider } from '../exporters/base/index.js';
+import type { ExportDefaults } from './types.js';
+import { createExportDefaults } from './config/ExportDefaults.js';
 
 export type ExportDefaultsProvider = <TFormat extends ExportFormat>(format: TFormat) => ExportDefaults[TFormat];
 

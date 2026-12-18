@@ -1,4 +1,4 @@
-import type { PrepareExportFrame } from '../base';
+import type { PrepareExportFrame } from '../base/index.js';
 
 export type GIFRecordingState = 'idle' | 'recording' | 'encoding' | 'completed' | 'error';
 

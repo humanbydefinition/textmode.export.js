@@ -1,5 +1,5 @@
-import { FrameSequenceError, isFrameSequenceAbortError } from '../base';
-import type { ZIPExportErrorCode } from './types';
+import { FrameSequenceError, isFrameSequenceAbortError } from '../base/index.js';
+import type { ZIPExportErrorCode } from './types.js';
 
 /**
  * Error raised by ZIP frame-sequence validation, capture, or archive creation.

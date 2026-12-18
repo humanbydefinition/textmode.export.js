@@ -1,5 +1,5 @@
-import type { VideoExportErrorCode } from './types';
-import { FrameSequenceError, isFrameSequenceAbortError } from '../base';
+import type { VideoExportErrorCode } from './types.js';
+import { FrameSequenceError, isFrameSequenceAbortError } from '../base/index.js';
 
 export class VideoExportError extends Error {
 	public readonly code: VideoExportErrorCode;

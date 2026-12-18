@@ -1,8 +1,8 @@
 import type { TextmodeLayer } from 'textmode.js';
-import type { LayerTargetProvider } from '../../../exporters/base';
-import { Field } from '../base/Field';
-import { Component } from '../base/Component';
-import { SelectInput } from './SelectInput';
+import type { LayerTargetProvider } from '../../../exporters/base/index.js';
+import { Field } from '../base/Field.js';
+import { Component } from '../base/Component.js';
+import { SelectInput } from './SelectInput.js';
 
 export interface LayerTargetSelectProps {
 	id: string;
