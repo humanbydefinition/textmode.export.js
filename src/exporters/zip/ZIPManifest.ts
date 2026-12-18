@@ -1,5 +1,5 @@
-import packageJson from '../../../package.json';
-import type { ZIPFrameFormat, ZIPFrameSequenceManifest } from './types';
+import packageJson from '../../../package.json' with { type: 'json' };
+import type { ZIPFrameFormat, ZIPFrameSequenceManifest } from './types.js';
 
 export function createZIPFramePath(rootStem: string, frameIndex: number, extension: string): string {
 	return `${rootStem}/frames/frame-${String(frameIndex + 1).padStart(6, '0')}${extension}`;

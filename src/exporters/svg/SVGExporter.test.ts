@@ -3,7 +3,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { Textmodifier } from 'textmode.js';
 import type { TextmodeLayer } from 'textmode.js';
-import { SVGExporter } from './SVGExporter';
+import { SVGExporter } from './SVGExporter.js';
 
 function createTextmodifierMock(): Textmodifier & { testLayer: TextmodeLayer } {
 	// textmode.js stores glyph identity colors in the framebuffer.
@@ -233,7 +233,7 @@ describe('SVGExporter', () => {
 		const t = createTextmodifierMock();
 		const exporter = new SVGExporter();
 		const background = { r: 10, g: 20, b: 30, a: 255 } as unknown as NonNullable<
-			import('./types').SVGExportOptions['background']
+			import('./types.js').SVGExportOptions['background']
 		>;
 		expect(exporter.$generateSVG(t, { background })).toContain(
 			'<rect width="16" height="16" fill="#0a141e" fill-opacity="1"/>'
@@ -275,7 +275,7 @@ describe('SVGExporter', () => {
 
 	it('rejects invalid explicit background channels before inserting them into SVG', () => {
 		const background = { r: '1" onload="alert(1)', g: 0, b: 0, a: 255 } as unknown as NonNullable<
-			import('./types').SVGExportOptions['background']
+			import('./types.js').SVGExportOptions['background']
 		>;
 		expect(() => new SVGExporter().$generateSVG(createTextmodifierMock(), { background })).toThrow(TypeError);
 	});

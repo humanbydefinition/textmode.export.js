@@ -1,7 +1,7 @@
-import type { FramebufferData, SVGCellData, CellTransform, CellPosition } from './types';
-import { DataExtractor } from '../base';
+import type { FramebufferData, SVGCellData, CellTransform, CellPosition } from './types.js';
+import { DataExtractor } from '../base/index.js';
 import type { TextmodeGrid } from 'textmode.js';
-import { pixelsToRGBA } from '../../utils/pixels';
+import { pixelsToRGBA } from '../../utils/pixels.js';
 
 /**
  * Extracts and processes data from framebuffers for SVG generation.

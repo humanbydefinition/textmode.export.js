@@ -1,4 +1,4 @@
-import type { FrameSequenceDriverLike, FrameSequenceRenderOptions, PrepareExportFrame } from '../base';
+import type { FrameSequenceDriverLike, FrameSequenceRenderOptions, PrepareExportFrame } from '../base/index.js';
 
 /**
  * High-level lifecycle state reported while a video export is captured, encoded, or completed.

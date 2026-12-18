@@ -1,4 +1,4 @@
-import type { LayerExportOptions } from '../base/LayerTarget';
+import type { LayerExportOptions } from '../base/LayerTarget.js';
 import type { color } from 'textmode.js';
 
 /**

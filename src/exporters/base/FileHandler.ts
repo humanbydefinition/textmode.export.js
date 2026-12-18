@@ -28,4 +28,4 @@ export class FileHandler {
 		}
 	}
 }
-import { FilenamePolicy } from './FilenamePolicy';
+import { FilenamePolicy } from './FilenamePolicy.js';

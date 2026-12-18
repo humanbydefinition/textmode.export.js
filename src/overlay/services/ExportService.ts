@@ -1,13 +1,13 @@
-import type { ExportFormat } from '../types';
-import type { TextmodeExportAPI } from '../../types';
-import type { OverlayEvents } from '../models/OverlayEvents';
-import type { GIFExportOptions, GIFExportProgress } from '../../exporters/gif';
-import type { VideoExportOptions, VideoExportProgress } from '../../exporters/video';
-import type { ImageExportOptions } from '../../exporters/image';
-import type { SVGExportOptions } from '../../exporters/svg';
-import type { TXTExportOptions } from '../../exporters/txt';
-import type { JSONExportOptions } from '../../exporters/json';
-import { EventBus } from '../core/EventBus';
+import type { ExportFormat } from '../types.js';
+import type { TextmodeExportAPI } from '../../types.js';
+import type { OverlayEvents } from '../models/OverlayEvents.js';
+import type { GIFExportOptions, GIFExportProgress } from '../../exporters/gif/index.js';
+import type { VideoExportOptions, VideoExportProgress } from '../../exporters/video/index.js';
+import type { ImageExportOptions } from '../../exporters/image/index.js';
+import type { SVGExportOptions } from '../../exporters/svg/index.js';
+import type { TXTExportOptions } from '../../exporters/txt/index.js';
+import type { JSONExportOptions } from '../../exporters/json/index.js';
+import { EventBus } from '../core/EventBus.js';
 
 export interface ExportHooks {
 	onGIFProgress?: (progress: GIFExportProgress) => void;

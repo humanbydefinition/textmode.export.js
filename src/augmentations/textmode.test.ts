@@ -1,8 +1,8 @@
 import { describe, expectTypeOf, it } from 'vitest';
 import type { Textmodifier } from 'textmode.js';
-import type { TextmodeExportAPI } from '../types';
-import type { ZIPExportOptions } from '../exporters/zip';
-import './textmode';
+import type { TextmodeExportAPI } from '../types.js';
+import type { ZIPExportOptions } from '../exporters/zip/index.js';
+import './textmode.js';
 
 describe('textmode.js type augmentation', () => {
 	it('adds the export API to Textmodifier', () => {

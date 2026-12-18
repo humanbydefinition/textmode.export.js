@@ -2,17 +2,17 @@
 
 import type { Textmodifier } from 'textmode.js';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { TextmodeExportAPI } from '../../types';
-import type { BladeCapabilities, BladeConfig } from '../blades';
-import { Blade } from '../blades';
-import { DefaultsStore } from '../config/DefaultsStore';
-import type { FormatDefinition } from '../models/FormatDefinition';
-import type { OverlayEvents } from '../models/OverlayEvents';
-import { PositionService } from '../services/PositionService';
-import type { ExportFormat, ExportOptionsMap } from '../types';
-import { overlayClasses } from '../utils/classes';
-import type { EventBus } from './EventBus';
-import { OverlayController } from './OverlayController';
+import type { TextmodeExportAPI } from '../../types.js';
+import type { BladeCapabilities, BladeConfig } from '../blades/index.js';
+import { Blade } from '../blades/index.js';
+import { DefaultsStore } from '../config/DefaultsStore.js';
+import type { FormatDefinition } from '../models/FormatDefinition.js';
+import type { OverlayEvents } from '../models/OverlayEvents.js';
+import { PositionService } from '../services/PositionService.js';
+import type { ExportFormat, ExportOptionsMap } from '../types.js';
+import { overlayClasses } from '../utils/classes.js';
+import type { EventBus } from './EventBus.js';
+import { OverlayController } from './OverlayController.js';
 
 class TestBlade extends Blade<Record<string, unknown>> {
 	resetCount = 0;

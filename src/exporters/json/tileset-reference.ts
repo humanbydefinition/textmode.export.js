@@ -6,7 +6,7 @@ import type {
 	TextmodeDocumentTilesetColorMode,
 } from '@textmode/document';
 import { identifyTileset } from '@textmode/document/tileset';
-import { getFontReference } from './font-reference';
+import { getFontReference } from './font-reference.js';
 
 type CachedTilesetBase = {
 	readonly id: `tileset-v1-sha256:${string}`;

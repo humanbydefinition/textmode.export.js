@@ -1,6 +1,6 @@
 import type { Textmodifier } from 'textmode.js';
-import { overlayClasses } from '../utils/classes';
-import { OverlayPositionStorage } from './OverlayPositionStorage';
+import { overlayClasses } from '../utils/classes.js';
+import { OverlayPositionStorage } from './OverlayPositionStorage.js';
 
 const DEFAULT_OFFSET = 8;
 const VIEWPORT_PADDING = 8;

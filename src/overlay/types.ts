@@ -1,9 +1,9 @@
-import type { ImageExportOptions } from '../exporters/image';
-import type { TXTExportOptions } from '../exporters/txt';
-import type { SVGExportOptions } from '../exporters/svg';
-import type { GIFExportOptions } from '../exporters/gif';
-import type { VideoExportOptions } from '../exporters/video';
-import type { JSONExportOptions } from '../exporters/json';
+import type { ImageExportOptions } from '../exporters/image/index.js';
+import type { TXTExportOptions } from '../exporters/txt/index.js';
+import type { SVGExportOptions } from '../exporters/svg/index.js';
+import type { GIFExportOptions } from '../exporters/gif/index.js';
+import type { VideoExportOptions } from '../exporters/video/index.js';
+import type { JSONExportOptions } from '../exporters/json/index.js';
 
 export type ExportFormat = 'txt' | 'json' | 'image' | 'gif' | 'video' | 'svg';
 

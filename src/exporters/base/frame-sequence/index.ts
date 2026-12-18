@@ -1,10 +1,10 @@
-export { ExclusiveCaptureGate } from './ExclusiveCaptureGate';
-export { FrameSequenceDriver } from './FrameSequenceDriver';
-export { frameTiming } from './FrameSchedule';
-export { FrameSequenceError, createFrameSequenceAbortError, isFrameSequenceAbortError } from './errors';
+export { ExclusiveCaptureGate } from './ExclusiveCaptureGate.js';
+export { FrameSequenceDriver } from './FrameSequenceDriver.js';
+export { frameTiming } from './FrameSchedule.js';
+export { FrameSequenceError, createFrameSequenceAbortError, isFrameSequenceAbortError } from './errors.js';
 export type {
 	FrameSequenceDriverLike,
 	FrameSequenceRenderOptions,
 	FrameSequenceStagingSurface,
 	PostDrawSubscription,
-} from './types';
+} from './types.js';

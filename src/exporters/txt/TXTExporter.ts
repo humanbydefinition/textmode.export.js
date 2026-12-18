@@ -1,6 +1,6 @@
-import type { TXTExportOptions, TXTGenerationOptions } from './types';
+import type { TXTExportOptions, TXTGenerationOptions } from './types.js';
 import type { Textmodifier } from 'textmode.js';
-import { DataExtractor, FileHandler, resolveGlyphByEncodedValue, resolveLayerExportTarget } from '../base';
+import { DataExtractor, FileHandler, resolveGlyphByEncodedValue, resolveLayerExportTarget } from '../base/index.js';
 
 /**
  * TXT exporter for the textmode.js library.

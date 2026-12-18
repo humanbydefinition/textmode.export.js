@@ -1,11 +1,11 @@
-import type { JSONExportColorMode, JSONExportOptions } from '../../exporters/json';
-import { overlayClasses } from '../utils/classes';
-import { CheckboxInput } from '../components/inputs/CheckboxInput';
-import { Field } from '../components/base/Field';
-import { SelectInput } from '../components/inputs/SelectInput';
-import { LayerTargetSelect } from '../components/inputs/LayerTargetSelect';
-import type { BladeConfig } from './Blade';
-import { Blade } from './Blade';
+import type { JSONExportColorMode, JSONExportOptions } from '../../exporters/json/index.js';
+import { overlayClasses } from '../utils/classes.js';
+import { CheckboxInput } from '../components/inputs/CheckboxInput.js';
+import { Field } from '../components/base/Field.js';
+import { SelectInput } from '../components/inputs/SelectInput.js';
+import { LayerTargetSelect } from '../components/inputs/LayerTargetSelect.js';
+import type { BladeConfig } from './Blade.js';
+import { Blade } from './Blade.js';
 
 export class JSONBlade extends Blade<JSONExportOptions> {
 	private readonly layerTarget?: LayerTargetSelect;

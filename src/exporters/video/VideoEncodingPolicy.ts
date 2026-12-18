@@ -1,5 +1,5 @@
-import { VideoExportError } from './errors';
-import type { VideoCodec, VideoEncodingPlan, VideoGenerationOptions } from './types';
+import { VideoExportError } from './errors.js';
+import type { VideoCodec, VideoEncodingPlan, VideoGenerationOptions } from './types.js';
 
 /** Resolves product-level format constraints independently of encoder probing. */
 export function createVideoEncodingPlan(options: VideoGenerationOptions, codec: VideoCodec = 'avc'): VideoEncodingPlan {

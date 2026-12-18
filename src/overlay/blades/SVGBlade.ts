@@ -1,13 +1,13 @@
-import type { SVGExportOptions } from '../../exporters/svg';
-import { overlayClasses } from '../utils/classes';
-import { CheckboxInput } from '../components/inputs/CheckboxInput';
-import { SelectInput } from '../components/inputs/SelectInput';
-import { NumberInput } from '../components/inputs/NumberInput';
-import { Field } from '../components/base/Field';
-import { Container } from '../components/base/Container';
-import { LayerTargetSelect } from '../components/inputs/LayerTargetSelect';
-import type { BladeConfig } from './Blade';
-import { Blade } from './Blade';
+import type { SVGExportOptions } from '../../exporters/svg/index.js';
+import { overlayClasses } from '../utils/classes.js';
+import { CheckboxInput } from '../components/inputs/CheckboxInput.js';
+import { SelectInput } from '../components/inputs/SelectInput.js';
+import { NumberInput } from '../components/inputs/NumberInput.js';
+import { Field } from '../components/base/Field.js';
+import { Container } from '../components/base/Container.js';
+import { LayerTargetSelect } from '../components/inputs/LayerTargetSelect.js';
+import type { BladeConfig } from './Blade.js';
+import { Blade } from './Blade.js';
 
 export class SVGBlade extends Blade<SVGExportOptions> {
 	private readonly layerTarget?: LayerTargetSelect;

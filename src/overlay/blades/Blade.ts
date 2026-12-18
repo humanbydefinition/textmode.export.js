@@ -1,6 +1,6 @@
-import type { ExportFormat } from '../types';
-import { Component } from '../components/base/Component';
-import type { LayerTargetProvider } from '../../exporters/base';
+import type { ExportFormat } from '../types.js';
+import { Component } from '../components/base/Component.js';
+import type { LayerTargetProvider } from '../../exporters/base/index.js';
 
 interface ManagedComponent {
 	unmount(): void;

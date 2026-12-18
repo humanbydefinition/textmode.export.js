@@ -27,7 +27,7 @@ vi.mock('../base/frame-sequence/FrameSequenceDriver', () => ({
 	},
 }));
 
-import { GIFExporter } from './GIFExporter';
+import { GIFExporter } from './GIFExporter.js';
 
 describe('GIFExporter', () => {
 	beforeEach(() => {
