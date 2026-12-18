@@ -1,6 +1,6 @@
 import { strFromU8, unzipSync } from 'fflate';
 import { describe, expect, it } from 'vitest';
-import { ZIPArchiveWriter } from './ZIPArchiveWriter';
+import { ZIPArchiveWriter } from './ZIPArchiveWriter.js';
 
 function localCompressionMethods(bytes: Uint8Array): Map<string, number> {
 	const methods = new Map<string, number>();

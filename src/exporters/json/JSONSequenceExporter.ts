@@ -8,10 +8,10 @@ import {
 	getLayerTargetOptions,
 	isFrameSequenceAbortError,
 	resolveLayerStackExportTargets,
-} from '../base';
-import type { FrameSequenceDriverLike, PostDrawSubscription } from '../base';
-import { JSONExporter } from './JSONExporter';
-import type { JSONSequenceExportErrorCode, JSONSequenceExportOptions, JSONSequenceExportProgress } from './types';
+} from '../base/index.js';
+import type { FrameSequenceDriverLike, PostDrawSubscription } from '../base/index.js';
+import { JSONExporter } from './JSONExporter.js';
+import type { JSONSequenceExportErrorCode, JSONSequenceExportOptions, JSONSequenceExportProgress } from './types.js';
 
 /**
  * Error raised by JSON sequence capture.

@@ -1,8 +1,8 @@
-import type { RGBA, SVGExportOptions, SVGGenerationOptions } from './types';
-import { SVGDataExtractor } from './SVGDataExtractor';
-import { SVGContentGenerator } from './SVGContentGenerator';
+import type { RGBA, SVGExportOptions, SVGGenerationOptions } from './types.js';
+import { SVGDataExtractor } from './SVGDataExtractor.js';
+import { SVGContentGenerator } from './SVGContentGenerator.js';
 import type { Textmodifier } from 'textmode.js';
-import { FileHandler, resolveLayerExportTarget } from '../base';
+import { FileHandler, resolveLayerExportTarget } from '../base/index.js';
 import { TextmodeFont } from 'textmode.js';
 
 /**

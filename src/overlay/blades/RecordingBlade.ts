@@ -1,4 +1,4 @@
-import { Blade } from './Blade';
+import { Blade } from './Blade.js';
 
 export interface RecordingBladeLike {
 	isRecording(): boolean;

@@ -16,6 +16,12 @@ const references = new WeakMap<TextmodeFontSourceData, TextmodeDocumentFontRefer
  * ```
  */
 export function getFontReference(font: TextmodeFont): TextmodeDocumentFontReference {
+	const candidate = font as unknown as { sourceData?: { copyBytes?: unknown; copyTilePixels?: unknown } };
+	if (typeof candidate?.sourceData?.copyTilePixels === 'function') {
+		throw new Error(
+			'Cannot compute an SFNT font reference for a TextmodeTileset. Use getTilesetReference() or getGlyphSourceReference() instead.'
+		);
+	}
 	const source = font.sourceData;
 	if (!source || typeof source.copyBytes !== 'function')
 		throw new Error(

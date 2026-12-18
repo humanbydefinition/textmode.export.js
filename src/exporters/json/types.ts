@@ -1,4 +1,4 @@
-import type { LayerExportOptions } from '../base';
+import type { LayerExportOptions } from '../base/index.js';
 import type { TextmodeDocumentCellTransform, TextmodeDocumentRGBAColor } from '@textmode/document';
 
 /**
@@ -90,7 +90,7 @@ export interface JSONSequenceExportProgress {
 export type JSONSequenceExportOptions = JSONExportOptions & {
 	frameCount?: number;
 	frameRate?: number;
-	prepareFrame?: import('../base').PrepareExportFrame;
+	prepareFrame?: import('../base/index.js').PrepareExportFrame;
 	signal?: AbortSignal;
 	onProgress?: (progress: JSONSequenceExportProgress) => void;
 };

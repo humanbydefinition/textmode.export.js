@@ -1,5 +1,5 @@
-import type { ExportDefaults, ExportDefaultsPatch, ExportFormat } from '../types';
-import { createExportDefaults } from './ExportDefaults';
+import type { ExportDefaults, ExportDefaultsPatch, ExportFormat } from '../types.js';
+import { createExportDefaults } from './ExportDefaults.js';
 
 export type ExportDefaultsResetTarget = ExportFormat | 'format';
 

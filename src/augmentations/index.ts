@@ -1,4 +1,4 @@
 /**
  * Augmentation barrel.
  */
-import './textmode';
+import './textmode.js';

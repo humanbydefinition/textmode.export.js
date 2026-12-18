@@ -15,14 +15,14 @@
 			"onFail": "error"
 		}
 	},
-	"main": "./dist/textmode.export.umd.js",
+	"main": "./dist/textmode.export.esm.js",
 	"module": "./dist/textmode.export.esm.js",
 	"types": "./dist/types/index.d.ts",
 	"exports": {
 		".": {
 			"types": "./dist/types/index.d.ts",
-			"import": "./dist/textmode.export.esm.js",
-			"require": "./dist/textmode.export.umd.js"
+			"unpkg": "./dist/textmode.export.umd.js",
+			"default": "./dist/textmode.export.esm.js"
 		}
 	},
 	"sideEffects": [
@@ -60,24 +60,24 @@
 		"release": "textmode-release release"
 	},
 	"peerDependencies": {
-		"textmode.js": ">=0.19.0 <1.0.0"
+		"textmode.js": ">=0.20.0-beta.1 <1.0.0"
 	},
 	"dependencies": {
-		"@textmode/document": "^4.0.0",
-		"fflate": "0.8.3",
+		"@textmode/document": "^4.1.0",
+		"fflate": "0.8.4",
 		"gifenc": "^1.0.1",
-		"mediabunny": "1.66.4"
+		"mediabunny": "1.66.7"
 	},
 	"devDependencies": {
-		"@textmode/build": "^0.1.2",
-		"@textmode/docs": "^0.4.3",
-		"@textmode/lint": "^0.1.3",
-		"@textmode/release": "^0.2.1",
-		"@textmode/tsconfig": "^0.2.2",
-		"@types/node": "^26.4.1",
+		"@textmode/build": "^0.4.0",
+		"@textmode/docs": "^0.7.0",
+		"@textmode/lint": "^0.2.0",
+		"@textmode/release": "^0.3.0",
+		"@textmode/tsconfig": "^0.4.0",
+		"@types/node": "^26.6.12",
 		"ajv": "^8.20.0",
 		"ajv-formats": "^3.0.1",
-		"textmode.js": "^0.19.0",
+		"textmode.js": "^0.20.0-beta.1",
 		"typescript": "^6.0.3",
 		"vite-plugin-css-injected-by-js": "^5.0.2",
 		"vitest": "^5.0.0"

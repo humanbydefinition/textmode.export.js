@@ -1,8 +1,8 @@
 import type { Textmodifier } from 'textmode.js';
-import { createFrameSequenceAbortError } from './errors';
-import { frameTiming } from './FrameSchedule';
-import type { FrameSequenceRenderOptions, FrameSequenceStagingSurface, PostDrawSubscription } from './types';
-import { withAbortableFrameTimeout } from './withAbortableTimeout';
+import { createFrameSequenceAbortError } from './errors.js';
+import { frameTiming } from './FrameSchedule.js';
+import type { FrameSequenceRenderOptions, FrameSequenceStagingSurface, PostDrawSubscription } from './types.js';
+import { withAbortableFrameTimeout } from './withAbortableTimeout.js';
 
 const FRAME_RENDER_TIMEOUT_MS = 30_000;
 

@@ -1,10 +1,10 @@
 import type { Textmodifier } from 'textmode.js';
-import { resolveLayerExportTarget, type LayerExportOptions } from '../base';
-import { IMAGE_MIME_TYPES, ImageExporter, type ImageExportOptions } from '../image';
-import { SVGExporter, type SVGExportOptions } from '../svg';
-import { TXTExporter, type TXTExportOptions } from '../txt';
-import type { ZIPFrameFormat, ZIPFrameSerializer } from './types';
-import { ZIPExportError } from './errors';
+import { resolveLayerExportTarget, type LayerExportOptions } from '../base/index.js';
+import { IMAGE_MIME_TYPES, ImageExporter, type ImageExportOptions } from '../image/index.js';
+import { SVGExporter, type SVGExportOptions } from '../svg/index.js';
+import { TXTExporter, type TXTExportOptions } from '../txt/index.js';
+import type { ZIPFrameFormat, ZIPFrameSerializer } from './types.js';
+import { ZIPExportError } from './errors.js';
 
 const textEncoder = new TextEncoder();
 

@@ -1,11 +1,11 @@
-import type { GIFExportOptions, GIFExportProgress, GIFRecordingState } from '../../exporters/gif';
-import { overlayClasses } from '../utils/classes';
-import { NumberInput } from '../components/inputs/NumberInput';
-import { Field } from '../components/base/Field';
-import { Container } from '../components/base/Container';
-import { StatusDisplay } from '../components/display/StatusDisplay';
-import type { BladeConfig } from './Blade';
-import { Blade } from './Blade';
+import type { GIFExportOptions, GIFExportProgress, GIFRecordingState } from '../../exporters/gif/index.js';
+import { overlayClasses } from '../utils/classes.js';
+import { NumberInput } from '../components/inputs/NumberInput.js';
+import { Field } from '../components/base/Field.js';
+import { Container } from '../components/base/Container.js';
+import { StatusDisplay } from '../components/display/StatusDisplay.js';
+import type { BladeConfig } from './Blade.js';
+import { Blade } from './Blade.js';
 
 export class GIFBlade extends Blade<GIFExportOptions> {
 	private frameCountInput = this._manageComponent(

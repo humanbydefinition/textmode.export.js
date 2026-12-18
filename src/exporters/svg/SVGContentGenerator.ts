@@ -1,8 +1,8 @@
-import type { RGBA, SVGCellData, SVGGenerationOptions } from './types';
-import { SVGPathGenerator } from './SVGPathGenerator';
+import type { RGBA, SVGCellData, SVGGenerationOptions } from './types.js';
+import { SVGPathGenerator } from './SVGPathGenerator.js';
 import type { TextmodeGrid } from 'textmode.js';
 import type { GlyphData, TextmodeFont } from 'textmode.js';
-import { resolveGlyphByEncodedValue } from '../base';
+import { resolveGlyphByEncodedValue } from '../base/index.js';
 
 function paintAttributes(color: RGBA, kind: 'fill' | 'stroke'): string {
 	const { r, g, b, a } = color;

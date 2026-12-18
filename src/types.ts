@@ -1,12 +1,12 @@
-import type { ImageExportOptions } from './exporters/image';
-import type { TXTExportOptions } from './exporters/txt';
-import type { SVGExportOptions } from './exporters/svg';
-import type { GIFExportOptions } from './exporters/gif';
-import type { VideoExportOptions } from './exporters/video';
-import type { JSONExportOptions } from './exporters/json';
-import type { JSONSequenceExportOptions } from './exporters/json';
+import type { ImageExportOptions } from './exporters/image/index.js';
+import type { TXTExportOptions } from './exporters/txt/index.js';
+import type { SVGExportOptions } from './exporters/svg/index.js';
+import type { GIFExportOptions } from './exporters/gif/index.js';
+import type { VideoExportOptions } from './exporters/video/index.js';
+import type { JSONExportOptions } from './exporters/json/index.js';
+import type { JSONSequenceExportOptions } from './exporters/json/index.js';
 import type { TextmodeDocumentJSON } from '@textmode/document';
-import type { ZIPExportOptions } from './exporters/zip';
+import type { ZIPExportOptions } from './exporters/zip/index.js';
 
 /**
  * Default TXT export fields controlled by the export overlay.
@@ -426,7 +426,7 @@ export interface TextmodeExportAPI {
 	 * ```ts
 	 * const layer = t.toJSON({ target: 'selected', layer: t.layers.base, colorMode: 'hex', includeMetadata: true });
 	 * const stack = t.toJSON(); // The full layer stack is the default.
-	 * console.log(layer.frames[0].layers[0].grid, stack.formatVersion); // 4.0.0
+	 * console.log(layer.frames[0].layers[0].grid, stack.formatVersion); // 4.1.0
 	 * ```
 	 *
 	 * @see {@link https://code.textmode.art/api/textmode.export.js/interfaces/TextmodeExportAPI#tojson | TextmodeExportAPI.toJSON API reference}

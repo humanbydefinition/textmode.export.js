@@ -1,11 +1,11 @@
-import type { TXTExportOptions } from '../../exporters/txt';
-import { overlayClasses } from '../utils/classes';
-import { CheckboxInput } from '../components/inputs/CheckboxInput';
-import { TextInput } from '../components/inputs/TextInput';
-import { Field } from '../components/base/Field';
-import { LayerTargetSelect } from '../components/inputs/LayerTargetSelect';
-import type { BladeConfig } from './Blade';
-import { Blade } from './Blade';
+import type { TXTExportOptions } from '../../exporters/txt/index.js';
+import { overlayClasses } from '../utils/classes.js';
+import { CheckboxInput } from '../components/inputs/CheckboxInput.js';
+import { TextInput } from '../components/inputs/TextInput.js';
+import { Field } from '../components/base/Field.js';
+import { LayerTargetSelect } from '../components/inputs/LayerTargetSelect.js';
+import type { BladeConfig } from './Blade.js';
+import { Blade } from './Blade.js';
 
 export class TextBlade extends Blade<TXTExportOptions> {
 	private readonly layerTarget?: LayerTargetSelect;

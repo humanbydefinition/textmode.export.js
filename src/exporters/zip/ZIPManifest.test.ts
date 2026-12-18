@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createZIPFramePath, createZIPManifest, encodeZIPManifest } from './ZIPManifest';
+import { createZIPFramePath, createZIPManifest, encodeZIPManifest } from './ZIPManifest.js';
 
 describe('ZIP manifest policy', () => {
 	it('builds the versioned manifest and stable one-based frame paths', () => {

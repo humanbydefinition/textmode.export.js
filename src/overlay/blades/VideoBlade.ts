@@ -6,17 +6,17 @@ import type {
 	VideoHardwareAcceleration,
 	VideoQualityLevel,
 	VideoRecordingState,
-} from '../../exporters/video';
-import { createVideoEncodingPlan } from '../../exporters/video/VideoEncodingPolicy';
-import { overlayClasses } from '../utils/classes';
-import { NumberInput } from '../components/inputs/NumberInput';
-import { SelectInput } from '../components/inputs/SelectInput';
-import { CheckboxInput } from '../components/inputs/CheckboxInput';
-import { Field } from '../components/base/Field';
-import { Container } from '../components/base/Container';
-import { StatusDisplay } from '../components/display/StatusDisplay';
-import type { BladeConfig } from './Blade';
-import { Blade } from './Blade';
+} from '../../exporters/video/index.js';
+import { createVideoEncodingPlan } from '../../exporters/video/VideoEncodingPolicy.js';
+import { overlayClasses } from '../utils/classes.js';
+import { NumberInput } from '../components/inputs/NumberInput.js';
+import { SelectInput } from '../components/inputs/SelectInput.js';
+import { CheckboxInput } from '../components/inputs/CheckboxInput.js';
+import { Field } from '../components/base/Field.js';
+import { Container } from '../components/base/Container.js';
+import { StatusDisplay } from '../components/display/StatusDisplay.js';
+import type { BladeConfig } from './Blade.js';
+import { Blade } from './Blade.js';
 
 const FRAME_RATE_MIN = 1;
 const FRAME_RATE_MAX = 60;

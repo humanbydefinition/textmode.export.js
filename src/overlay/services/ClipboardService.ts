@@ -1,5 +1,5 @@
-import type { ExportFormat, ExportOptionsMap } from '../types';
-import type { TextmodeExportAPI } from '../../types';
+import type { ExportFormat, ExportOptionsMap } from '../types.js';
+import type { TextmodeExportAPI } from '../../types.js';
 
 type ClipboardExportFormat = Extract<ExportFormat, 'txt' | 'json' | 'svg' | 'image'>;
 
