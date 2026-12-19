@@ -9,6 +9,7 @@ export {
 	resolveLayerExportTarget,
 	resolveLayerStackExportTargets,
 } from './LayerTarget.js';
+export { LAYER_BLEND_MODE_NAMES, getLayerBlendModeName } from './LayerBlendModeNames.js';
 export type {
 	LayerExportOptions,
 	LayerTargetOption,

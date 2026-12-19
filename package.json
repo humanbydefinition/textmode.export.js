@@ -45,6 +45,7 @@
 		"docs:dev": "textmode-docs watch",
 		"docs:build": "textmode-docs build",
 		"docs:check": "textmode-docs check",
+		"test:browser": "playwright test",
 		"preview": "textmode-build preview",
 		"test": "textmode-build test",
 		"test:watch": "textmode-build test:watch",
@@ -60,7 +61,7 @@
 		"release": "textmode-release release"
 	},
 	"peerDependencies": {
-		"textmode.js": ">=0.20.0-beta.1 <1.0.0"
+		"textmode.js": ">=0.20.0-beta.2 <1.0.0"
 	},
 	"dependencies": {
 		"@textmode/document": "^4.1.0",
@@ -69,6 +70,7 @@
 		"mediabunny": "1.66.7"
 	},
 	"devDependencies": {
+		"@playwright/test": "^1.66.1",
 		"@textmode/build": "^0.4.0",
 		"@textmode/docs": "^0.7.0",
 		"@textmode/lint": "^0.2.0",
@@ -77,7 +79,7 @@
 		"@types/node": "^26.6.12",
 		"ajv": "^8.20.0",
 		"ajv-formats": "^3.0.1",
-		"textmode.js": "^0.20.0-beta.1",
+		"textmode.js": "^0.20.0-beta.2",
 		"typescript": "^6.0.3",
 		"vite-plugin-css-injected-by-js": "^5.0.2",
 		"vitest": "^5.0.0"

@@ -22,6 +22,8 @@ import type { VideoExportProgress } from '../../exporters/video/index.js';
 import { DefaultsStore } from '../config/DefaultsStore.js';
 import overlayStyles from '../style.css?inline';
 
+const COPY_BUTTON_LABEL = 'copy to clipboard';
+
 interface FormatContext {
 	definition: FormatDefinition<ExportFormat>;
 	blade: Blade<ExportOptionsMap[ExportFormat]>;
@@ -55,6 +57,7 @@ export class OverlayController {
 	private _overlayElement!: HTMLDivElement;
 	private _optionsContainer!: HTMLDivElement;
 	private _copyButtonContainer!: HTMLDivElement;
+	private _svgStatus!: HTMLDivElement;
 	private _positionService!: PositionService;
 
 	private _header = new Header();
@@ -64,10 +67,12 @@ export class OverlayController {
 		options: [],
 	});
 	private _exportButton = new Button({ label: 'download file', fullWidth: true, variant: 'primary' });
-	private _copyButton = new Button({ label: 'copy to clipboard', fullWidth: true, variant: 'primary' });
+	private _copyButton = new Button({ label: COPY_BUTTON_LABEL, fullWidth: true, variant: 'primary' });
 
 	private _currentFormat: ExportFormat;
 	private _currentBlade?: FormatContext;
+	private _copyRequest?: symbol;
+	private _svgStatusRequest?: symbol;
 
 	private readonly _handleFormatSelectChange = () => {
 		this._handleFormatChange(this._formatSelect.value);
@@ -202,6 +207,8 @@ export class OverlayController {
 	}
 
 	public $dispose(): void {
+		this._copyRequest = undefined;
+		this._clearSVGStatus();
 		if (this._formatSelect.isMounted()) {
 			this._formatSelect.selectElement.removeEventListener('change', this._handleFormatSelectChange);
 		}
@@ -326,8 +333,14 @@ export class OverlayController {
 		this._overlayElement.appendChild(this._copyButtonContainer);
 
 		this._copyButton.mount(this._copyButtonContainer);
-		this._copyButton.buttonElement.dataset.defaultLabel = 'copy to clipboard';
 		this._copyButton.buttonElement.addEventListener('click', this._handleCopyClickSafe);
+		this._svgStatus = document.createElement('div');
+		this._svgStatus.classList.add(overlayClasses.status, overlayClasses.svgStatus);
+		this._svgStatus.setAttribute('role', 'status');
+		this._svgStatus.setAttribute('aria-live', 'polite');
+		this._svgStatus.setAttribute('aria-atomic', 'true');
+		this._svgStatus.hidden = true;
+		this._overlayElement.appendChild(this._svgStatus);
 	}
 
 	private _prepareFormatOptions(): void {
@@ -391,6 +404,7 @@ export class OverlayController {
 	}
 
 	private _handleFormatChange(format: ExportFormat): void {
+		this._clearSVGStatus();
 		this._currentFormat = format;
 		this._state.$set({ format });
 		this._switchFormat(format);
@@ -426,6 +440,8 @@ export class OverlayController {
 	private _updateCopyButtonState(): void {
 		const supportsClipboard = this._currentBlade?.definition.supportsClipboard ?? false;
 		this._copyButtonContainer.style.display = supportsClipboard ? 'flex' : 'none';
+		this._copyRequest = undefined;
+		this._copyButton.setLabel(COPY_BUTTON_LABEL);
 		this._copyButton.setDisabled(!supportsClipboard);
 	}
 
@@ -436,9 +452,18 @@ export class OverlayController {
 
 		const format = this._currentBlade.definition.format;
 		const options = this._currentBlade.blade.getOptions();
+		const svgRequest = format === 'svg' ? this._beginSVGAction() : undefined;
 
 		if (!this._currentBlade.blade.validate()) {
 			console.warn('[textmode-export] Export options failed validation');
+			if (format === 'svg') {
+				this._setSVGStatus(
+					new TypeError(
+						'[textmode-export] SVG strokeWidth must be a finite number greater than or equal to zero.'
+					),
+					svgRequest
+				);
+			}
 			return;
 		}
 
@@ -472,6 +497,12 @@ export class OverlayController {
 		this._exportButton.setLabel('exporting…');
 		try {
 			await this._exportService.$requestExport(format, options);
+		} catch (error) {
+			if (format === 'svg') {
+				this._setSVGStatus(error, svgRequest);
+				return;
+			}
+			throw error;
 		} finally {
 			this._exportButton.setDisabled(false);
 			this._exportButton.setLabel('download file');
@@ -484,9 +515,9 @@ export class OverlayController {
 		}
 		const format = this._currentBlade.definition.format;
 		const options = this._currentBlade.blade.getOptions();
-		const button = this._copyButton.buttonElement;
-		const defaultLabel = button.dataset.defaultLabel ?? 'copy to clipboard';
-
+		const svgRequest = format === 'svg' ? this._beginSVGAction() : undefined;
+		const request = Symbol();
+		this._copyRequest = request;
 		this._copyButton.setDisabled(true);
 		this._copyButton.setLabel('copying…');
 		try {
@@ -506,16 +537,42 @@ export class OverlayController {
 				default:
 					return;
 			}
-			this._copyButton.setLabel('copied!');
+			if (this._copyRequest === request) this._copyButton.setLabel('copied!');
 		} catch (error) {
+			if (this._copyRequest !== request) return;
 			console.error('[textmode-export] Failed to copy to clipboard', error);
 			this._copyButton.setLabel('copy failed!');
+			this._setSVGStatus(error, svgRequest);
 		} finally {
-			window.setTimeout(() => {
-				this._copyButton.setLabel(defaultLabel);
-				this._copyButton.setDisabled(false);
-			}, 1200);
+			if (this._copyRequest === request) {
+				window.setTimeout(() => {
+					if (this._copyRequest !== request) return;
+					this._copyRequest = undefined;
+					this._copyButton.setLabel(COPY_BUTTON_LABEL);
+					this._copyButton.setDisabled(false);
+				}, 1200);
+			}
 		}
+	}
+
+	private _beginSVGAction(): symbol {
+		this._clearSVGStatus();
+		const request = Symbol();
+		this._svgStatusRequest = request;
+		return request;
+	}
+
+	private _setSVGStatus(error: unknown, request: symbol | undefined): void {
+		if (!request || this._svgStatusRequest !== request || !this._svgStatus) return;
+		this._svgStatus.textContent = error instanceof Error ? error.message : 'SVG export failed.';
+		this._svgStatus.hidden = false;
+	}
+
+	private _clearSVGStatus(): void {
+		this._svgStatusRequest = undefined;
+		if (!this._svgStatus) return;
+		this._svgStatus.textContent = '';
+		this._svgStatus.hidden = true;
 	}
 
 	private _updateExportButton(): void {

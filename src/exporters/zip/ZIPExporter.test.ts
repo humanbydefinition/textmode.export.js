@@ -47,12 +47,45 @@ function createTextmodifierMock() {
 	canvas.width = 640;
 	canvas.height = 480;
 	const base = {
-		grid: { width: 640, height: 480 },
+		grid: { width: 640, height: 480, cols: 80, rows: 30, cellWidth: 8, cellHeight: 16 },
 		font: {},
 		drawFramebuffer: {},
 		isVisible: () => true,
+		opacity: () => 1,
+		blendMode: () => 0,
+		offset: () => ({ x: 0, y: 0 }),
+		rotateZ: () => 0,
+		background: null,
 	};
-	return { canvas, layers: { base, all: [] } } as never;
+	return { canvas, width: 640, height: 480, layers: { base, all: [] } } as never;
+}
+
+function createSVGTextmodifierMock(fontOverride?: unknown) {
+	const framebuffer = {
+		readPixels(attachment: number) {
+			if (attachment === 0) return Uint8Array.from([255, 255, 0, 0]);
+			return Uint8Array.from([0, 0, 0, 0]);
+		},
+	};
+	const grid = { cols: 1, rows: 1, cellWidth: 8, cellHeight: 16, width: 8, height: 16, offsetX: 0, offsetY: 0 };
+	const font = fontOverride ?? {
+		characters: [],
+		characterMap: new Map(),
+		fontSize: 16,
+		font: { head: { unitsPerEm: 1000 }, hhea: { ascender: 800 } },
+	};
+	const base = {
+		grid,
+		font,
+		drawFramebuffer: framebuffer,
+		isVisible: () => true,
+		opacity: () => 1,
+		blendMode: () => 0,
+		offset: () => ({ x: 0, y: 0 }),
+		rotateZ: () => 0,
+		background: null,
+	};
+	return { width: 16, height: 16, layers: { base, all: [] } } as never;
 }
 
 describe('ZIPExporter', () => {
@@ -182,6 +215,102 @@ describe('ZIPExporter', () => {
 				compression,
 			});
 		}
+	});
+
+	it('writes real SVG ZIP frames with matching manifest dimensions for all and selected targets', async () => {
+		const textmodifier = createSVGTextmodifierMock();
+		const createSVGDriver = () =>
+			createDriver(async ({ frameCount, onFrame }) => {
+				for (let frameIndex = 0; frameIndex < frameCount; frameIndex++) {
+					await onFrame({ frameIndex, canvas: document.createElement('canvas') });
+				}
+			});
+
+		for (const [target, width] of [
+			['all', 16],
+			['selected', 8],
+		] as const) {
+			const blob = await new ZIPExporter(textmodifier, vi.fn() as never, {
+				createDriver: createSVGDriver,
+			}).$generateZIPBlob({ format: 'svg', filename: `svg-${target}`, frameCount: 1, frameOptions: { target } });
+			const archive = unzipSync(new Uint8Array(await blob.arrayBuffer()));
+			const stem = `svg-${target}`;
+			const manifest = JSON.parse(new TextDecoder().decode(archive[`${stem}/manifest.json`])) as {
+				width: number;
+				height: number;
+			};
+			const svg = new TextDecoder().decode(archive[`${stem}/frames/frame-000001.svg`]);
+			const parsed = new DOMParser().parseFromString(svg, 'image/svg+xml');
+			expect(manifest).toMatchObject({ width, height: 16 });
+			expect(parsed.documentElement.getAttribute('width')).toBe(String(width));
+			expect(parsed.querySelector('parsererror')).toBeNull();
+		}
+	});
+
+	it('aborts SVG ZIP exports when any target layer uses a tileset', async () => {
+		const tileset = { sourceData: { copyTilePixels: () => new Uint8Array() } };
+		for (const target of ['all', 'selected'] as const) {
+			const writer = new FakeWriter();
+			const exporter = new ZIPExporter(createSVGTextmodifierMock(tileset), vi.fn() as never, {
+				createDriver: () =>
+					createDriver(async ({ onFrame }) => {
+						await onFrame({ frameIndex: 0, canvas: document.createElement('canvas') });
+					}),
+				createWriter: () => writer,
+			});
+
+			await expect(
+				exporter.$generateZIPBlob({
+					format: 'svg',
+					filename: `tileset-${target}`,
+					frameCount: 1,
+					frameOptions: { target },
+				})
+			).rejects.toMatchObject({
+				code: 'ZIP_EXPORT_FAILED',
+				message:
+					'[textmode-export] SVG export only supports TextmodeFont layers; layer "base" uses a TextmodeTileset.',
+				cause: expect.objectContaining({
+					message:
+						'[textmode-export] SVG export only supports TextmodeFont layers; layer "base" uses a TextmodeTileset.',
+				}),
+			});
+			expect(writer.aborted).toBe(true);
+			expect(writer.entries).toHaveLength(0);
+		}
+	});
+
+	it('aborts an SVG ZIP when a frame changes dimensions and skips that frame serialization', async () => {
+		const writer = new FakeWriter();
+		let dimensionReads = 0;
+		const serialize = vi.fn(async () => new Uint8Array([1]));
+		const serializer: ZIPFrameSerializer = {
+			extension: '.svg',
+			compression: 'deflate',
+			getDimensions: () => {
+				dimensionReads++;
+				return dimensionReads === 1 ? { width: 640, height: 480 } : { width: 320, height: 240 };
+			},
+			serialize,
+		};
+		const driver = createDriver(async ({ onFrame }) => {
+			const canvas = document.createElement('canvas');
+			await onFrame({ frameIndex: 0, canvas });
+			await onFrame({ frameIndex: 1, canvas });
+		});
+		const exporter = new ZIPExporter({ canvas: driver.canvas } as never, vi.fn() as never, {
+			createDriver: () => driver,
+			createWriter: () => writer,
+			resolveSerializer: () => serializer,
+		});
+
+		await expect(exporter.$generateZIPBlob({ format: 'svg', frameCount: 2 })).rejects.toMatchObject({
+			code: 'ZIP_EXPORT_FAILED',
+			message: 'SVG frame dimensions changed during ZIP capture.',
+		});
+		expect(writer.aborted).toBe(true);
+		expect(serialize).toHaveBeenCalledTimes(1);
+		expect(writer.entries).toHaveLength(2);
 	});
 
 	it('rejects JSON as a ZIP frame format at runtime', async () => {

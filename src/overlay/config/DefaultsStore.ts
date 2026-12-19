@@ -42,11 +42,16 @@ export class DefaultsStore {
 	}
 
 	merge(patch: ExportDefaultsPatch): void {
+		const { target: svgTarget, ...svgOptions } = patch.svg ?? {};
+		if (svgTarget !== undefined && svgTarget !== 'selected' && svgTarget !== 'all') {
+			throw new TypeError("[textmode-export] SVG target must be 'selected' or 'all'.");
+		}
 		if (patch.format) this._defaults.format = patch.format;
 		if (patch.txt) Object.assign(this._defaults.txt, patch.txt);
 		if (patch.json) Object.assign(this._defaults.json, patch.json);
 		if (patch.image) Object.assign(this._defaults.image, patch.image);
-		if (patch.svg) Object.assign(this._defaults.svg, patch.svg);
+		if (patch.svg) Object.assign(this._defaults.svg, svgOptions);
+		if (svgTarget !== undefined) this._defaults.svg.target = svgTarget;
 		if (patch.gif) Object.assign(this._defaults.gif, patch.gif);
 		if (patch.video) Object.assign(this._defaults.video, patch.video);
 	}

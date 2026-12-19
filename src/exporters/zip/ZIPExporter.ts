@@ -107,10 +107,22 @@ export class ZIPExporter {
 			const driver =
 				this._dependencies.createDriver?.() ??
 				new FrameSequenceDriver(this._textmodifier, this._registerPostDrawHook);
-			const dimensions = serializer.getDimensions({
-				canvas: driver.canvas,
-				frameOptions: generationOptions.frameOptions,
-			});
+			const isSVG = generationOptions.format === 'svg';
+			let dimensions = isSVG
+				? undefined
+				: serializer.getDimensions({ canvas: driver.canvas, frameOptions: generationOptions.frameOptions });
+			const addManifest = (size: { width: number; height: number }) => {
+				const manifest = createZIPManifest({
+					createdAt,
+					format: generationOptions.format,
+					frameCount: generationOptions.frameCount,
+					frameRate: generationOptions.frameRate,
+					width: size.width,
+					height: size.height,
+					extension: serializer.extension,
+				});
+				return archiveWriter.$addEntry(`${rootStem}/manifest.json`, encodeZIPManifest(manifest), 'deflate');
+			};
 			this._emitProgress(generationOptions, {
 				state: 'capturing',
 				frameIndex: 0,
@@ -118,17 +130,10 @@ export class ZIPExporter {
 				progress: 0,
 			});
 			this._throwIfAborted(generationOptions.signal);
-			const manifest = createZIPManifest({
-				createdAt,
-				format: generationOptions.format,
-				frameCount: generationOptions.frameCount,
-				frameRate: generationOptions.frameRate,
-				width: dimensions.width,
-				height: dimensions.height,
-				extension: serializer.extension,
-			});
-			await archiveWriter.$addEntry(`${rootStem}/manifest.json`, encodeZIPManifest(manifest), 'deflate');
-			this._throwIfAborted(generationOptions.signal);
+			if (dimensions) {
+				await addManifest(dimensions);
+				this._throwIfAborted(generationOptions.signal);
+			}
 
 			await driver.$render({
 				frameCount: generationOptions.frameCount,
@@ -137,12 +142,36 @@ export class ZIPExporter {
 				signal: generationOptions.signal,
 				onFrame: async ({ frameIndex, canvas }) => {
 					this._throwIfAborted(generationOptions.signal);
+					const frameDimensions = isSVG
+						? serializer.getDimensions({ canvas, frameOptions: generationOptions.frameOptions })
+						: undefined;
+					if (frameDimensions) {
+						const { width, height } = frameDimensions;
+						if (!Number.isFinite(width) || width <= 0 || !Number.isFinite(height) || height <= 0) {
+							throw new ZIPExportError(
+								'ZIP_EXPORT_FAILED',
+								'SVG dimensions must be positive finite numbers.'
+							);
+						}
+						if (dimensions && (width !== dimensions.width || height !== dimensions.height)) {
+							throw new ZIPExportError(
+								'ZIP_EXPORT_FAILED',
+								'SVG frame dimensions changed during ZIP capture.'
+							);
+						}
+					}
 					const bytes = await serializer.serialize({
 						canvas,
 						frameOptions: generationOptions.frameOptions,
 						createdAt,
 					});
 					this._throwIfAborted(generationOptions.signal);
+					if (frameDimensions && !dimensions) {
+						// Preparation can change the selected layer's grid before frame zero.
+						dimensions = frameDimensions;
+						await addManifest(dimensions);
+						this._throwIfAborted(generationOptions.signal);
+					}
 					await archiveWriter.$addEntry(
 						createZIPFramePath(rootStem, frameIndex, serializer.extension),
 						bytes,

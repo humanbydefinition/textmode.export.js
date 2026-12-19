@@ -19,7 +19,10 @@ export type ExportOptionsMap = {
 export type TXTOverlayDefaults = Pick<TXTExportOptions, 'preserveTrailingSpaces' | 'emptyCharacter'>;
 export type JSONOverlayDefaults = Pick<JSONExportOptions, 'target' | 'pretty' | 'includeMetadata' | 'colorMode'>;
 export type ImageOverlayDefaults = Pick<ImageExportOptions, 'format' | 'scale'>;
-export type SVGOverlayDefaults = Pick<SVGExportOptions, 'includeBackgroundRectangles' | 'drawMode' | 'strokeWidth'>;
+export type SVGOverlayDefaults = Pick<
+	SVGExportOptions,
+	'target' | 'includeBackgroundRectangles' | 'drawMode' | 'strokeWidth'
+>;
 export type GIFOverlayDefaults = Pick<GIFExportOptions, 'frameCount' | 'frameRate' | 'scale' | 'repeat'>;
 export type VideoOverlayDefaults = Pick<
 	VideoExportOptions,

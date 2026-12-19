@@ -34,8 +34,11 @@ describe('getExportFormatDefinitions', () => {
 			blade.mount(container);
 			const options = blade.getOptions() as { layer?: TextmodeLayer; target?: string };
 
-			if (definition.format === 'txt' || definition.format === 'svg') {
+			if (definition.format === 'txt') {
 				expect(options.layer).toBe(layer);
+			} else if (definition.format === 'svg') {
+				expect(options.target).toBe('all');
+				expect(options.layer).toBeUndefined();
 			} else if (definition.format === 'json') {
 				expect(options.target).toBe('all');
 				expect(options.layer).toBeUndefined();
