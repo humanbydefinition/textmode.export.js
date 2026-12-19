@@ -57,6 +57,7 @@ const t = textmode.create({
 	height: 67,
 	pixelDensity: 1,
 	fontSize: 8,
+	loadingScreen: { transition: 'none' },
 	plugins: [ExportPlugin],
 });
 const userLayer = t.layers.add({ fontSize: 8 });
@@ -96,6 +97,7 @@ async function createDensityScene(): Promise<void> {
 		height: 17,
 		pixelDensity: 2,
 		fontSize: 8,
+		loadingScreen: { transition: 'none' },
 		plugins: [ExportPlugin],
 	});
 	densityTextmodifier.draw(() => {
