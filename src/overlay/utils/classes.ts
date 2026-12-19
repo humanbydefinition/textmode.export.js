@@ -23,6 +23,7 @@ export const overlayClasses = {
 	status: 'textmode-export-overlay__status',
 	statusGif: 'textmode-export-overlay__status--gif',
 	statusVideo: 'textmode-export-overlay__status--video',
+	svgStatus: 'textmode-export-overlay__status--svg-error',
 	statusTitle: 'textmode-export-overlay__status-title',
 	statusValue: 'textmode-export-overlay__status-value',
 	divider: 'textmode-export-overlay__divider',

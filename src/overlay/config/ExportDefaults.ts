@@ -17,6 +17,7 @@ export const CURATED_DEFAULTS: Readonly<ExportDefaults> = Object.freeze({
 		scale: 1,
 	}),
 	svg: Object.freeze({
+		target: 'all',
 		includeBackgroundRectangles: true,
 		drawMode: 'fill',
 		strokeWidth: 1,

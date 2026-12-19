@@ -11,6 +11,7 @@ describe('DefaultsStore', () => {
 		expect(store.current.json).toMatchObject({ target: 'all', pretty: true, includeMetadata: true });
 		expect(store.current.image).toMatchObject({ format: 'png', scale: 1 });
 		expect(store.current.svg).toMatchObject({
+			target: 'all',
 			includeBackgroundRectangles: true,
 			drawMode: 'fill',
 			strokeWidth: 1,
@@ -22,6 +23,19 @@ describe('DefaultsStore', () => {
 			frameRate: 60,
 			quality: 'medium',
 		});
+	});
+
+	it('validates SVG targets before mutating a defaults patch and restores all on reset', () => {
+		const store = new DefaultsStore();
+		store.merge({ svg: { target: 'selected' } });
+		expect(store.get('svg').target).toBe('selected');
+		expect(() => store.merge({ format: 'image', svg: { target: 'current' } as never })).toThrow(TypeError);
+		expect(store.current.format).toBe('txt');
+		expect(store.get('svg').target).toBe('selected');
+		store.merge({ svg: { target: undefined, strokeWidth: 3 } });
+		expect(store.get('svg')).toMatchObject({ target: 'selected', strokeWidth: 3 });
+		store.reset('svg');
+		expect(store.get('svg').target).toBe('all');
 	});
 
 	it('merges a partial patch', () => {

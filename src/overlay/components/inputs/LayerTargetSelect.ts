@@ -1,5 +1,5 @@
 import type { TextmodeLayer } from 'textmode.js';
-import type { LayerTargetProvider } from '../../../exporters/base/index.js';
+import type { LayerTargetOption, LayerTargetProvider } from '../../../exporters/base/index.js';
 import { Field } from '../base/Field.js';
 import { Component } from '../base/Component.js';
 import { SelectInput } from './SelectInput.js';
@@ -13,6 +13,12 @@ export class LayerTargetSelect extends Component<void> {
 	private readonly provider: LayerTargetProvider;
 	private readonly field: Field;
 	private readonly select: SelectInput<string>;
+	private selectedLayer?: TextmodeLayer;
+	private displayedOptions: LayerTargetOption[] = [];
+	private readonly handleLayerChange = () => {
+		this.selectedLayer = this.displayedOptions.find((option) => option.id === this.select.value)?.layer;
+		this.refresh();
+	};
 
 	constructor(props: LayerTargetSelectProps) {
 		super();
@@ -38,14 +44,16 @@ export class LayerTargetSelect extends Component<void> {
 	}
 
 	get layer(): TextmodeLayer | undefined {
-		const layer = this.provider.getLayerById(this.select.value);
-		if (layer) {
-			return layer;
-		}
+		this.refresh();
+		return this.selectedLayer;
+	}
 
-		const fallback = this.provider.getDefaultId();
-		this.select.value = fallback;
-		return this.provider.getLayerById(fallback);
+	get selectElement(): HTMLSelectElement {
+		return this.select.selectElement;
+	}
+
+	get fieldElement(): HTMLElement {
+		return this.field.root;
 	}
 
 	setDisabled(disabled: boolean): void {
@@ -54,18 +62,35 @@ export class LayerTargetSelect extends Component<void> {
 
 	refresh(): void {
 		const options = this.provider.getOptions();
-		const currentValue = this.select.isMounted() ? this.select.value : this.provider.getDefaultId();
-		const nextValue = options.some((option) => option.id === currentValue)
-			? currentValue
-			: this.provider.getDefaultId();
-		this.select.update({
-			options: options.map((option) => ({ value: option.id, label: option.label })),
-			defaultValue: nextValue,
-		});
-		this.select.value = nextValue;
+		const retained = options.find((option) => option.layer === this.selectedLayer);
+		const nextOption =
+			retained ?? options.find((option) => option.id === this.provider.getDefaultId()) ?? options[0];
+		const nextValue = nextOption?.id ?? '';
+		const optionsChanged =
+			options.length !== this.displayedOptions.length ||
+			options.some(({ id, label, layer }, index) => {
+				const displayed = this.displayedOptions[index];
+				return id !== displayed?.id || label !== displayed.label || layer !== displayed.layer;
+			});
+		if (optionsChanged) {
+			this.displayedOptions = options;
+			this.select.update({
+				options: options.map(({ id, label }) => ({ value: id, label })),
+				defaultValue: nextValue,
+			});
+		}
+		if (!this.select.isMounted() || this.select.value !== nextValue) {
+			this.select.value = nextValue;
+		}
+		this.selectedLayer = nextOption?.layer;
+	}
+
+	protected override onMount(): void {
+		this.select.selectElement.addEventListener('change', this.handleLayerChange);
 	}
 
 	protected override _onUnmount(): void {
+		this.select.selectElement.removeEventListener('change', this.handleLayerChange);
 		this.select.unmount();
 		this.field.unmount();
 	}

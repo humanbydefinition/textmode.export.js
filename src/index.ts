@@ -8,8 +8,8 @@
  * Use **canvas capture** for the rendered image on screen: PNG, JPEG, WebP,
  * GIF, and video preserve compositing, filters, shaders, and post-processing.
  * Use **layer data export** when the artwork should stay editable or machine
- * readable: TXT and SVG read from the selected layer, while JSON can describe
- * either the selected layer or the full layer stack.
+ * readable: TXT reads the selected layer, SVG includes all managed layers by
+ * default, and JSON can describe either the selected layer or the full stack.
  *
  * Start with {@link ExportPlugin}, then call the helpers added to your sketch
  * or use the built-in export overlay. For recipes and format trade-offs, read
@@ -34,7 +34,7 @@
  * Capture deterministic PNG, JPEG, WebP, SVG, or TXT frames in a code-only ZIP archive.
  *
  * @categoryDescription Layer data export
- * Export selected-layer text or vector data as TXT or SVG.
+ * Export selected-layer text as TXT or selected-layer or full-stack vector data as SVG.
  *
  * @categoryDescription JSON document data
  * Export selected-layer or full-stack document data as JSON.
@@ -65,7 +65,7 @@ export type {
 } from './types.js';
 export type { TextmodeExportAPI, ExportOverlayController } from './types.js';
 export type { ImageExportOptions } from './exporters/image/index.js';
-export type { SVGExportOptions } from './exporters/svg/index.js';
+export type { SVGExportOptions, SVGExportTarget } from './exporters/svg/index.js';
 export type { TXTExportOptions } from './exporters/txt/index.js';
 export { JSONSequenceExportError } from './exporters/json/index.js';
 export type {

@@ -11,6 +11,18 @@ import { Blade } from './Blade.js';
 
 export class SVGBlade extends Blade<SVGExportOptions> {
 	private readonly layerTarget?: LayerTargetSelect;
+	private layerTargetContainer?: HTMLElement;
+
+	private target = this._manageComponent(
+		new SelectInput<NonNullable<SVGExportOptions['target']>>({
+			id: 'textmode-export-svg-target',
+			options: [
+				{ value: 'all', label: 'all layers' },
+				{ value: 'selected', label: 'selected layer' },
+			],
+			defaultValue: 'all',
+		})
+	);
 
 	private includeBackground = this._manageComponent(
 		new CheckboxInput({
@@ -54,7 +66,20 @@ export class SVGBlade extends Blade<SVGExportOptions> {
 		const container = document.createElement('div');
 		container.classList.add(overlayClasses.stack);
 
-		this.layerTarget?.mount(container);
+		const targetField = new Field({
+			label: 'layers',
+			labelFor: 'textmode-export-svg-target',
+			variant: 'full',
+		});
+		targetField.mount(container);
+		this.target.mount(targetField.root);
+		this.target.selectElement.addEventListener('change', () => this.updateLayerTargetVisibility());
+
+		if (this.layerTarget) {
+			this.layerTargetContainer = document.createElement('div');
+			this.layerTarget.mount(this.layerTargetContainer);
+			container.appendChild(this.layerTargetContainer);
+		}
 		this.includeBackground.mount(container);
 
 		const row = new Container('row');
@@ -79,13 +104,15 @@ export class SVGBlade extends Blade<SVGExportOptions> {
 
 		this.drawMode.selectElement.addEventListener('change', () => this.updateStrokeControls());
 		this.updateStrokeControls();
+		this.updateLayerTargetVisibility();
 
 		return container;
 	}
 
 	getOptions(): SVGExportOptions {
 		return {
-			layer: this.layerTarget?.layer,
+			target: this.target.value,
+			layer: this.target.value === 'selected' ? this.layerTarget?.layer : undefined,
 			includeBackgroundRectangles: this.includeBackground.checked,
 			drawMode: this.drawMode.value,
 			strokeWidth: Number.parseFloat(this.strokeWidth.value),
@@ -93,7 +120,12 @@ export class SVGBlade extends Blade<SVGExportOptions> {
 	}
 
 	setDefaults(values: Partial<SVGExportOptions>): void {
-		Object.assign(this._config.defaultOptions, values);
+		const { target, ...options } = values;
+		if (target !== undefined && target !== 'selected' && target !== 'all') {
+			throw new TypeError("[textmode-export] SVG target must be 'selected' or 'all'.");
+		}
+		Object.assign(this._config.defaultOptions, options);
+		if (target !== undefined) this._config.defaultOptions.target = target;
 		this.reset();
 	}
 
@@ -122,9 +154,24 @@ export class SVGBlade extends Blade<SVGExportOptions> {
 
 	private applyDefaults(): void {
 		const defaults = this._config.defaultOptions;
+		this.target.value = defaults.target ?? 'all';
 		this.includeBackground.checked = defaults.includeBackgroundRectangles ?? true;
 		this.drawMode.value = defaults.drawMode ?? 'fill';
 		this.strokeWidth.value = String(defaults.strokeWidth ?? 1);
 		this.strokeWidth.refresh();
+		this.updateLayerTargetVisibility();
+	}
+
+	private updateLayerTargetVisibility(): void {
+		const selected = this.target.value === 'selected';
+		const root = this.layerTargetContainer?.getRootNode();
+		const activeElement = root instanceof ShadowRoot ? root.activeElement : document.activeElement;
+		if (!selected && this.layerTargetContainer?.contains(activeElement)) {
+			this.target.selectElement.focus();
+		}
+		if (this.layerTargetContainer) {
+			this.layerTargetContainer.hidden = !selected;
+		}
+		this.layerTarget?.setDisabled(!selected);
 	}
 }

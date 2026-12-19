@@ -21,7 +21,7 @@
 				{
 					"title": "ExportPlugin.defaults",
 					"sourceFile": "examples/ExportPlugin/defaults/sketch.js",
-					"description": "Presets overlay formats and options with setDefaults, reads getDefaults, and restores curated values with resetDefaults.",
+					"description": "Sets a selected-layer SVG preset and uses resetDefaults to restore the all-layer SVG default.",
 					"status": "good"
 				},
 				{
@@ -39,7 +39,7 @@
 				{
 					"title": "ExportPlugin.svgExport",
 					"sourceFile": "examples/ExportPlugin/svgExport/sketch.js",
-					"description": "Exports a character landscape as an SVG using saveSVG and a vector font.",
+					"description": "Exports a two-layer SVG with screen blending, and a selected-layer SVG on a separate gesture.",
 					"status": "good"
 				},
 				{
@@ -69,7 +69,7 @@
 				{
 					"title": "ExportPlugin.zipSequence",
 					"sourceFile": "examples/ExportPlugin/zipSequence/sketch.js",
-					"description": "Packs PNG frames into a ZIP archive with toZipBlob and saveZip, including progress feedback.",
+					"description": "Packs PNG or multi-layer SVG frames into a ZIP archive with toZipBlob and saveZip.",
 					"status": "good"
 				}
 			]

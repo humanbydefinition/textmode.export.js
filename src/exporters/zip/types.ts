@@ -154,7 +154,11 @@ export interface ZIPFrameOptionsMap {
 	 */
 	webp: Omit<ImageExportOptions, 'filename' | 'format'>;
 	/**
-	 * SVG layer settings, such as `drawMode`. See {@link SVGExportOptions}.
+	 * SVG settings, such as `target` and `drawMode`. Defaults to all managed layers
+	 * and the backing-store canvas dimensions. Use `{ target: 'selected' }` for a
+	 * base-layer frame with the legacy grid dimensions. Every SVG frame must keep the
+	 * same dimensions as the first frame in the archive. All exported layers must use
+	 * `TextmodeFont`; any tileset layer in all mode, including hidden layers, fails the capture. See {@link SVGExportOptions}.
 	 *
 	 * @see {@link https://code.textmode.art/api/textmode.export.js/interfaces/ZIPFrameOptionsMap#property-svg | ZIPFrameOptionsMap.svg API reference}
 	 */
@@ -198,6 +202,21 @@ export interface ZIPFrameOptionsMap {
  *     frameOptions: { drawMode: 'stroke', strokeWidth: 1.5 },
  * });
  * ```
+ *
+ * @example
+ * Capture base-layer SVG frames with the legacy grid crop:
+ * ```ts
+ * await t.saveZip({
+ *     format: 'svg',
+ *     frameCount: 60,
+ *     frameRate: 30,
+ *     frameOptions: { target: 'selected' },
+ * });
+ * ```
+ *
+ * SVG ZIP frames must keep one width and height throughout the capture. All-layer
+ * frames use the canvas backing-store dimensions; selected frames use the selected
+ * layer's grid dimensions.
  *
  * @category ZIP frame-sequence export
  * @see {@link https://code.textmode.art/api/textmode.export.js/type-aliases/ZIPExportOptions | ZIPExportOptions API reference}

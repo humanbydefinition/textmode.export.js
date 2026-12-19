@@ -46,9 +46,25 @@ function rasterSerializer(format: 'png' | 'jpg' | 'webp'): ZIPFrameSerializer {
 	};
 }
 
-function textSerializer(format: 'svg' | 'txt', textmodifier: Textmodifier): ZIPFrameSerializer {
+function svgSerializer(textmodifier: Textmodifier): ZIPFrameSerializer {
+	const exporter = new SVGExporter();
 	return {
-		extension: `.${format}`,
+		extension: '.svg',
+		compression: 'deflate',
+		getDimensions({ frameOptions }) {
+			const clean = sanitizedOptions(frameOptions) as SVGExportOptions;
+			return exporter.$getDimensions(textmodifier, clean);
+		},
+		async serialize({ frameOptions }) {
+			const clean = sanitizedOptions(frameOptions) as SVGExportOptions;
+			return textEncoder.encode(exporter.$generateSVG(textmodifier, clean));
+		},
+	};
+}
+
+function textSerializer(textmodifier: Textmodifier): ZIPFrameSerializer {
+	return {
+		extension: '.txt',
 		compression: 'deflate',
 		getDimensions({ frameOptions }) {
 			const clean = sanitizedOptions(frameOptions);
@@ -57,9 +73,7 @@ function textSerializer(format: 'svg' | 'txt', textmodifier: Textmodifier): ZIPF
 		},
 		async serialize({ frameOptions }) {
 			const clean = sanitizedOptions(frameOptions);
-			let output: string;
-			if (format === 'svg') output = new SVGExporter().$generateSVG(textmodifier, clean as SVGExportOptions);
-			else output = new TXTExporter().$generateTXT(textmodifier, clean as TXTExportOptions);
+			const output = new TXTExporter().$generateTXT(textmodifier, clean as TXTExportOptions);
 			return textEncoder.encode(output);
 		},
 	};
@@ -73,7 +87,7 @@ export function createZIPFrameSerializerRegistry(
 		png: rasterSerializer('png'),
 		jpg: rasterSerializer('jpg'),
 		webp: rasterSerializer('webp'),
-		svg: textSerializer('svg', textmodifier),
-		txt: textSerializer('txt', textmodifier),
+		svg: svgSerializer(textmodifier),
+		txt: textSerializer(textmodifier),
 	} satisfies Record<ZIPFrameFormat, ZIPFrameSerializer>;
 }
