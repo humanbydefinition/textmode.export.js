@@ -37,7 +37,7 @@ t.saveSVG({ target: 'selected', layer: detailLayer });
 
 Hidden layers keep metadata but do not include cached pixels. Glyph path coordinates are rounded to two decimal places. Some viewers do not support SVG CSS blending. Font outlines and transformed semitransparent cell fills can differ from the live canvas because SVG uses vector path edges.
 
-For `background: 'layer'`, full-stack export uses `layers.compositeBackground` when the renderer provides it. With older `textmode.js` versions, a hidden base layer causes an error for this option because the composite backdrop is unavailable. Use a newer renderer, a transparent background, or an explicit color.
+For `background: 'layer'`, full-stack export uses the backdrop from the most recent completed layer composite. This requires `textmode.js` 0.20.0-beta.2 or newer and at least one completed composite.
 
 ## Try it online first
 

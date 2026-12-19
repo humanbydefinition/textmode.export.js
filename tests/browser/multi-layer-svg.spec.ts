@@ -155,10 +155,9 @@ test('preserves the base backdrop as base opacity changes', async ({ page, brows
 test('matches the hidden base backdrop after upper-layer background changes', async ({ page, browserName }) => {
 	test.skip(browserName !== 'chromium', 'Canvas pixel capture differs in headless Firefox and WebKit.');
 	await openFixture(page);
-	const supported = await page.evaluate(
-		() => 'compositeBackground' in (window as BrowserWindow).multiLayerSVG.t.layers
+	expect(await page.evaluate(() => 'compositeBackground' in (window as BrowserWindow).multiLayerSVG.t.layers)).toBe(
+		true
 	);
-	test.skip(!supported, 'Requires textmode.js with layers.compositeBackground.');
 	const cleared = await page.evaluate(() =>
 		(window as BrowserWindow).multiLayerSVG.captureBaseState(false, 1, false)
 	);
