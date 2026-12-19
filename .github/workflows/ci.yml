@@ -5,6 +5,7 @@ on:
         branches: [dev, beta, main]
     push:
         branches: [dev, beta, main]
+    workflow_dispatch:
 
 concurrency:
     group: ${{ github.workflow }}-${{ github.ref }}
@@ -95,7 +96,10 @@ jobs:
         name: Release
         needs: [check, check-latest, check-browser]
         runs-on: ubuntu-latest
-        if: github.event_name == 'push' && (github.ref == 'refs/heads/beta' || github.ref == 'refs/heads/main')
+        if: >-
+            (github.event_name == 'push' ||
+            (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/beta')) &&
+            (github.ref == 'refs/heads/beta' || github.ref == 'refs/heads/main')
         environment:
             name: npm-publish
 
