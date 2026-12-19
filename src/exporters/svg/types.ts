@@ -93,7 +93,9 @@ export type SVGExportOptions = LayerExportOptions & {
 	/**
 	 * Canvas backdrop. Defaults to `'transparent'`. In selected mode, `'layer'` uses
 	 * that layer's explicit background. In all mode, it uses the base layer background
-	 * and each user layer's background outside its transformed grid. A TextmodeColor
+	 * and each user layer's background outside its transformed grid. When supported,
+	 * it uses the backdrop from the most recent completed composite. Older renderer
+	 * versions require a visible base layer for this option. A TextmodeColor
 	 * supplies one backdrop behind the selected layer or the full stack. This is
 	 * independent of cell backgrounds.
 	 */

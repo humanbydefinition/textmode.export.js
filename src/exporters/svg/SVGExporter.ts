@@ -173,7 +173,23 @@ export class SVGExporter {
 		});
 
 		this._validateBlendModes(layers.map(({ target }) => target));
-		const baseBackground = options.background === 'layer' ? layers[0]?.background : undefined;
+		let baseBackground: RGBA | undefined;
+		if (options.background === 'layer') {
+			const manager = textmodifier.layers as typeof textmodifier.layers & { compositeBackground?: RGBA | null };
+			if ('compositeBackground' in manager) {
+				const color = manager.compositeBackground;
+				if (color === null) {
+					throw new Error('[textmode-export] SVG layer background requires a completed layer composite.');
+				}
+				baseBackground = color ? this._readColor(color) : undefined;
+			} else if (!layers[0]?.target.visible) {
+				throw new Error(
+					"[textmode-export] SVG layer background with a hidden base layer requires a textmode.js version that exposes layers.compositeBackground. Use background: 'transparent' or a color, or upgrade textmode.js."
+				);
+			} else {
+				baseBackground = layers[0]?.background;
+			}
+		}
 		const explicitBackground = typeof options.background === 'object' ? options.background : undefined;
 		return {
 			width,

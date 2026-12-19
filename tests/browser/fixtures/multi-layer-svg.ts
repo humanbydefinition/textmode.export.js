@@ -29,6 +29,7 @@ interface BrowserFixtureAPI {
 	capture(options?: Pick<SVGExportOptions, 'target' | 'background'>): Promise<CaptureResult>;
 	captureDensity(target?: SVGExportTarget): Promise<CaptureResult>;
 	captureAdditive(alpha: number): Promise<CaptureResult>;
+	captureBaseState(visible: boolean, opacity: number, userBackground: boolean): Promise<CaptureResult>;
 	setBlendMode(name: keyof typeof LayerBlendMode): Promise<void>;
 	setUserVisibility(visible: boolean): Promise<void>;
 	setUserOpacity(opacity: number): Promise<void>;
@@ -248,6 +249,18 @@ const api: BrowserFixtureAPI = {
 	userLayer,
 	async capture(options) {
 		return capture(t, userLayer, options);
+	},
+	async captureBaseState(visible, opacity, userBackground) {
+		t.layers.base.opacity(opacity);
+		if (visible) t.layers.base.show();
+		else t.layers.base.hide();
+		userLayer.draw(() => {
+			if (userBackground) t.background(80, 120, 160);
+			else t.clear();
+		});
+		await redrawTwice(t);
+		await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+		return capture(t, t.layers.base, { background: 'layer' });
 	},
 	async captureDensity(target = 'all') {
 		await createDensityScene();

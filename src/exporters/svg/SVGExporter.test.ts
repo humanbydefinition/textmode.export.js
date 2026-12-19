@@ -265,6 +265,26 @@ describe('SVGExporter', () => {
 		expect(svg).toContain('fill-rule="evenodd"');
 	});
 
+	it('uses the completed composite backdrop, including a transparent backdrop, for a hidden base', () => {
+		const t = createTextmodifierMock();
+		vi.spyOn(t.layers.base, 'isVisible').mockReturnValue(false);
+		Object.defineProperty(t.layers, 'compositeBackground', {
+			value: { r: 0, g: 0, b: 0, a: 0 },
+			configurable: true,
+		});
+		const svg = new SVGExporter().$generateSVG(t, { background: 'layer' });
+		expect(svg).toContain('id="textmode-scene-backdrop"');
+		expect(svg).toContain('fill="#000000" fill-opacity="0"');
+	});
+
+	it('requires a completed composite when the backdrop API is available', () => {
+		const t = createTextmodifierMock();
+		Object.defineProperty(t.layers, 'compositeBackground', { value: null });
+		expect(() => new SVGExporter().$generateSVG(t, { background: 'layer' })).toThrow(
+			'requires a completed layer composite'
+		);
+	});
+
 	it('generates an SVG containing the correct characters', () => {
 		const exporter = new SVGExporter();
 		const svg = exporter.$generateSVG(createTextmodifierMock(), { target: 'selected' });

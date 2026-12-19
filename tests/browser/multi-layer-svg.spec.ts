@@ -30,6 +30,7 @@ interface BrowserAPI {
 	captureDensity(target?: SVGExportTarget): Promise<BrowserCapture>;
 	setBlendMode(name: string): Promise<void>;
 	captureAdditive(alpha: number): Promise<BrowserCapture>;
+	captureBaseState(visible: boolean, opacity: number, userBackground: boolean): Promise<BrowserCapture>;
 	setUserVisibility(visible: boolean): Promise<void>;
 	setUserOpacity(opacity: number): Promise<void>;
 	showOverlay(): void;
@@ -129,6 +130,68 @@ test('matches the settled canvas pixels in Chromium', async ({ page, browserName
 	const fidelity = compareFlatPixels(result.canvasPixels, result.svgPixels, result.width, result.height);
 	expect(fidelity.compared).toBeGreaterThan(20);
 	expect(fidelity.maximumChannelDifference, JSON.stringify(fidelity.worstPixel)).toBeLessThanOrEqual(2);
+});
+
+test('preserves the base backdrop as base opacity changes', async ({ page, browserName }) => {
+	test.skip(browserName !== 'chromium', 'Canvas pixel capture differs in headless Firefox and WebKit.');
+	await openFixture(page);
+	for (const opacity of [1, 0.5, 0]) {
+		const result = await page.evaluate(
+			(value) => (window as BrowserWindow).multiLayerSVG.captureBaseState(true, value, false),
+			opacity
+		);
+		const fidelity = compareFlatPixels(result.canvasPixels, result.svgPixels, result.width, result.height);
+		expect(pixel(result.canvasPixels, result.width, 0, 0), `canvas backdrop at opacity ${opacity}`).toEqual([
+			18, 30, 48, 255,
+		]);
+		expect(pixel(result.svgPixels, result.width, 0, 0), `SVG backdrop at opacity ${opacity}`).toEqual([
+			18, 30, 48, 255,
+		]);
+		expect(fidelity.compared).toBeGreaterThan(20);
+		expect(fidelity.maximumChannelDifference, JSON.stringify(fidelity.worstPixel)).toBeLessThanOrEqual(2);
+	}
+});
+
+test('matches the hidden base backdrop after upper-layer background changes', async ({ page, browserName }) => {
+	test.skip(browserName !== 'chromium', 'Canvas pixel capture differs in headless Firefox and WebKit.');
+	await openFixture(page);
+	const supported = await page.evaluate(
+		() => 'compositeBackground' in (window as BrowserWindow).multiLayerSVG.t.layers
+	);
+	test.skip(!supported, 'Requires textmode.js with layers.compositeBackground.');
+	const cleared = await page.evaluate(() =>
+		(window as BrowserWindow).multiLayerSVG.captureBaseState(false, 1, false)
+	);
+	expect(cleared.visibilityBefore).toBe(false);
+	expect(cleared.visibilityAfter).toBe(false);
+	expect(cleared.svg).toContain('id="textmode-base"');
+	expect(cleared.svg).toContain('display="none"');
+	expect(pixel(cleared.canvasPixels, cleared.width, 0, 0)).toEqual([0, 0, 0, 0]);
+	expect(pixel(cleared.svgPixels, cleared.width, 0, 0)).toEqual([0, 0, 0, 0]);
+
+	const colored = await page.evaluate(() => (window as BrowserWindow).multiLayerSVG.captureBaseState(false, 1, true));
+	const canvas = pixel(colored.canvasPixels, colored.width, 0, 0);
+	const svg = pixel(colored.svgPixels, colored.width, 0, 0);
+	expect(canvas[3]).toBe(255);
+	expect(svg[3]).toBe(255);
+	expect(Math.max(...canvas.map((channel, i) => Math.abs(channel - svg[i]!)))).toBeLessThanOrEqual(2);
+});
+
+test('rejects a hidden base backdrop if the renderer cannot provide it', async ({ page }) => {
+	await openFixture(page);
+	const supported = await page.evaluate(
+		() => 'compositeBackground' in (window as BrowserWindow).multiLayerSVG.t.layers
+	);
+	test.skip(supported, 'The renderer provides the actual composite background.');
+	const message = await page.evaluate(async () => {
+		try {
+			await (window as BrowserWindow).multiLayerSVG.captureBaseState(false, 1, false);
+			return '';
+		} catch (error) {
+			return (error as Error).message;
+		}
+	});
+	expect(message).toContain('requires a textmode.js version that exposes layers.compositeBackground');
 });
 
 test('uses backing-store dimensions at pixel density two', async ({ page }) => {
