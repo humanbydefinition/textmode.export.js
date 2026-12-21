@@ -67,7 +67,7 @@
 		"@textmode/document": "^4.1.0",
 		"fflate": "0.8.4",
 		"gifenc": "^1.0.1",
-		"mediabunny": "1.66.7"
+		"mediabunny": "1.66.8"
 	},
 	"devDependencies": {
 		"@playwright/test": "^1.66.1",
