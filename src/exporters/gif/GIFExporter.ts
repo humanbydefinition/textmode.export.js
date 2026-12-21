@@ -11,13 +11,13 @@ export class GIFExporter {
 		private readonly _registerPostDrawHook: PostDrawSubscription
 	) {}
 
-	public async $saveGIF(options: GIFExportOptions = {}): Promise<void> {
-		const blob = await this.$generateGIFBlob(options);
-		new FileHandler().$downloadFile(blob, options.filename, '.gif');
+	public async _saveGIF(options: GIFExportOptions = {}): Promise<void> {
+		const blob = await this._generateGIFBlob(options);
+		new FileHandler()._downloadFile(blob, options.filename, '.gif');
 	}
 
 	/** Generates a GIF blob without initiating a download. */
-	public async $generateGIFBlob(options: GIFExportOptions = {}): Promise<Blob> {
+	public async _generateGIFBlob(options: GIFExportOptions = {}): Promise<Blob> {
 		const generationOptions = this._applyDefaultOptions(options);
 		const liveCanvas = this._textmodifier.canvas;
 		const width = Math.max(1, Math.round(liveCanvas.width * generationOptions.scale));
@@ -42,7 +42,7 @@ export class GIFExporter {
 					);
 		try {
 			this._throwIfAborted(generationOptions.signal);
-			await frameDriver.$render({
+			await frameDriver._render({
 				frameCount: generationOptions.frameCount,
 				frameRate: generationOptions.frameRate,
 				signal: generationOptions.signal,

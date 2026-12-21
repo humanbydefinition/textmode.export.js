@@ -72,7 +72,7 @@ export class FrameSequenceDriver {
 		}
 	}
 
-	public async $render(options: FrameSequenceRenderOptions): Promise<void> {
+	public async _render(options: FrameSequenceRenderOptions): Promise<void> {
 		this._throwIfAborted(options.signal);
 		const textmodifier = this._textmodifier;
 		const originalLooping = textmodifier.isLooping();

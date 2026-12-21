@@ -46,32 +46,32 @@ export class ExportService {
 		this.events = events;
 	}
 
-	public async $requestExport(format: ExportFormat, options: unknown, hooks: ExportHooks = {}): Promise<void> {
-		this.events.$emit('export:request', { format });
+	public async _requestExport(format: ExportFormat, options: unknown, hooks: ExportHooks = {}): Promise<void> {
+		this.events._emit('export:request', { format });
 		try {
 			const forwardingHooks: ExportHooks = {
 				onGIFProgress: hooks.onGIFProgress
 					? (progress) => {
 							hooks.onGIFProgress?.(progress);
-							this.events.$emit('export:progress', { format, progress });
+							this.events._emit('export:progress', { format, progress });
 						}
 					: format === 'gif'
-						? (progress) => this.events.$emit('export:progress', { format, progress })
+						? (progress) => this.events._emit('export:progress', { format, progress })
 						: undefined,
 				onVideoProgress: hooks.onVideoProgress
 					? (progress) => {
 							hooks.onVideoProgress?.(progress);
-							this.events.$emit('export:progress', { format, progress });
+							this.events._emit('export:progress', { format, progress });
 						}
 					: format === 'video'
-						? (progress) => this.events.$emit('export:progress', { format, progress })
+						? (progress) => this.events._emit('export:progress', { format, progress })
 						: undefined,
 			};
 
 			await EXECUTORS[format](this.api, options, forwardingHooks);
-			this.events.$emit('export:success', { format });
+			this.events._emit('export:success', { format });
 		} catch (error) {
-			this.events.$emit('export:error', { format, error: error as Error });
+			this.events._emit('export:error', { format, error: error as Error });
 			throw error;
 		}
 	}

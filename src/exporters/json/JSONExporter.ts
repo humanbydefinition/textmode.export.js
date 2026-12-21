@@ -134,7 +134,7 @@ export class JSONExporter {
 		target: ResolvedLayerExportTarget,
 		generationOptions: JSONGenerationOptions
 	): TextmodeDocumentCellCollection {
-		const cells = new JSONDataExtractor().$extractCellData(target);
+		const cells = new JSONDataExtractor()._extractCellData(target);
 		return this._createObjectRowsCells(cells, target.grid.cols, target.grid.rows, generationOptions.colorMode);
 	}
 
@@ -167,7 +167,7 @@ export class JSONExporter {
 	 * @param options Export options
 	 * @returns Structured JSON document for the selected layer or layer stack
 	 */
-	public $generateJSONData(
+	public _generateJSONData(
 		textmodifier: Textmodifier,
 		options: JSONExportOptions = {},
 		createdAt: Date = new Date(),
@@ -205,13 +205,13 @@ export class JSONExporter {
 	 * @param options Export options
 	 * @returns Serialized JSON string
 	 */
-	public $generateJSONString(
+	public _generateJSONString(
 		textmodifier: Textmodifier,
 		options: JSONExportOptions = {},
 		createdAt: Date = new Date()
 	): string {
 		const generationOptions = this._applyDefaultOptions(options);
-		const data = this.$generateJSONData(textmodifier, generationOptions, createdAt);
+		const data = this._generateJSONData(textmodifier, generationOptions, createdAt);
 		const indentation =
 			typeof generationOptions.pretty === 'number' ? generationOptions.pretty : generationOptions.pretty ? 2 : 0;
 		return JSON.stringify(data, null, indentation);
@@ -223,10 +223,10 @@ export class JSONExporter {
 	 * @param textmodifier The Textmodifier instance to extract data from
 	 * @param options Export options
 	 */
-	public $saveJSON(textmodifier: Textmodifier, options: JSONExportOptions = {}): void {
+	public _saveJSON(textmodifier: Textmodifier, options: JSONExportOptions = {}): void {
 		const generationOptions = this._applyDefaultOptions(options);
-		new FileHandler().$downloadFile(
-			new Blob([this.$generateJSONString(textmodifier, generationOptions)], {
+		new FileHandler()._downloadFile(
+			new Blob([this._generateJSONString(textmodifier, generationOptions)], {
 				type: 'application/json;charset=utf-8',
 			}),
 			generationOptions.filename,
