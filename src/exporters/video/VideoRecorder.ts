@@ -32,7 +32,7 @@ export type VideoOutputDestination =
 
 /** Records deterministic textmode frames through WebCodecs and muxes them with Mediabunny. */
 export class VideoRecorder {
-	public async $record(
+	public async _record(
 		options: VideoGenerationOptions,
 		frameDriver: VideoFrameDriverLike,
 		onProgress?: (progress: VideoExportProgress) => void,
@@ -89,7 +89,7 @@ export class VideoRecorder {
 				VIDEO_OUTPUT_START_TIMEOUT_MS
 			);
 
-			await frameDriver.$render({
+			await frameDriver._render({
 				frameCount: plan.frameCount,
 				frameRate: plan.frameRate,
 				signal: options.signal,

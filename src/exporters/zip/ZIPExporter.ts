@@ -31,9 +31,9 @@ interface ZIPExporterDependencies {
 }
 
 interface ZIPArchiveWriterLike {
-	$addEntry(path: string, data: Uint8Array, compression: 'store' | 'deflate'): Promise<void>;
-	$finalize(): Promise<Blob>;
-	$abort(reason?: unknown): void;
+	_addEntry(path: string, data: Uint8Array, compression: 'store' | 'deflate'): Promise<void>;
+	_finalize(): Promise<Blob>;
+	_abort(reason?: unknown): void;
 }
 
 /** Captures deterministic frames and archives them in capture order. */
@@ -48,14 +48,14 @@ export class ZIPExporter {
 		this._dependencies = dependencies;
 	}
 
-	public async $saveZIP(options: ZIPExportOptions): Promise<void> {
+	public async _saveZIP(options: ZIPExportOptions): Promise<void> {
 		await this._export(options, ({ blob, filename }) => {
-			new FileHandler().$downloadFile(blob, filename, '.zip');
+			new FileHandler()._downloadFile(blob, filename, '.zip');
 		});
 	}
 
 	/** Generates a deterministic ZIP archive without initiating a download. */
-	public async $generateZIPBlob(options: ZIPExportOptions): Promise<Blob> {
+	public async _generateZIPBlob(options: ZIPExportOptions): Promise<Blob> {
 		return (await this._export(options)).blob;
 	}
 
@@ -91,7 +91,7 @@ export class ZIPExporter {
 		const generationOptions = this._validateAndNormalize(options);
 		const createdAt = this._dependencies.now?.() ?? new Date();
 		const filenamePolicy = new FilenamePolicy();
-		const filename = filenamePolicy.$resolve(generationOptions.filename, '.zip', createdAt);
+		const filename = filenamePolicy._resolve(generationOptions.filename, '.zip', createdAt);
 		const rootStem = filename.slice(0, -'.zip'.length);
 		let writer: ZIPArchiveWriterLike | undefined;
 		let completed = false;
@@ -121,7 +121,7 @@ export class ZIPExporter {
 					height: size.height,
 					extension: serializer.extension,
 				});
-				return archiveWriter.$addEntry(`${rootStem}/manifest.json`, encodeZIPManifest(manifest), 'deflate');
+				return archiveWriter._addEntry(`${rootStem}/manifest.json`, encodeZIPManifest(manifest), 'deflate');
 			};
 			this._emitProgress(generationOptions, {
 				state: 'capturing',
@@ -135,7 +135,7 @@ export class ZIPExporter {
 				this._throwIfAborted(generationOptions.signal);
 			}
 
-			await driver.$render({
+			await driver._render({
 				frameCount: generationOptions.frameCount,
 				frameRate: generationOptions.frameRate,
 				prepareFrame: generationOptions.prepareFrame,
@@ -172,7 +172,7 @@ export class ZIPExporter {
 						await addManifest(dimensions);
 						this._throwIfAborted(generationOptions.signal);
 					}
-					await archiveWriter.$addEntry(
+					await archiveWriter._addEntry(
 						createZIPFramePath(rootStem, frameIndex, serializer.extension),
 						bytes,
 						serializer.compression
@@ -198,7 +198,7 @@ export class ZIPExporter {
 				progress: 1,
 			});
 			this._throwIfAborted(generationOptions.signal);
-			const blob = await archiveWriter.$finalize();
+			const blob = await archiveWriter._finalize();
 			this._throwIfAborted(generationOptions.signal);
 			await onReady?.({ blob, filename });
 			this._throwIfAborted(generationOptions.signal);
@@ -225,7 +225,7 @@ export class ZIPExporter {
 			}
 			throw exportError;
 		} finally {
-			if (!completed) writer?.$abort();
+			if (!completed) writer?._abort();
 		}
 	}
 

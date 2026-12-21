@@ -160,7 +160,7 @@ export class SVGPathGenerator {
 	 * @param glyphData Character glyph data
 	 * @returns SVG path data string or null if generation fails
 	 */
-	public $generatePositionedCharacterPath(
+	public _generatePositionedCharacterPath(
 		_character: string,
 		font: TextmodeFont,
 		cellX: number,

@@ -41,18 +41,18 @@ export class VideoExporter {
 	}
 
 	/** Captures deterministic frames and saves them as a video file. */
-	public async $saveVideo(options: VideoExportOptions = {}): Promise<void> {
+	public async _saveVideo(options: VideoExportOptions = {}): Promise<void> {
 		const format = options.format ?? 'mp4';
 		const generationOptions = this._applyDefaultOptions(format, options);
 		const plan = createVideoEncodingPlan(generationOptions);
 
 		if (options.destination === 'file-system') {
 			const destination = await this._createFileSystemDestination(
-				new FilenamePolicy().$resolve(options.filename, `.${format}`),
+				new FilenamePolicy()._resolve(options.filename, `.${format}`),
 				plan.mimeType
 			);
 			try {
-				await this._record(generationOptions, destination, options.onProgress);
+				await this._recordExport(generationOptions, destination, options.onProgress);
 			} catch (error) {
 				try {
 					await destination.abort?.(error);
@@ -64,23 +64,23 @@ export class VideoExporter {
 			return;
 		}
 
-		const blob = await this._record(generationOptions, { kind: 'blob' }, options.onProgress);
+		const blob = await this._recordExport(generationOptions, { kind: 'blob' }, options.onProgress);
 		if (!blob)
 			throw new VideoExportError('VIDEO_EXPORT_FAILED', 'Video export did not produce a downloadable file.');
-		new FileHandler().$downloadFile(blob, options.filename, `.${format}`);
+		new FileHandler()._downloadFile(blob, options.filename, `.${format}`);
 	}
 
 	/** Generates a deterministic video without initiating a download. */
-	public async $generateVideoBlob(options: VideoExportOptions = {}): Promise<Blob> {
+	public async _generateVideoBlob(options: VideoExportOptions = {}): Promise<Blob> {
 		const format = options.format ?? 'mp4';
 		const generationOptions = this._applyDefaultOptions(format, options);
 		createVideoEncodingPlan(generationOptions);
-		const blob = await this._record(generationOptions, { kind: 'blob' }, options.onProgress);
+		const blob = await this._recordExport(generationOptions, { kind: 'blob' }, options.onProgress);
 		if (!blob) throw new VideoExportError('VIDEO_EXPORT_FAILED', 'Video export did not produce an in-memory file.');
 		return blob;
 	}
 
-	private async _record(
+	private async _recordExport(
 		generationOptions: VideoGenerationOptions,
 		destination: VideoOutputDestination,
 		onProgress?: VideoExportOptions['onProgress']
@@ -90,7 +90,7 @@ export class VideoExporter {
 			height: generationOptions.height,
 		});
 		try {
-			return await this._recorder.$record(generationOptions, frameDriver, onProgress, destination);
+			return await this._recorder._record(generationOptions, frameDriver, onProgress, destination);
 		} catch (error) {
 			onProgress?.({
 				state: 'error',

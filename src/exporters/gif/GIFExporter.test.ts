@@ -23,7 +23,7 @@ vi.mock('../base/frame-sequence/FrameSequenceDriver', () => ({
 			}),
 		};
 
-		$render = render;
+		_render = render;
 	},
 }));
 
@@ -39,7 +39,7 @@ describe('GIFExporter', () => {
 		const prepareFrame = vi.fn(async () => undefined);
 		const exporter = new GIFExporter({ canvas: { width: 1, height: 1 } } as never, vi.fn() as never);
 
-		const blob = await exporter.$generateGIFBlob({ frameCount: 1, frameRate: 24, prepareFrame });
+		const blob = await exporter._generateGIFBlob({ frameCount: 1, frameRate: 24, prepareFrame });
 
 		expect(blob.type).toBe('image/gif');
 		expect(blob.size).toBeGreaterThan(0);

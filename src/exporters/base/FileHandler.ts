@@ -9,10 +9,10 @@ export class FileHandler {
 	 * @param blob The content to download
 	 * @param filename The filename to use for the downloaded file
 	 */
-	public $downloadFile(blob: Blob, filename: string | undefined, extension?: `.${string}`): void {
+	public _downloadFile(blob: Blob, filename: string | undefined, extension?: `.${string}`): void {
 		const sanitizedFilename = extension
-			? new FilenamePolicy().$resolve(filename, extension)
-			: new FilenamePolicy().$sanitizeStem(filename);
+			? new FilenamePolicy()._resolve(filename, extension)
+			: new FilenamePolicy()._sanitizeStem(filename);
 		const url = URL.createObjectURL(blob);
 		const downloadLink = document.createElement('a');
 		try {

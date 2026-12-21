@@ -15,15 +15,15 @@ class FakeWriter {
 	public aborted = false;
 	public readonly blob = new Blob([new Uint8Array([80, 75])], { type: 'application/zip' });
 
-	public async $addEntry(path: string, data: Uint8Array, compression: ZIPEntryCompression): Promise<void> {
+	public async _addEntry(path: string, data: Uint8Array, compression: ZIPEntryCompression): Promise<void> {
 		this.entries.push({ path, data, compression });
 	}
 
-	public async $finalize(): Promise<Blob> {
+	public async _finalize(): Promise<Blob> {
 		return this.blob;
 	}
 
-	public $abort(): void {
+	public _abort(): void {
 		this.aborted = true;
 	}
 }
@@ -34,7 +34,7 @@ function createDriver(render: (options: FrameSequenceRenderOptions) => Promise<v
 	canvas.height = 480;
 	return {
 		canvas,
-		$render: vi.fn(render),
+		_render: vi.fn(render),
 	};
 }
 
@@ -117,7 +117,7 @@ describe('ZIPExporter', () => {
 			now: () => new Date('2026-08-28T12:00:00.000Z'),
 		});
 
-		const blob = await exporter.$generateZIPBlob({
+		const blob = await exporter._generateZIPBlob({
 			format: 'png',
 			filename: '../orbit:frames.zip',
 			frameCount: 2,
@@ -170,7 +170,7 @@ describe('ZIPExporter', () => {
 			now: () => new Date('2026-08-28T12:00:00.000Z'),
 		});
 
-		const blob = await exporter.$generateZIPBlob({
+		const blob = await exporter._generateZIPBlob({
 			format: 'txt',
 			filename: 'sequence',
 			frameCount: 2,
@@ -186,12 +186,12 @@ describe('ZIPExporter', () => {
 	});
 
 	it('composes all six public formats with their canonical paths and compression policies', async () => {
-		vi.spyOn(ImageExporter.prototype, '$toImageBlob').mockImplementation(async (_canvas, options) => {
+		vi.spyOn(ImageExporter.prototype, '_toImageBlob').mockImplementation(async (_canvas, options) => {
 			const format = options?.format ?? 'png';
 			return new Blob([new Uint8Array([1])], { type: IMAGE_MIME_TYPES[format] });
 		});
-		vi.spyOn(SVGExporter.prototype, '$generateSVG').mockReturnValue('<svg/>');
-		vi.spyOn(TXTExporter.prototype, '$generateTXT').mockReturnValue('A');
+		vi.spyOn(SVGExporter.prototype, '_generateSVG').mockReturnValue('<svg/>');
+		vi.spyOn(TXTExporter.prototype, '_generateTXT').mockReturnValue('A');
 		const policies = [
 			['png', '.png', 'store'],
 			['jpg', '.jpg', 'store'],
@@ -209,7 +209,7 @@ describe('ZIPExporter', () => {
 					}),
 				createWriter: () => writer,
 			});
-			await exporter.$generateZIPBlob({ format, filename: format, frameCount: 1 });
+			await exporter._generateZIPBlob({ format, filename: format, frameCount: 1 });
 			expect(writer.entries[1]).toMatchObject({
 				path: `${format}/frames/frame-000001${extension}`,
 				compression,
@@ -232,7 +232,7 @@ describe('ZIPExporter', () => {
 		] as const) {
 			const blob = await new ZIPExporter(textmodifier, vi.fn() as never, {
 				createDriver: createSVGDriver,
-			}).$generateZIPBlob({ format: 'svg', filename: `svg-${target}`, frameCount: 1, frameOptions: { target } });
+			})._generateZIPBlob({ format: 'svg', filename: `svg-${target}`, frameCount: 1, frameOptions: { target } });
 			const archive = unzipSync(new Uint8Array(await blob.arrayBuffer()));
 			const stem = `svg-${target}`;
 			const manifest = JSON.parse(new TextDecoder().decode(archive[`${stem}/manifest.json`])) as {
@@ -260,7 +260,7 @@ describe('ZIPExporter', () => {
 			});
 
 			await expect(
-				exporter.$generateZIPBlob({
+				exporter._generateZIPBlob({
 					format: 'svg',
 					filename: `tileset-${target}`,
 					frameCount: 1,
@@ -304,7 +304,7 @@ describe('ZIPExporter', () => {
 			resolveSerializer: () => serializer,
 		});
 
-		await expect(exporter.$generateZIPBlob({ format: 'svg', frameCount: 2 })).rejects.toMatchObject({
+		await expect(exporter._generateZIPBlob({ format: 'svg', frameCount: 2 })).rejects.toMatchObject({
 			code: 'ZIP_EXPORT_FAILED',
 			message: 'SVG frame dimensions changed during ZIP capture.',
 		});
@@ -315,7 +315,7 @@ describe('ZIPExporter', () => {
 
 	it('rejects JSON as a ZIP frame format at runtime', async () => {
 		const exporter = new ZIPExporter(createTextmodifierMock(), vi.fn() as never);
-		await expect(exporter.$generateZIPBlob({ format: 'json' } as never)).rejects.toMatchObject({
+		await expect(exporter._generateZIPBlob({ format: 'json' } as never)).rejects.toMatchObject({
 			code: 'ZIP_EXPORT_INVALID_OPTIONS',
 		});
 	});
@@ -339,7 +339,7 @@ describe('ZIPExporter', () => {
 			}),
 		});
 
-		await exporter.$generateZIPBlob({ format: 'txt' });
+		await exporter._generateZIPBlob({ format: 'txt' });
 		expect(receivedOptions).toMatchObject({ frameCount: 300, frameRate: 60 });
 
 		for (const options of [
@@ -358,7 +358,7 @@ describe('ZIPExporter', () => {
 				{ createDriver: invalidDriver }
 			);
 			await expect(
-				invalidExporter.$generateZIPBlob({ ...options, onProgress: progress } as never)
+				invalidExporter._generateZIPBlob({ ...options, onProgress: progress } as never)
 			).rejects.toMatchObject({
 				code: 'ZIP_EXPORT_INVALID_OPTIONS',
 			});
@@ -371,7 +371,7 @@ describe('ZIPExporter', () => {
 	it('aborts after serialization, emits one terminal error, and never finalizes', async () => {
 		const controller = new AbortController();
 		const writer = new FakeWriter();
-		const finalize = vi.spyOn(writer, '$finalize');
+		const finalize = vi.spyOn(writer, '_finalize');
 		const progress: ZIPExportProgress[] = [];
 		const exporter = new ZIPExporter({ canvas: document.createElement('canvas') } as never, vi.fn() as never, {
 			createDriver: () =>
@@ -391,7 +391,7 @@ describe('ZIPExporter', () => {
 		});
 
 		await expect(
-			exporter.$generateZIPBlob({
+			exporter._generateZIPBlob({
 				format: 'png',
 				frameCount: 1,
 				signal: controller.signal,
@@ -405,7 +405,7 @@ describe('ZIPExporter', () => {
 
 	it('downloads the same generated blob with the canonical ZIP extension', async () => {
 		const writer = new FakeWriter();
-		const download = vi.spyOn(FileHandler.prototype, '$downloadFile').mockImplementation(() => undefined);
+		const download = vi.spyOn(FileHandler.prototype, '_downloadFile').mockImplementation(() => undefined);
 		const exporter = new ZIPExporter({ canvas: document.createElement('canvas') } as never, vi.fn() as never, {
 			createDriver: () => createDriver(async () => undefined),
 			createWriter: () => writer,
@@ -417,14 +417,14 @@ describe('ZIPExporter', () => {
 			}),
 		});
 
-		await exporter.$saveZIP({ format: 'txt', filename: 'sequence.ZIP', frameCount: 1 });
+		await exporter._saveZIP({ format: 'txt', filename: 'sequence.ZIP', frameCount: 1 });
 		expect(download).toHaveBeenCalledWith(writer.blob, 'sequence.zip', '.zip');
 	});
 
 	it('reports a download setup failure instead of emitting completed progress', async () => {
 		const writer = new FakeWriter();
 		const failure = new Error('download blocked');
-		vi.spyOn(FileHandler.prototype, '$downloadFile').mockImplementation(() => {
+		vi.spyOn(FileHandler.prototype, '_downloadFile').mockImplementation(() => {
 			throw failure;
 		});
 		const progress: ZIPExportProgress[] = [];
@@ -440,7 +440,7 @@ describe('ZIPExporter', () => {
 		});
 
 		await expect(
-			exporter.$saveZIP({
+			exporter._saveZIP({
 				format: 'txt',
 				frameCount: 1,
 				onProgress: (event) => progress.push(event),

@@ -33,9 +33,9 @@ export function createExportOverlay(
 	);
 	const controller = new OverlayController(textmodifier, exportAPI, defaultsStore, definitions);
 	try {
-		controller.$mount();
+		controller._mount();
 	} catch (error) {
-		controller.$dispose();
+		controller._dispose();
 		throw error;
 	}
 	return controller;

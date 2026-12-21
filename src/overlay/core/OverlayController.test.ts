@@ -144,7 +144,7 @@ function createHarness(
 	})) satisfies Array<FormatDefinition<ExportFormat>>;
 
 	const controller = new OverlayController(createTextmodifier(), createExportAPI(), defaultsStore, definitions);
-	controller.$mount();
+	controller._mount();
 
 	const internals = controller as unknown as {
 		_events: EventBus<OverlayEvents>;
@@ -188,7 +188,7 @@ describe('OverlayController defaults API', () => {
 		expect(txtBlade?.resetCount).toBe(0);
 		expect(imageBlade?.resetCount).toBe(1);
 
-		controller.$dispose();
+		controller._dispose();
 	});
 
 	it('renders and wires the header move handle', () => {
@@ -203,7 +203,7 @@ describe('OverlayController defaults API', () => {
 		expect(handle?.compareDocumentPosition(title as Node)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
 		expect(attachSpy).toHaveBeenCalledWith(handle);
 
-		controller.$dispose();
+		controller._dispose();
 	});
 
 	it('delegates public position API calls to PositionService', () => {
@@ -221,7 +221,7 @@ describe('OverlayController defaults API', () => {
 		expect(getSpy).toHaveBeenCalledOnce();
 		expect(setSpy).toHaveBeenCalledWith({ offsetX: 24, offsetY: 32 });
 
-		controller.$dispose();
+		controller._dispose();
 	});
 
 	it('schedules a fresh position update when shown after being hidden', () => {
@@ -234,7 +234,7 @@ describe('OverlayController defaults API', () => {
 
 		expect(scheduleSpy).toHaveBeenCalledOnce();
 
-		controller.$dispose();
+		controller._dispose();
 	});
 
 	it('does not reset unmounted blades when defaults are set immediately', () => {
@@ -258,7 +258,7 @@ describe('OverlayController defaults API', () => {
 
 		expect(imageBlade.resetCount).toBe(1);
 		expect(imageBlade.getOptions()).toMatchObject({ scale: 2 });
-		controller.$dispose();
+		controller._dispose();
 	});
 
 	it('switches the selected format when format is set', () => {
@@ -273,7 +273,7 @@ describe('OverlayController defaults API', () => {
 		expect(controller.getDefaults().format).toBe('image');
 		expect(imageBlade?.resetCount).toBe(1);
 
-		controller.$dispose();
+		controller._dispose();
 	});
 
 	it('rejects unknown default formats without changing defaults', () => {
@@ -284,7 +284,7 @@ describe('OverlayController defaults API', () => {
 		);
 		expect(controller.getDefaults().format).toBe('txt');
 
-		controller.$dispose();
+		controller._dispose();
 	});
 
 	it('preserves the selected format when only per-format defaults change', () => {
@@ -297,7 +297,7 @@ describe('OverlayController defaults API', () => {
 		expect(select?.value).toBe('txt');
 		expect(controller.getDefaults().format).toBe('txt');
 
-		controller.$dispose();
+		controller._dispose();
 	});
 
 	it('resets the default format selection without resetting per-format defaults', () => {
@@ -312,7 +312,7 @@ describe('OverlayController defaults API', () => {
 		expect(controller.getDefaults().format).toBe('txt');
 		expect(controller.getDefaults().image.scale).toBe(3);
 
-		controller.$dispose();
+		controller._dispose();
 	});
 
 	it('resets all defaults and switches back to the curated default format', () => {
@@ -327,7 +327,7 @@ describe('OverlayController defaults API', () => {
 		expect(controller.getDefaults().format).toBe('txt');
 		expect(controller.getDefaults().image.scale).toBe(1);
 
-		controller.$dispose();
+		controller._dispose();
 	});
 
 	it('resets only requested formats and defers unmounted formats until mount', () => {
@@ -349,7 +349,7 @@ describe('OverlayController defaults API', () => {
 
 		expect(imageBlade.resetCount).toBe(1);
 		expect(imageBlade.getOptions()).toMatchObject({ scale: 1 });
-		controller.$dispose();
+		controller._dispose();
 	});
 
 	it('returns defaults snapshots from getDefaults', () => {
@@ -359,7 +359,7 @@ describe('OverlayController defaults API', () => {
 		defaults.txt.emptyCharacter = '#';
 
 		expect(controller.getDefaults().txt.emptyCharacter).toBe(' ');
-		controller.$dispose();
+		controller._dispose();
 	});
 });
 
@@ -374,7 +374,7 @@ describe('OverlayController recording progress routing', () => {
 		}
 
 		switchFormat('video');
-		events.$emit('export:progress', {
+		events._emit('export:progress', {
 			format: 'gif',
 			progress: { state: 'recording', frameIndex: 1, totalFrames: 10 },
 		});
@@ -382,7 +382,7 @@ describe('OverlayController recording progress routing', () => {
 		expect(gifBlade.progressCount).toBe(0);
 		expect(videoBlade.progressCount).toBe(0);
 
-		events.$emit('export:progress', {
+		events._emit('export:progress', {
 			format: 'video',
 			progress: { state: 'recording', frameIndex: 2, totalFrames: 10 },
 		});
@@ -390,12 +390,12 @@ describe('OverlayController recording progress routing', () => {
 		expect(videoBlade.progressCount).toBe(1);
 
 		switchFormat('gif');
-		events.$emit('export:progress', {
+		events._emit('export:progress', {
 			format: 'gif',
 			progress: { state: 'encoding', frameIndex: 10, totalFrames: 10 },
 		});
 
 		expect(gifBlade.progressCount).toBe(1);
-		controller.$dispose();
+		controller._dispose();
 	});
 });

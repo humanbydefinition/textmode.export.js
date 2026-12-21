@@ -135,8 +135,8 @@ describe('SVGExporter', () => {
 		Object.defineProperty(t, 'width', { value: 31, configurable: true });
 		Object.defineProperty(t, 'height', { value: 27, configurable: true });
 		const exporter = new SVGExporter();
-		const implicit = exporter.$generateSVG(t);
-		const explicit = exporter.$generateSVG(t, { target: 'all', layer: {} as TextmodeLayer });
+		const implicit = exporter._generateSVG(t);
+		const explicit = exporter._generateSVG(t, { target: 'all', layer: {} as TextmodeLayer });
 		const document = new DOMParser().parseFromString(implicit, 'image/svg+xml');
 
 		expect(implicit).toBe(explicit);
@@ -154,7 +154,7 @@ describe('SVGExporter', () => {
 
 	it('preserves selected-layer markup and uses the base layer when no layer is supplied', () => {
 		const t = createTextmodifierMock();
-		const svg = new SVGExporter().$generateSVG(t, { target: 'selected' });
+		const svg = new SVGExporter()._generateSVG(t, { target: 'selected' });
 		expect(svg).toMatchInlineSnapshot(
 			`"<?xml version="1.0" encoding="UTF-8"?><svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><title>textmode.js sketch</title><g id="ascii-cells"><rect x="0" y="0" width="8" height="16" fill="#000000" fill-opacity="1"/><path d="M0.00,12.80L8.00,12.80L8.00,1.60L0.00,1.60Z" fill="#ff0000" fill-opacity="1"/><rect x="8" y="0" width="8" height="16" fill="#0000ff" fill-opacity="0.5019607843137255"/><path d="M10.00,12.80L14.00,12.80L14.00,1.60L10.00,1.60Z" fill="#00ff00" fill-opacity="1"/></g></svg>"`
 		);
@@ -174,18 +174,18 @@ describe('SVGExporter', () => {
 		const layerError =
 			'[textmode-export] SVG export only supports TextmodeFont layers; layer "layer-1" uses a TextmodeTileset.';
 
-		expect(() => exporter.$generateSVG(t)).toThrow(layerError);
-		expect(() => exporter.$generateSVG(t, { target: 'selected', layer: t.testLayer })).toThrow(layerError);
+		expect(() => exporter._generateSVG(t)).toThrow(layerError);
+		expect(() => exporter._generateSVG(t, { target: 'selected', layer: t.testLayer })).toThrow(layerError);
 		expect(baseRead).not.toHaveBeenCalled();
 		expect(userLayerRead).not.toHaveBeenCalled();
 
 		Object.defineProperty(t.layers.base, 'font', { value: tileset, configurable: true });
-		expect(exporter.$getDimensions(t)).toEqual({ width: t.width, height: t.height });
-		expect(exporter.$getDimensions(t, { target: 'selected' })).toEqual({
+		expect(exporter._getDimensions(t)).toEqual({ width: t.width, height: t.height });
+		expect(exporter._getDimensions(t, { target: 'selected' })).toEqual({
 			width: t.layers.base.grid!.width,
 			height: t.layers.base.grid!.height,
 		});
-		expect(() => exporter.$generateSVG(t, { target: 'selected' })).toThrow(
+		expect(() => exporter._generateSVG(t, { target: 'selected' })).toThrow(
 			'[textmode-export] SVG export only supports TextmodeFont layers; layer "base" uses a TextmodeTileset.'
 		);
 		expect(baseRead).not.toHaveBeenCalled();
@@ -204,11 +204,11 @@ describe('SVGExporter', () => {
 			{ drawMode: 'stroke', strokeWidth: Number.NaN },
 			{ drawMode: 'stroke', strokeWidth: -1 },
 		]) {
-			expect(() => exporter.$generateSVG(t, options as never)).toThrow(TypeError);
+			expect(() => exporter._generateSVG(t, options as never)).toThrow(TypeError);
 		}
 		expect(readPixels).not.toHaveBeenCalled();
-		expect(() => exporter.$generateSVG(t, { drawMode: 'fill', strokeWidth: Number.NaN })).not.toThrow();
-		expect(() => exporter.$generateSVG(t, { drawMode: 'stroke', strokeWidth: 0 })).not.toThrow();
+		expect(() => exporter._generateSVG(t, { drawMode: 'fill', strokeWidth: Number.NaN })).not.toThrow();
+		expect(() => exporter._generateSVG(t, { drawMode: 'stroke', strokeWidth: 0 })).not.toThrow();
 		expect(readPixels).toHaveBeenCalled();
 	});
 
@@ -218,13 +218,13 @@ describe('SVGExporter', () => {
 		const readPixels = vi.spyOn(layer.drawFramebuffer!, 'readPixels');
 		vi.spyOn(layer, 'blendMode').mockReturnValue(LayerBlendMode.DIVIDE);
 		const exporter = new SVGExporter();
-		expect(() => exporter.$generateSVG(t)).toThrow(
+		expect(() => exporter._generateSVG(t)).toThrow(
 			'[textmode-export] SVG export does not support the divide blend mode on layer "layer-1". Use target: \'selected\' for one layer or saveCanvas() for the composited image.'
 		);
 		expect(readPixels).not.toHaveBeenCalled();
 
 		vi.spyOn(layer, 'opacity').mockReturnValue(0);
-		const svg = exporter.$generateSVG(t);
+		const svg = exporter._generateSVG(t);
 		expect(svg).toContain('data-blend-mode="divide"');
 		expect(svg).toContain('opacity="0"');
 	});
@@ -237,7 +237,7 @@ describe('SVGExporter', () => {
 		vi.spyOn(t.testLayer, 'isVisible').mockReturnValue(false);
 		vi.spyOn(t.testLayer, 'blendMode').mockReturnValue(LayerBlendMode.SUBTRACT);
 
-		const svg = new SVGExporter().$generateSVG(t);
+		const svg = new SVGExporter()._generateSVG(t);
 		const document = new DOMParser().parseFromString(svg, 'image/svg+xml');
 		expect(document.querySelector('#textmode-base')?.getAttribute('data-blend-mode')).toBe('divide');
 		expect(document.querySelector('#textmode-base')?.getAttribute('style')).toBeNull();
@@ -255,7 +255,7 @@ describe('SVGExporter', () => {
 		vi.spyOn(t.testLayer, 'offset').mockReturnValue({ x: 2, y: 3 });
 		vi.spyOn(t.testLayer, 'rotateZ').mockReturnValue(30);
 
-		const svg = new SVGExporter().$generateSVG(t, { background: 'layer' });
+		const svg = new SVGExporter()._generateSVG(t, { background: 'layer' });
 		const document = new DOMParser().parseFromString(svg, 'image/svg+xml');
 		expect(svg).toContain('<rect id="textmode-scene-backdrop"');
 		expect(svg).toContain('fill="#080c1c" fill-opacity="0.5019607843137255"');
@@ -272,7 +272,7 @@ describe('SVGExporter', () => {
 			value: { r: 0, g: 0, b: 0, a: 0 },
 			configurable: true,
 		});
-		const svg = new SVGExporter().$generateSVG(t, { background: 'layer' });
+		const svg = new SVGExporter()._generateSVG(t, { background: 'layer' });
 		expect(svg).toContain('id="textmode-scene-backdrop"');
 		expect(svg).toContain('fill="#000000" fill-opacity="0"');
 	});
@@ -280,14 +280,14 @@ describe('SVGExporter', () => {
 	it('requires a completed composite when the backdrop API is available', () => {
 		const t = createTextmodifierMock();
 		Object.defineProperty(t.layers, 'compositeBackground', { value: null });
-		expect(() => new SVGExporter().$generateSVG(t, { background: 'layer' })).toThrow(
+		expect(() => new SVGExporter()._generateSVG(t, { background: 'layer' })).toThrow(
 			'requires a completed layer composite'
 		);
 	});
 
 	it('generates an SVG containing the correct characters', () => {
 		const exporter = new SVGExporter();
-		const svg = exporter.$generateSVG(createTextmodifierMock(), { target: 'selected' });
+		const svg = exporter._generateSVG(createTextmodifierMock(), { target: 'selected' });
 
 		// Basic structure checks
 		expect(svg).toContain('<?xml version="1.0"');
@@ -312,7 +312,7 @@ describe('SVGExporter', () => {
 
 	it('includes background rectangles by default', () => {
 		const exporter = new SVGExporter();
-		const svg = exporter.$generateSVG(createTextmodifierMock(), { target: 'selected' });
+		const svg = exporter._generateSVG(createTextmodifierMock(), { target: 'selected' });
 		expect(svg).toContain('<rect');
 	});
 
@@ -323,7 +323,7 @@ describe('SVGExporter', () => {
 		vi.spyOn(framebuffer, 'readPixels').mockImplementation((attachment) =>
 			attachment === 1 ? Uint8Array.from([255, 0, 0, 128, 0, 255, 0, 0]) : originalRead(attachment)
 		);
-		const svg = new SVGExporter().$generateSVG(t, { target: 'selected' });
+		const svg = new SVGExporter()._generateSVG(t, { target: 'selected' });
 		const document = new DOMParser().parseFromString(svg, 'image/svg+xml');
 		const paths = Array.from(document.querySelectorAll('path'));
 		const rects = Array.from(document.querySelectorAll('rect'));
@@ -352,7 +352,7 @@ describe('SVGExporter', () => {
 			return originalRead(attachment);
 		});
 		const exporter = new SVGExporter();
-		const svg = exporter.$generateSVG(t, { target: 'selected', background: 'layer' });
+		const svg = exporter._generateSVG(t, { target: 'selected', background: 'layer' });
 		expect(svg).toMatchInlineSnapshot(
 			`"<?xml version="1.0" encoding="UTF-8"?><svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><title>textmode.js sketch</title><g id="ascii-cells"><rect width="16" height="16" fill="#080c1c" fill-opacity="0.5019607843137255"/><rect x="8" y="0" width="8" height="16" fill="#c86432" fill-opacity="0.5019607843137255"/><path d="M10.00,12.80L14.00,12.80L14.00,1.60L10.00,1.60Z" fill="#00ff00" fill-opacity="1"/></g></svg>"`
 		);
@@ -360,18 +360,18 @@ describe('SVGExporter', () => {
 		expect(svg).not.toContain('<rect x="0" y="0"');
 		expect(svg).toContain('fill="#c86432" fill-opacity="0.5019607843137255"');
 		expect(svg.indexOf('<rect width=')).toBeLessThan(svg.indexOf('<path'));
-		const noCells = exporter.$generateSVG(t, {
+		const noCells = exporter._generateSVG(t, {
 			target: 'selected',
 			background: 'layer',
 			includeBackgroundRectangles: false,
 		});
 		expect(noCells.match(/<rect/g) ?? []).toHaveLength(1);
-		expect(exporter.$generateSVG(t, { target: 'selected' })).not.toContain('<rect width="16" height="16"');
+		expect(exporter._generateSVG(t, { target: 'selected' })).not.toContain('<rect width="16" height="16"');
 		Object.defineProperty(t.layers.base, 'background', {
 			value: { r: 9, g: 12, b: 28, a: 128 },
 			configurable: true,
 		});
-		expect(exporter.$generateSVG(t, { target: 'selected', background: 'layer' })).toContain(
+		expect(exporter._generateSVG(t, { target: 'selected', background: 'layer' })).toContain(
 			'<rect x="0" y="0" width="8" height="16" fill="#080c1c" fill-opacity="0.5019607843137255"/>'
 		);
 	});
@@ -387,18 +387,18 @@ describe('SVGExporter', () => {
 			configurable: true,
 		});
 		const exporter = new SVGExporter();
-		expect(exporter.$generateSVG(t, { target: 'selected', background: 'layer', layer: t.testLayer })).toContain(
+		expect(exporter._generateSVG(t, { target: 'selected', background: 'layer', layer: t.testLayer })).toContain(
 			'fill="#642814" fill-opacity="1"'
 		);
 		Object.defineProperty(t.testLayer, 'background', { value: null, configurable: true });
-		expect(exporter.$generateSVG(t, { target: 'selected', background: 'layer', layer: t.testLayer })).not.toContain(
+		expect(exporter._generateSVG(t, { target: 'selected', background: 'layer', layer: t.testLayer })).not.toContain(
 			'<rect width="16"'
 		);
 		Object.defineProperty(t.testLayer, 'background', {
 			value: { r: 5, g: 6, b: 7, a: 0 },
 			configurable: true,
 		});
-		expect(exporter.$generateSVG(t, { target: 'selected', background: 'layer', layer: t.testLayer })).not.toContain(
+		expect(exporter._generateSVG(t, { target: 'selected', background: 'layer', layer: t.testLayer })).not.toContain(
 			'<rect width="16"'
 		);
 	});
@@ -409,14 +409,14 @@ describe('SVGExporter', () => {
 		const background = { r: 10, g: 20, b: 30, a: 255 } as unknown as NonNullable<
 			import('./types.js').SVGExportOptions['background']
 		>;
-		expect(exporter.$generateSVG(t, { target: 'selected', background })).toContain(
+		expect(exporter._generateSVG(t, { target: 'selected', background })).toContain(
 			'<rect width="16" height="16" fill="#0a141e" fill-opacity="1"/>'
 		);
 	});
 
 	it('omits background rectangles when disabled', () => {
 		const exporter = new SVGExporter();
-		const svg = exporter.$generateSVG(createTextmodifierMock(), {
+		const svg = exporter._generateSVG(createTextmodifierMock(), {
 			target: 'selected',
 			includeBackgroundRectangles: false,
 		});
@@ -431,7 +431,7 @@ describe('SVGExporter', () => {
 		vi.spyOn(framebuffer, 'readPixels').mockImplementation((attachment) =>
 			attachment === 1 ? Uint8Array.from([255, 0, 0, 128, 0, 255, 0, 255]) : originalRead(attachment)
 		);
-		const svg = exporter.$generateSVG(t, {
+		const svg = exporter._generateSVG(t, {
 			target: 'selected',
 			drawMode: 'stroke',
 			strokeWidth: 2.5,
@@ -457,14 +457,14 @@ describe('SVGExporter', () => {
 			import('./types.js').SVGExportOptions['background']
 		>;
 		expect(() =>
-			new SVGExporter().$generateSVG(createTextmodifierMock(), { target: 'selected', background })
+			new SVGExporter()._generateSVG(createTextmodifierMock(), { target: 'selected', background })
 		).toThrow(TypeError);
 	});
 
 	it('generates SVG from a selected user layer', () => {
 		const exporter = new SVGExporter();
 		const textmodifier = createTextmodifierMock();
-		const svg = exporter.$generateSVG(textmodifier, {
+		const svg = exporter._generateSVG(textmodifier, {
 			target: 'selected',
 			layer: textmodifier.testLayer,
 			includeBackgroundRectangles: false,
@@ -483,7 +483,7 @@ describe('SVGExporter', () => {
 		const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
 		const appendSpy = vi.spyOn(document.body, 'appendChild');
 
-		exporter.$saveSVG(createTextmodifierMock(), { filename: 'test.svg' });
+		exporter._saveSVG(createTextmodifierMock(), { filename: 'test.svg' });
 
 		expect(clickSpy).toHaveBeenCalledTimes(1);
 		expect(createObjectURL).toHaveBeenCalledTimes(1);

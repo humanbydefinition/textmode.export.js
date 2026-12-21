@@ -54,7 +54,7 @@ export class ZIPArchiveWriter {
 		});
 	}
 
-	public async $addEntry(path: string, data: Uint8Array, compression: ZIPEntryCompression): Promise<void> {
+	public async _addEntry(path: string, data: Uint8Array, compression: ZIPEntryCompression): Promise<void> {
 		this._assertOpen();
 		this._validateEntryPath(path);
 		if (this._entryNames.has(path)) {
@@ -83,7 +83,7 @@ export class ZIPArchiveWriter {
 		await Promise.resolve();
 	}
 
-	public $finalize(): Promise<Blob> {
+	public _finalize(): Promise<Blob> {
 		this._assertOpen();
 		this._state = 'finalizing';
 		return new Promise<Blob>((resolve, reject) => {
@@ -97,7 +97,7 @@ export class ZIPArchiveWriter {
 		});
 	}
 
-	public $abort(reason: unknown = createZIPAbortError()): void {
+	public _abort(reason: unknown = createZIPAbortError()): void {
 		if (this._state === 'closed' || this._state === 'failed') return;
 		this._state = 'failed';
 		this._failure = reason;

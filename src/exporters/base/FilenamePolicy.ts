@@ -15,13 +15,13 @@ function truncateUTF8(value: string, maximumBytes: number): string {
 
 /** Central filename normalization and canonical-extension policy. */
 export class FilenamePolicy {
-	public $resolve(filename: string | undefined, extension: `.${string}`, createdAt: Date = new Date()): string {
+	public _resolve(filename: string | undefined, extension: `.${string}`, createdAt: Date = new Date()): string {
 		const normalizedExtension = extension.toLowerCase();
 		const supplied = filename?.trim();
 		const withoutExtension = supplied?.toLowerCase().endsWith(normalizedExtension)
 			? supplied.slice(0, -normalizedExtension.length)
 			: supplied;
-		const stem = this.$sanitizeStem(
+		const stem = this._sanitizeStem(
 			withoutExtension,
 			createdAt,
 			MAX_FILENAME_BYTES - encoder.encode(extension).length
@@ -29,12 +29,12 @@ export class FilenamePolicy {
 		return `${stem}${normalizedExtension}`;
 	}
 
-	public $sanitizeStem(
+	public _sanitizeStem(
 		filename: string | undefined,
 		createdAt: Date = new Date(),
 		maximumBytes = MAX_FILENAME_BYTES
 	): string {
-		const fallback = this.$defaultStem(createdAt);
+		const fallback = this._defaultStem(createdAt);
 		if (!filename?.trim()) return truncateUTF8(fallback, maximumBytes);
 
 		const controlSafe = Array.from(filename.normalize('NFC'), (character) => {
@@ -52,7 +52,7 @@ export class FilenamePolicy {
 		return truncated || truncateUTF8(fallback, maximumBytes);
 	}
 
-	public $defaultStem(createdAt: Date = new Date()): string {
+	public _defaultStem(createdAt: Date = new Date()): string {
 		return `textmode-export-${createdAt.toISOString().slice(0, 19).replace(/:/g, '-')}`;
 	}
 }

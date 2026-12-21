@@ -12,7 +12,7 @@ export class StateManager<TState extends object> {
 		return Object.freeze({ ...this._state });
 	}
 
-	public $set(partial: Partial<TState>): void {
+	public _set(partial: Partial<TState>): void {
 		const keys = Object.keys(partial) as Array<keyof TState>;
 		if (keys.length === 0) {
 			return;
@@ -38,7 +38,7 @@ export class StateManager<TState extends object> {
 		}
 	}
 
-	public $subscribe(listener: StateListener<TState>): () => void {
+	public _subscribe(listener: StateListener<TState>): () => void {
 		this._listeners.add(listener);
 		listener(this.snapshot);
 		return () => {
@@ -46,7 +46,7 @@ export class StateManager<TState extends object> {
 		};
 	}
 
-	public $reset(state: TState): void {
+	public _reset(state: TState): void {
 		this._state = state;
 		const snapshot = this.snapshot;
 		for (const listener of [...this._listeners]) {

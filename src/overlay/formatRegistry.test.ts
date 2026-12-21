@@ -170,7 +170,7 @@ describe('getExportFormatDefinitions', () => {
 		} as unknown as TextmodeExportAPI;
 		const service = new ExportService(api, new EventBus<OverlayEvents>());
 
-		await service.$requestExport('video', { format: 'webm', frameCount: 12 });
+		await service._requestExport('video', { format: 'webm', frameCount: 12 });
 
 		expect(api.saveVideo).toHaveBeenCalledWith(
 			expect.objectContaining({

@@ -30,7 +30,7 @@ export class SVGContentGenerator {
 	 * @param gridInfo Grid dimensions
 	 * @returns SVG header string
 	 */
-	public $generateSVGHeader(gridInfo: TextmodeGrid): string {
+	public _generateSVGHeader(gridInfo: TextmodeGrid): string {
 		const { width, height } = gridInfo;
 		return `<?xml version="1.0" encoding="UTF-8"?><svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg"><title>textmode.js sketch</title>`;
 	}
@@ -40,7 +40,7 @@ export class SVGContentGenerator {
 	 *
 	 * @returns SVG footer string
 	 */
-	public $generateSVGFooter(): string {
+	public _generateSVGFooter(): string {
 		return '</g></svg>';
 	}
 
@@ -116,7 +116,7 @@ export class SVGContentGenerator {
 		const glyph = resolveGlyphByEncodedValue(fontInfo, cellData.encodedGlyphSlot);
 		if (!glyph) return '';
 
-		const pathData = this._pathGenerator.$generatePositionedCharacterPath(
+		const pathData = this._pathGenerator._generatePositionedCharacterPath(
 			glyph.character,
 			fontInfo,
 			cellData.position.cellX,
@@ -145,7 +145,7 @@ export class SVGContentGenerator {
 	 * @param options SVG generation options
 	 * @returns Complete cell SVG content
 	 */
-	public $generateCellContent(
+	public _generateCellContent(
 		cellData: SVGCellData,
 		gridInfo: TextmodeGrid,
 		fontInfo: TextmodeFont,
@@ -169,7 +169,7 @@ export class SVGContentGenerator {
 	}
 
 	/** Generates the legacy cell body without adding an SVG document wrapper. */
-	public $generateCellsContent(
+	public _generateCellsContent(
 		cellDataArray: SVGCellData[],
 		grid: TextmodeGrid,
 		fontInfo: TextmodeFont,
@@ -189,7 +189,7 @@ export class SVGContentGenerator {
 				cellColor.g === background.g &&
 				cellColor.b === background.b &&
 				cellColor.a === background.a;
-			parts.push(this.$generateCellContent(cellData, grid, fontInfo, options, redundantClear));
+			parts.push(this._generateCellContent(cellData, grid, fontInfo, options, redundantClear));
 		}
 		return parts.join('');
 	}
@@ -203,7 +203,7 @@ export class SVGContentGenerator {
 	 * @param options SVG generation options
 	 * @returns Complete SVG string
 	 */
-	public $generateSVGContent(
+	public _generateSVGContent(
 		cellDataArray: SVGCellData[],
 		grid: TextmodeGrid,
 		fontInfo: TextmodeFont,
@@ -211,16 +211,16 @@ export class SVGContentGenerator {
 		background?: RGBA,
 		skipClearedBackground = false
 	): string {
-		const parts = [this.$generateSVGHeader(grid), '<g id="ascii-cells">'];
+		const parts = [this._generateSVGHeader(grid), '<g id="ascii-cells">'];
 		if (background && background.a > 0) {
 			parts.push(`<rect width="${grid.width}" height="${grid.height}" ${paintAttributes(background, 'fill')}/>`);
 		}
 
 		parts.push(
-			this.$generateCellsContent(cellDataArray, grid, fontInfo, options, background, skipClearedBackground)
+			this._generateCellsContent(cellDataArray, grid, fontInfo, options, background, skipClearedBackground)
 		);
 
-		parts.push(this.$generateSVGFooter());
+		parts.push(this._generateSVGFooter());
 		return parts.join('');
 	}
 
@@ -230,7 +230,7 @@ export class SVGContentGenerator {
 	 * @param svgContent Raw SVG content
 	 * @returns Optimized SVG content
 	 */
-	public $optimizeSVGContent(svgContent: string): string {
+	public _optimizeSVGContent(svgContent: string): string {
 		return svgContent
 			.replace(/\s+/g, ' ') // Collapse whitespace
 			.replace(/> </g, '><'); // Remove spaces between tags

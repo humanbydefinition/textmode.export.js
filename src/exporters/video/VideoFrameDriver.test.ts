@@ -105,7 +105,7 @@ describe('FrameSequenceDriver', () => {
 		});
 		const frames: Array<{ frameIndex: number; frameCount: number; millis: number; secs: number }> = [];
 
-		await driver.$render({
+		await driver._render({
 			frameCount: 2,
 			frameRate: 60,
 			onFrame: async ({ frameIndex, canvas }) => {
@@ -139,7 +139,7 @@ describe('FrameSequenceDriver', () => {
 		const driver = new FrameSequenceDriver(asTextmodifier(textmodifier), registerPostDrawHook);
 		const onFrame = vi.fn();
 
-		await driver.$render({ frameCount: 1, frameRate: 60, onFrame });
+		await driver._render({ frameCount: 1, frameRate: 60, onFrame });
 
 		expect(driver.canvas).toBe(sourceCanvas);
 		expect(onFrame).toHaveBeenCalledWith({ frameIndex: 0, canvas: sourceCanvas });
@@ -156,7 +156,7 @@ describe('FrameSequenceDriver', () => {
 			width: 320,
 			height: 240,
 		});
-		await driver.$render({ frameCount: 1, frameRate: 30, onFrame: () => undefined });
+		await driver._render({ frameCount: 1, frameRate: 30, onFrame: () => undefined });
 
 		expect(textmodifier.loop).toHaveBeenCalledTimes(1);
 		expect(textmodifier.frameCount).toBe(7);
@@ -175,7 +175,7 @@ describe('FrameSequenceDriver', () => {
 		});
 		const prepareFrame = vi.fn();
 
-		await driver.$render({
+		await driver._render({
 			frameCount: 2,
 			frameRate: 30000 / 1001,
 			prepareFrame,
@@ -207,7 +207,7 @@ describe('FrameSequenceDriver', () => {
 		});
 
 		await expect(
-			driver.$render({
+			driver._render({
 				frameCount: 2,
 				frameRate: 60,
 				signal: controller.signal,
@@ -231,7 +231,7 @@ describe('FrameSequenceDriver', () => {
 		const driver = new FrameSequenceDriver(asTextmodifier(textmodifier), registerPostDrawHook);
 
 		await expect(
-			driver.$render({
+			driver._render({
 				frameCount: 1,
 				frameRate: 60,
 				prepareFrame: async () => {
@@ -258,7 +258,7 @@ describe('FrameSequenceDriver', () => {
 			};
 		});
 
-		await driver.$render({ frameCount: 1, frameRate: 60, onFrame: () => undefined });
+		await driver._render({ frameCount: 1, frameRate: 60, onFrame: () => undefined });
 		expect(textmodifier.frameCount).toBe(7);
 		expect(textmodifier.millis).toBe(1234);
 		expect(textmodifier.looping).toBe(true);
@@ -272,7 +272,7 @@ describe('FrameSequenceDriver', () => {
 			height: 240,
 		});
 
-		await driver.$render({
+		await driver._render({
 			frameCount: 1,
 			frameRate: 60,
 			onFrame: () => {
@@ -293,7 +293,7 @@ describe('FrameSequenceDriver', () => {
 			height: 240,
 		});
 
-		await driver.$render({ frameCount: 1, frameRate: 60, onFrame: () => undefined });
+		await driver._render({ frameCount: 1, frameRate: 60, onFrame: () => undefined });
 
 		expect(textmodifier.noLoop).toHaveBeenCalledTimes(2);
 		expect(textmodifier.loop).not.toHaveBeenCalled();
@@ -308,7 +308,7 @@ describe('FrameSequenceDriver', () => {
 			height: 240,
 		});
 
-		const renderPromise = driver.$render({ frameCount: 1, frameRate: 60, onFrame: () => undefined });
+		const renderPromise = driver._render({ frameCount: 1, frameRate: 60, onFrame: () => undefined });
 		const expectation = expect(renderPromise).rejects.toMatchObject({
 			code: 'FRAME_SEQUENCE_TIMEOUT',
 		});

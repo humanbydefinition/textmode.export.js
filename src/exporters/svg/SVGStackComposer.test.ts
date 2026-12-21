@@ -56,7 +56,7 @@ describe('SVGStackComposer', () => {
 			rotationZ: 30,
 		} satisfies ResolvedLayerStackExportTarget;
 		const base = { ...target, id: 'base', label: 'Base layer', blendMode: LayerBlendMode.NORMAL };
-		const svg = new SVGStackComposer().$compose(32, 24, [
+		const svg = new SVGStackComposer()._compose(32, 24, [
 			{ target: base, fontSize: 16, content: '' },
 			{
 				target,
