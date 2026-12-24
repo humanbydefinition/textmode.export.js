@@ -139,17 +139,6 @@ export const ExportPlugin: TextmodePlugin = {
 	},
 };
 
-declare global {
-	interface Window {
-		ExportPlugin?: TextmodePlugin;
-	}
-}
-
-// UMD global export
-if (typeof window !== 'undefined') {
-	window.ExportPlugin = ExportPlugin;
-}
-
 export { getFontReference } from './exporters/json/font-reference.js';
 export {
 	getTilesetReference,
@@ -157,3 +146,7 @@ export {
 	isTilesetAtlas,
 	type GlyphSourceReference,
 } from './exporters/json/tileset-reference.js';
+
+// No browser globals are installed at import time: importing this package must not
+// overwrite properties owned by the host page. Browser consumers use the UMD
+// bundle global namespace or named ESM imports instead.
