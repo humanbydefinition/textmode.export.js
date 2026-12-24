@@ -32,6 +32,7 @@ function sourceData() {
 const defaultSource = sourceData();
 
 type LayerMockOptions = {
+	name?: unknown;
 	visible?: boolean;
 	opacity?: number;
 	blendMode?: LayerBlendMode;
@@ -107,6 +108,7 @@ function createLayerMock(
 		blendMode: () => blendMode,
 		offset: () => offset,
 		rotateZ: () => rotationZ,
+		name: () => options.name,
 	} as unknown as TextmodeLayer;
 }
 
@@ -161,7 +163,7 @@ describe('JSONExporter', () => {
 
 		expect(document).not.toHaveProperty('$schema');
 		expect(document.format).toBe('textmode.document');
-		expect(document.formatVersion).toBe('4.1.0');
+		expect(document.formatVersion).toBe('4.2.0');
 		expect(document).not.toHaveProperty('target');
 		expect(document.frames[0].layers).toHaveLength(2);
 		expect(document.frames[0].layers[0].grid).toEqual({
@@ -287,6 +289,47 @@ describe('JSONExporter', () => {
 		});
 	});
 
+	it('copies live names for base, selected, and all-layer exports', () => {
+		const modifier = createTextmodifierMock();
+		(modifier.layers.base as unknown as { name: () => string }).name = () => 'Background';
+		(modifier.testLayer as unknown as { name: () => string }).name = () => 'Credits';
+		const exporter = new JSONExporter();
+
+		const all = exporter._generateJSONData(modifier, { target: 'all', includeMetadata: false });
+		expect(all.frames[0].layers.map(({ id, name }) => [id, name])).toEqual([
+			['base', 'Background'],
+			['layer-1', 'Credits'],
+		]);
+
+		const base = exporter._generateJSONData(modifier, {
+			target: 'selected',
+			layer: modifier.layers.base,
+			includeMetadata: false,
+		});
+		expect(base.frames[0].layers[0].name).toBe('Background');
+
+		const selected = exporter._generateJSONData(modifier, {
+			target: 'selected',
+			layer: modifier.testLayer,
+			includeMetadata: false,
+		});
+		expect(selected.frames[0].layers[0].name).toBe('Credits');
+	});
+
+	it('omits empty names and supports layers from cores without the name method', () => {
+		const modifier = createTextmodifierMock();
+		(modifier.layers.base as unknown as { name: () => string }).name = () => '';
+		Reflect.deleteProperty(modifier.testLayer, 'name');
+		const document = new JSONExporter()._generateJSONData(modifier, { target: 'all', includeMetadata: false });
+		expect(document.frames[0].layers.every((layer) => !Object.hasOwn(layer, 'name'))).toBe(true);
+	});
+
+	it.each([null, 17, 'x'.repeat(4097), '\ud800'])('rejects invalid names before export %j', (name) => {
+		const modifier = createTextmodifierMock();
+		(modifier.layers.base as unknown as { name: () => unknown }).name = () => name;
+		expect(() => new JSONExporter()._generateJSONData(modifier)).toThrow(TypeError);
+	});
+
 	it('exports the full layer stack when target is all', () => {
 		const exporter = new JSONExporter();
 		const document = expectLayerStackDocument(
@@ -298,7 +341,7 @@ describe('JSONExporter', () => {
 
 		expect(document).not.toHaveProperty('$schema');
 		expect(document.format).toBe('textmode.document');
-		expect(document.formatVersion).toBe('4.1.0');
+		expect(document.formatVersion).toBe('4.2.0');
 		expect(document).not.toHaveProperty('target');
 		expect(document.metadata).toBeUndefined();
 		expect(document).not.toHaveProperty('canvas');
@@ -377,7 +420,7 @@ describe('JSONExporter', () => {
 			})
 		);
 
-		expect(document.formatVersion).toBe('4.1.0');
+		expect(document.formatVersion).toBe('4.2.0');
 		expect(document.frames[0].layers[1].blendMode).toBe(expectedName);
 	});
 
@@ -468,7 +511,7 @@ describe('JSONExporter', () => {
 		expect(blob.type).toBe('application/json;charset=utf-8');
 		const text = await readBlobAsText(blob);
 		expect(text).toContain('"format":"textmode.document"');
-		expect(text).toContain('"formatVersion":"4.1.0"');
+		expect(text).toContain('"formatVersion":"4.2.0"');
 		expect(text).not.toContain('"target"');
 		expect(text).not.toContain('$schema');
 		expect(text).not.toContain('schemas');
@@ -526,7 +569,7 @@ const serializationBaseline: Record<string, string> = {
 		'afc4ab68439465c4b1b43ea7add49a515d5610ebe92352729242c3980345fc4a',
 };
 const schema = JSON.parse(
-	readFileSync(fileURLToPath(import.meta.resolve('@textmode/document/schema/4.1')), 'utf8')
+	readFileSync(fileURLToPath(import.meta.resolve('@textmode/document/schema/4.2')), 'utf8')
 ) as object;
 const addFormats = addFormatsModule as unknown as FormatsPlugin;
 const schemaValidator = new Ajv2020({ validateFormats: true });
@@ -547,7 +590,7 @@ describe('extracted protocol compatibility', () => {
 			new Date('2026-09-21T12:00:00.000Z')
 		);
 		const compatibility = JSON.parse(json);
-		expect(compatibility.formatVersion).toBe('4.1.0');
+		expect(compatibility.formatVersion).toBe('4.2.0');
 		const frame = compatibility.frames[0];
 		delete compatibility.frames;
 		compatibility.layers = frame.layers;
@@ -643,7 +686,7 @@ describe('tileset references and JSON export', () => {
 		});
 	});
 
-	it('exports remap and native tileset layers as valid v4.1.0 documents and distinguishes cleared cells from tile 0', () => {
+	it('exports remap and native tileset layers as valid v4.2.0 documents and distinguishes cleared cells from tile 0', () => {
 		const { tileset } = createTilesetMock('SpriteSheet');
 		const makeLayer = (
 			useTileColors: boolean,
@@ -710,12 +753,15 @@ describe('JSON frame sequence', () => {
 		const original = modifier.testLayer;
 		const replacement = { ...original } as TextmodeLayer;
 		const all = modifier.layers.all as TextmodeLayer[];
+		let liveName = 'Text 1';
+		(modifier.testLayer as unknown as { name: () => string }).name = () => liveName;
 		const states: string[] = [];
 		const driver = {
 			canvas: document.createElement('canvas'),
 			_render: async (options: import('../base/index.js').FrameSequenceRenderOptions) => {
 				for (let frameIndex = 0; frameIndex < options.frameCount; frameIndex++) {
 					if (frameIndex === 1) all.splice(0, 1, replacement, original);
+					if (frameIndex === 1) liveName = 'Credits';
 					if (frameIndex === 2) all.splice(0, 2, original);
 					await options.onFrame({ frameIndex, canvas: document.createElement('canvas') });
 				}
@@ -734,6 +780,11 @@ describe('JSON frame sequence', () => {
 			['base', 'layer-1'],
 			['base', 'layer-2', 'layer-1'],
 			['base', 'layer-1'],
+		]);
+		expect(value.frames.map((frame) => frame.layers.map((layer) => layer.name))).toEqual([
+			[undefined, 'Text 1'],
+			[undefined, undefined, 'Credits'],
+			[undefined, 'Credits'],
 		]);
 		expect(modifier.layers.base).toBe(base);
 		expect(value.frames[0].layers[0]).not.toBe(value.frames[1].layers[0]);

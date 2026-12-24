@@ -426,7 +426,7 @@ export interface TextmodeExportAPI {
 	/**
 	 * Produces a v4 document with a nonempty frames array. The full layer stack
 	 * is included by default. Selected layers retain their visibility, opacity,
-	 * blending, and transforms.
+	 * blending, transforms, and any explicit layer names from textmode.js.
 	 *
 	 * @param options Export options.
 	 * @returns The JSON document representing the selected layer or layer stack.
@@ -438,7 +438,7 @@ export interface TextmodeExportAPI {
 	 * ```ts
 	 * const layer = t.toJSON({ target: 'selected', layer: t.layers.base, colorMode: 'hex', includeMetadata: true });
 	 * const stack = t.toJSON(); // The full layer stack is the default.
-	 * console.log(layer.frames[0].layers[0].grid, stack.formatVersion); // 4.1.0
+	 * console.log(layer.frames[0].layers[0].grid, stack.frames[0].layers[0].name, stack.formatVersion); // 4.2.0
 	 * ```
 	 *
 	 * @see {@link https://code.textmode.art/api/textmode.export.js/interfaces/TextmodeExportAPI#tojson | TextmodeExportAPI.toJSON API reference}
