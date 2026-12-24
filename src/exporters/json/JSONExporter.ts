@@ -14,6 +14,7 @@ import {
 	TEXTMODE_DOCUMENT_FORMAT,
 	TEXTMODE_DOCUMENT_FORMAT_VERSION,
 	TEXTMODE_OBJECT_ROWS_ENCODING,
+	isValidTextmodeDisplayName,
 } from '@textmode/document';
 import type { JSONCellData, JSONExportOptions, JSONGenerationOptions } from './types.js';
 import type {
@@ -142,12 +143,18 @@ export class JSONExporter {
 		target: ResolvedLayerStackExportTarget,
 		generationOptions: JSONGenerationOptions
 	): TextmodeDocumentLayer {
+		const getName = (target.layer as unknown as { name?: () => unknown }).name;
+		const rawName = typeof getName === 'function' ? getName.call(target.layer) : undefined;
+		if (rawName !== undefined && rawName !== '' && !isValidTextmodeDisplayName(rawName)) {
+			throw new TypeError('Layer name must be nonempty, well-formed Unicode within the portable name limit.');
+		}
 		const glyphSource = isTilesetAtlas(target.font)
 			? { tileset: getTilesetReference(target.font, target.useTileColors ? 'native' : 'remap') }
 			: { font: getFontReference(target.font) };
 
 		return {
 			id: target.id,
+			...(typeof rawName === 'string' && rawName !== '' ? { name: rawName } : {}),
 			...glyphSource,
 			visible: target.visible,
 			opacity: target.opacity,
