@@ -14,8 +14,8 @@ export class JSONDataExtractor extends DataExtractor {
 	 * @param target The resolved layer target to extract data from
 	 * @returns Row-major cell data for the current base layer
 	 */
-	public $extractCellData(target: ResolvedLayerExportTarget): JSONCellData[] {
-		const framebufferData = this.$extractFramebufferData(target.drawFramebuffer);
+	public _extractCellData(target: ResolvedLayerExportTarget): JSONCellData[] {
+		const framebufferData = this._extractFramebufferData(target.drawFramebuffer);
 		const cells: JSONCellData[] = [];
 		const grid: TextmodeGrid = target.grid;
 		const font: TextmodeFont | TextmodeTileset = target.font;
@@ -24,8 +24,8 @@ export class JSONDataExtractor extends DataExtractor {
 		for (let y = 0; y < grid.rows; y++) {
 			for (let x = 0; x < grid.cols; x++) {
 				const pixelIdx = idx * 4;
-				const encodedCharacterValue = this.$getEncodedCharacterValue(framebufferData.characterPixels, pixelIdx);
-				const transform = this.$extractCellTransform(framebufferData.characterPixels, pixelIdx);
+				const encodedCharacterValue = this._getEncodedCharacterValue(framebufferData.characterPixels, pixelIdx);
+				const transform = this._extractCellTransform(framebufferData.characterPixels, pixelIdx);
 				const isCleared = encodedCharacterValue === 65535;
 				const resolved = isCleared ? undefined : resolveGlyphByEncodedValue(font, encodedCharacterValue);
 				const character = resolved?.character ?? ' ';

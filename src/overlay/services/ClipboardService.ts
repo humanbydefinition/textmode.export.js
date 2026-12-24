@@ -12,7 +12,7 @@ export class ClipboardService {
 		this.api = api;
 	}
 
-	async $copy(format: ClipboardExportFormat, options: ExportOptionsMap[ClipboardExportFormat]): Promise<void> {
+	async _copy(format: ClipboardExportFormat, options: ExportOptionsMap[ClipboardExportFormat]): Promise<void> {
 		switch (format) {
 			case 'txt': {
 				const content = this.api.toString(options as ExportOptionsMap['txt']);

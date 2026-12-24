@@ -24,7 +24,7 @@ describe('ZIP frame serializer registry', () => {
 
 	it('forces raster format and strips untrusted filename and format fields', async () => {
 		const toBlob = vi
-			.spyOn(ImageExporter.prototype, '$toImageBlob')
+			.spyOn(ImageExporter.prototype, '_toImageBlob')
 			.mockResolvedValue(new Blob([new Uint8Array([1, 2, 3])], { type: 'image/png' }));
 		const canvas = document.createElement('canvas');
 		const bytes = await createZIPFrameSerializerRegistry({} as never).png.serialize({
@@ -44,7 +44,7 @@ describe('ZIP frame serializer registry', () => {
 	});
 
 	it('rejects a browser fallback blob whose MIME type does not match the requested frame format', async () => {
-		vi.spyOn(ImageExporter.prototype, '$toImageBlob').mockResolvedValue(
+		vi.spyOn(ImageExporter.prototype, '_toImageBlob').mockResolvedValue(
 			new Blob([new Uint8Array([137, 80, 78, 71])], { type: 'image/png' })
 		);
 
@@ -59,8 +59,8 @@ describe('ZIP frame serializer registry', () => {
 
 	it('forwards complete text-format controls and encodes UTF-8 without a BOM', async () => {
 		const textmodifier = {} as never;
-		const svgExporter = vi.spyOn(SVGExporter.prototype, '$generateSVG').mockReturnValue('<svg>✓</svg>');
-		const txt = vi.spyOn(TXTExporter.prototype, '$generateTXT').mockReturnValue('A B');
+		const svgExporter = vi.spyOn(SVGExporter.prototype, '_generateSVG').mockReturnValue('<svg>✓</svg>');
+		const txt = vi.spyOn(TXTExporter.prototype, '_generateTXT').mockReturnValue('A B');
 		const registry = createZIPFrameSerializerRegistry(textmodifier);
 
 		const svg = await registry.svg.serialize({

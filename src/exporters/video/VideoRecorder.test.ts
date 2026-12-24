@@ -109,8 +109,8 @@ function createOptions(overrides: Partial<VideoGenerationOptions> = {}): VideoGe
 	};
 }
 
-function createFrameDriver(onFrame?: VideoFrameDriverLike['$render']): VideoFrameDriverLike {
-	return { canvas: createCanvas(), $render: onFrame ?? (async () => undefined) };
+function createFrameDriver(onFrame?: VideoFrameDriverLike['_render']): VideoFrameDriverLike {
+	return { canvas: createCanvas(), _render: onFrame ?? (async () => undefined) };
 }
 
 function qualityOptions(): Record<string, unknown> {
@@ -140,7 +140,7 @@ describe('VideoRecorder', () => {
 	it('fails before rendering when WebCodecs encoding is unavailable', async () => {
 		setWebCodecsAvailable(false);
 		const render = vi.fn();
-		await expect(new VideoRecorder().$record(createOptions(), createFrameDriver(render))).rejects.toMatchObject({
+		await expect(new VideoRecorder()._record(createOptions(), createFrameDriver(render))).rejects.toMatchObject({
 			code: 'VIDEO_EXPORT_UNSUPPORTED',
 		});
 		expect(render).not.toHaveBeenCalled();
@@ -150,10 +150,10 @@ describe('VideoRecorder', () => {
 		setWebCodecsAvailable(true);
 		const render = vi.fn();
 		await expect(
-			new VideoRecorder().$record(createOptions({ format: 'mp4', transparent: true }), createFrameDriver(render))
+			new VideoRecorder()._record(createOptions({ format: 'mp4', transparent: true }), createFrameDriver(render))
 		).rejects.toMatchObject({ code: 'VIDEO_TRANSPARENCY_UNSUPPORTED' });
 		await expect(
-			new VideoRecorder().$record(createOptions({ format: 'mp4', width: 641 }), createFrameDriver(render))
+			new VideoRecorder()._record(createOptions({ format: 'mp4', width: 641 }), createFrameDriver(render))
 		).rejects.toMatchObject({ code: 'VIDEO_DIMENSIONS_UNSUPPORTED' });
 		expect(render).not.toHaveBeenCalled();
 	});
@@ -161,7 +161,7 @@ describe('VideoRecorder', () => {
 	it('passes named quality directly to Mediabunny with the fixed source configuration', async () => {
 		setWebCodecsAvailable(true);
 		const canvas = createCanvas();
-		await new VideoRecorder().$record(
+		await new VideoRecorder()._record(
 			createOptions({
 				quality: 'high',
 				hardwareAcceleration: 'prefer-hardware',
@@ -184,7 +184,7 @@ describe('VideoRecorder', () => {
 
 	it('uses Mediabunny capability detection without an extra encode/decode smoke export', async () => {
 		setWebCodecsAvailable(true);
-		await new VideoRecorder().$record(createOptions({ frameRate: 30000 / 1001 }), createFrameDriver());
+		await new VideoRecorder()._record(createOptions({ frameRate: 30000 / 1001 }), createFrameDriver());
 		expect(mediabunnyMock.outputStart).toHaveBeenCalledTimes(1);
 		expect(mediabunnyMock.outputFinalize).toHaveBeenCalledTimes(1);
 		expect(mediabunnyMock.canEncodeVideo).toHaveBeenCalledWith(
@@ -195,7 +195,7 @@ describe('VideoRecorder', () => {
 
 	it('preserves numeric bitrates and bitrate mode through Quality', async () => {
 		setWebCodecsAvailable(true);
-		await new VideoRecorder().$record(
+		await new VideoRecorder()._record(
 			createOptions({
 				quality: { bitrate: 1_500_001, bitrateMode: 'constant' },
 			}),
@@ -218,12 +218,12 @@ describe('VideoRecorder', () => {
 			onFrame,
 		}: {
 			frameCount: number;
-			onFrame: NonNullable<Parameters<VideoFrameDriverLike['$render']>[0]['onFrame']>;
+			onFrame: NonNullable<Parameters<VideoFrameDriverLike['_render']>[0]['onFrame']>;
 		}) => {
 			for (let frameIndex = 0; frameIndex < frameCount; frameIndex++)
 				await onFrame({ frameIndex, canvas: createCanvas() });
 		};
-		const exportPromise = new VideoRecorder().$record(createOptions({ frameCount: 2 }), createFrameDriver(render));
+		const exportPromise = new VideoRecorder()._record(createOptions({ frameCount: 2 }), createFrameDriver(render));
 		await vi.waitFor(() => expect(mediabunnyMock.canvasSourceAdds).toHaveLength(2));
 		resolveFirst();
 		await exportPromise;
@@ -233,13 +233,13 @@ describe('VideoRecorder', () => {
 
 	it('closes the source before finalizing and cancels once on an aborted add', async () => {
 		setWebCodecsAvailable(true);
-		await new VideoRecorder().$record(createOptions({ frameCount: 1 }), createFrameDriver());
+		await new VideoRecorder()._record(createOptions({ frameCount: 1 }), createFrameDriver());
 		expect(mediabunnyMock.closed).toBe(1);
 		expect(mediabunnyMock.outputFinalize).toHaveBeenCalledTimes(1);
 
 		const controller = new AbortController();
 		mediabunnyMock.addImpl.mockImplementation(() => new Promise<void>(() => undefined));
-		const exportPromise = new VideoRecorder().$record(
+		const exportPromise = new VideoRecorder()._record(
 			createOptions({ signal: controller.signal }),
 			createFrameDriver(async ({ onFrame }) => onFrame?.({ frameIndex: 0, canvas: createCanvas() }))
 		);
@@ -253,7 +253,7 @@ describe('VideoRecorder', () => {
 		vi.useFakeTimers();
 		setWebCodecsAvailable(true);
 		mediabunnyMock.outputFinalize.mockImplementation(() => new Promise<void>(() => undefined));
-		const exportPromise = new VideoRecorder().$record(createOptions({ frameCount: 1 }), createFrameDriver());
+		const exportPromise = new VideoRecorder()._record(createOptions({ frameCount: 1 }), createFrameDriver());
 		const expectation = expect(exportPromise).rejects.toMatchObject({ code: 'VIDEO_EXPORT_TIMEOUT' });
 		await vi.advanceTimersByTimeAsync(30_000);
 		await expectation;

@@ -13,7 +13,7 @@ describe('FileHandler', () => {
 		vi.spyOn(URL, 'createObjectURL').mockImplementation(() => {
 			throw new Error('object URL unavailable');
 		});
-		expect(() => new FileHandler().$downloadFile(new Blob(), 'frame', '.png')).toThrow('object URL unavailable');
+		expect(() => new FileHandler()._downloadFile(new Blob(), 'frame', '.png')).toThrow('object URL unavailable');
 	});
 
 	it('removes the anchor and defers object URL revocation after clicking', async () => {
@@ -22,7 +22,7 @@ describe('FileHandler', () => {
 		const revoke = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined);
 		const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
 
-		new FileHandler().$downloadFile(new Blob(), 'frame', '.png');
+		new FileHandler()._downloadFile(new Blob(), 'frame', '.png');
 
 		expect(click).toHaveBeenCalledTimes(1);
 		expect(document.querySelector('a[download="frame.png"]')).toBeNull();

@@ -86,7 +86,7 @@ jobs:
 
             - name: Upload browser failure traces
               if: failure()
-              uses: actions/upload-artifact@v4
+              uses: actions/upload-artifact@v7
               with:
                   name: browser-acceptance-results
                   path: /tmp/textmode.export.js-playwright-results/

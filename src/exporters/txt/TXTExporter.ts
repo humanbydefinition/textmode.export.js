@@ -34,7 +34,7 @@ export class TXTExporter {
 		const dataExtractor = new DataExtractor();
 		const target = resolveLayerExportTarget(textmodifier, options.layer);
 
-		const framebufferData = dataExtractor.$extractFramebufferData(target.drawFramebuffer);
+		const framebufferData = dataExtractor._extractFramebufferData(target.drawFramebuffer);
 
 		const lines: string[] = [];
 		let idx = 0;
@@ -45,7 +45,7 @@ export class TXTExporter {
 			for (let x = 0; x < target.grid.cols; x++) {
 				const pixelIdx = idx * 4;
 
-				const encodedCharacterValue = dataExtractor.$getEncodedCharacterValue(
+				const encodedCharacterValue = dataExtractor._getEncodedCharacterValue(
 					framebufferData.characterPixels,
 					pixelIdx
 				);
@@ -74,7 +74,7 @@ export class TXTExporter {
 	 * @param options Export options
 	 * @returns TXT content as string
 	 */
-	public $generateTXT(textmodifier: Textmodifier, options: TXTExportOptions = {}): string {
+	public _generateTXT(textmodifier: Textmodifier, options: TXTExportOptions = {}): string {
 		return this._createTXTContent(textmodifier, this._applyDefaultOptions(options));
 	}
 
@@ -84,11 +84,11 @@ export class TXTExporter {
 	 * @param textmodifier The Textmodifier instance to extract data from
 	 * @param options Export options
 	 */
-	public $saveTXT(textmodifier: Textmodifier, options: TXTExportOptions = {}): void {
+	public _saveTXT(textmodifier: Textmodifier, options: TXTExportOptions = {}): void {
 		const generationOptions = this._applyDefaultOptions(options);
 		const txtContent = this._createTXTContent(textmodifier, generationOptions);
 
 		const blob = new Blob([txtContent], { type: 'text/plain;charset=utf-8' });
-		new FileHandler().$downloadFile(blob, generationOptions.filename, '.txt');
+		new FileHandler()._downloadFile(blob, generationOptions.filename, '.txt');
 	}
 }

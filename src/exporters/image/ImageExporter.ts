@@ -40,7 +40,7 @@ export class ImageExporter {
 	 * @param options Export options
 	 * @returns Promise that resolves to a Blob containing the image data
 	 */
-	public async $generateImageBlob(canvas: HTMLCanvasElement, options: ImageGenerationOptions): Promise<Blob> {
+	public async _generateImageBlob(canvas: HTMLCanvasElement, options: ImageGenerationOptions): Promise<Blob> {
 		const sourceCanvas = canvas;
 
 		const outputCanvas = document.createElement('canvas');
@@ -77,20 +77,20 @@ export class ImageExporter {
 	 * @param canvas The canvas data containing the rendered textmode graphics
 	 * @param options Export options
 	 */
-	public async $saveImage(canvas: HTMLCanvasElement, options: ImageExportOptions = {}): Promise<void> {
+	public async _saveImage(canvas: HTMLCanvasElement, options: ImageExportOptions = {}): Promise<void> {
 		const _options = this._applyDefaultOptions(options);
 		this._validateOptions(_options);
 
-		const imageBlob = await this.$toImageBlob(canvas, options);
+		const imageBlob = await this._toImageBlob(canvas, options);
 
-		new FileHandler().$downloadFile(imageBlob, _options.filename, `.${_options.format}`);
+		new FileHandler()._downloadFile(imageBlob, _options.filename, `.${_options.format}`);
 	}
 
 	/** Generates an image blob using the public export options. */
-	public async $toImageBlob(canvas: HTMLCanvasElement, options: ImageExportOptions = {}): Promise<Blob> {
+	public async _toImageBlob(canvas: HTMLCanvasElement, options: ImageExportOptions = {}): Promise<Blob> {
 		const generationOptions = this._applyDefaultOptions(options);
 		this._validateOptions(generationOptions);
-		return this.$generateImageBlob(canvas, generationOptions);
+		return this._generateImageBlob(canvas, generationOptions);
 	}
 
 	/**
@@ -99,7 +99,7 @@ export class ImageExporter {
 	 * @param canvas The source canvas element
 	 * @param options Export options
 	 */
-	public async $copyImageToClipboard(canvas: HTMLCanvasElement, options: ImageExportOptions = {}): Promise<void> {
+	public async _copyImageToClipboard(canvas: HTMLCanvasElement, options: ImageExportOptions = {}): Promise<void> {
 		if (
 			typeof navigator === 'undefined' ||
 			!navigator.clipboard ||
@@ -111,7 +111,7 @@ export class ImageExporter {
 		const _options = this._applyDefaultOptions(options);
 		this._validateOptions(_options);
 
-		const imageBlob = await this.$generateImageBlob(canvas, _options);
+		const imageBlob = await this._generateImageBlob(canvas, _options);
 
 		const clipboardItem = new ClipboardItem({ [IMAGE_MIME_TYPES[_options.format]]: imageBlob });
 		await navigator.clipboard.write([clipboardItem]);

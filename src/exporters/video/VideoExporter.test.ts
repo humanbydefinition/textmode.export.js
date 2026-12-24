@@ -38,9 +38,9 @@ describe('VideoExporter', () => {
 		getContextSpy = vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation((type) => {
 			return type === '2d' ? (context as unknown as CanvasRenderingContext2D) : null;
 		});
-		downloadSpy = vi.spyOn(FileHandler.prototype, '$downloadFile').mockImplementation(() => undefined);
+		downloadSpy = vi.spyOn(FileHandler.prototype, '_downloadFile').mockImplementation(() => undefined);
 		recordSpy = vi
-			.spyOn(VideoRecorder.prototype, '$record')
+			.spyOn(VideoRecorder.prototype, '_record')
 			.mockImplementation(
 				async () => new Blob([new Uint8Array([1])], { type: 'video/mock' })
 			) as unknown as typeof recordSpy;
@@ -54,7 +54,7 @@ describe('VideoExporter', () => {
 	});
 
 	it('defaults saveVideo to MP4', async () => {
-		await new VideoExporter(createTextmodifier(), registerPostDrawHook).$saveVideo({ filename: 'capture' });
+		await new VideoExporter(createTextmodifier(), registerPostDrawHook)._saveVideo({ filename: 'capture' });
 		const options = recordSpy.mock.calls[0]?.[0] as VideoGenerationOptions;
 
 		expect(options.format).toBe('mp4');
@@ -63,7 +63,7 @@ describe('VideoExporter', () => {
 	});
 
 	it('uses WebM when saveVideo receives format webm', async () => {
-		await new VideoExporter(createTextmodifier(), registerPostDrawHook).$saveVideo({
+		await new VideoExporter(createTextmodifier(), registerPostDrawHook)._saveVideo({
 			format: 'webm',
 			filename: 'capture',
 			quality: { bitrate: 4_000_000, bitrateMode: 'constant' },
@@ -85,7 +85,7 @@ describe('VideoExporter', () => {
 		const showSaveFilePicker = vi.fn();
 		Object.defineProperty(globalThis, 'showSaveFilePicker', { value: showSaveFilePicker, configurable: true });
 
-		await new VideoExporter(createTextmodifier(), registerPostDrawHook).$saveVideo({
+		await new VideoExporter(createTextmodifier(), registerPostDrawHook)._saveVideo({
 			format: 'webm',
 			filename: 'streamed',
 		});
@@ -96,7 +96,7 @@ describe('VideoExporter', () => {
 	});
 
 	it('preserves a positive fractional output frame rate', async () => {
-		await new VideoExporter(createTextmodifier(), registerPostDrawHook).$saveVideo({
+		await new VideoExporter(createTextmodifier(), registerPostDrawHook)._saveVideo({
 			frameRate: 30000 / 1001,
 		});
 
@@ -107,7 +107,7 @@ describe('VideoExporter', () => {
 		const file = { write: vi.fn().mockResolvedValue(undefined), close: vi.fn(), abort: vi.fn() };
 		const showSaveFilePicker = vi.fn().mockResolvedValue({ createWritable: vi.fn().mockResolvedValue(file) });
 		Object.defineProperty(globalThis, 'showSaveFilePicker', { value: showSaveFilePicker, configurable: true });
-		await new VideoExporter(createTextmodifier(), registerPostDrawHook).$saveVideo({
+		await new VideoExporter(createTextmodifier(), registerPostDrawHook)._saveVideo({
 			format: 'webm',
 			filename: 'large-export',
 			destination: 'file-system',
@@ -124,7 +124,7 @@ describe('VideoExporter', () => {
 		const failure = new Error('encoder unavailable');
 		recordSpy.mockRestore();
 		recordSpy = vi
-			.spyOn(VideoRecorder.prototype, '$record')
+			.spyOn(VideoRecorder.prototype, '_record')
 			.mockRejectedValue(failure) as unknown as typeof recordSpy;
 		const file = { write: vi.fn(), close: vi.fn(), abort: vi.fn().mockResolvedValue(undefined) };
 		Object.defineProperty(globalThis, 'showSaveFilePicker', {
@@ -133,7 +133,7 @@ describe('VideoExporter', () => {
 		});
 
 		await expect(
-			new VideoExporter(createTextmodifier(), registerPostDrawHook).$saveVideo({ destination: 'file-system' })
+			new VideoExporter(createTextmodifier(), registerPostDrawHook)._saveVideo({ destination: 'file-system' })
 		).rejects.toBe(failure);
 
 		expect(file.abort).toHaveBeenCalledWith(failure);
@@ -142,7 +142,7 @@ describe('VideoExporter', () => {
 
 	it('rejects removed custom quality levels before rendering', async () => {
 		await expect(
-			new VideoExporter(createTextmodifier(), registerPostDrawHook).$saveVideo({
+			new VideoExporter(createTextmodifier(), registerPostDrawHook)._saveVideo({
 				quality: 'ultra',
 			} as never)
 		).rejects.toThrow('Video quality');

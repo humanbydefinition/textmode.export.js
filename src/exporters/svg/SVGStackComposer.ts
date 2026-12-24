@@ -114,7 +114,7 @@ function transformedGridPath(target: ResolvedLayerStackExportTarget, canvasHeigh
 
 /** Writes a single canvas-sized SVG with ordered, editable layer groups. */
 export class SVGStackComposer {
-	public $compose(
+	public _compose(
 		width: number,
 		height: number,
 		layers: readonly SVGStackLayerContent[],

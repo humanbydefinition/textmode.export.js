@@ -147,15 +147,15 @@ describe('ExportPlugin', () => {
 
 	it('rejects concurrent deterministic captures and reports ZIP busy progress', async () => {
 		let finishFirst!: (blob: Blob) => void;
-		vi.spyOn(ZIPExporter.prototype, '$generateZIPBlob').mockImplementation(
+		vi.spyOn(ZIPExporter.prototype, '_generateZIPBlob').mockImplementation(
 			() =>
 				new Promise<Blob>((resolve) => {
 					finishFirst = resolve;
 				})
 		);
 		const controller = new TextmodeExportController(createMockTextmodifier(), () => () => undefined);
-		const gifCapture = vi.spyOn(GIFExporter.prototype, '$generateGIFBlob');
-		const videoCapture = vi.spyOn(VideoExporter.prototype, '$generateVideoBlob');
+		const gifCapture = vi.spyOn(GIFExporter.prototype, '_generateGIFBlob');
+		const videoCapture = vi.spyOn(VideoExporter.prototype, '_generateVideoBlob');
 		const first = controller.api.toZipBlob({ format: 'txt', frameCount: 1 });
 		await vi.waitFor(() => expect(finishFirst).toBeTypeOf('function'));
 		const progress = vi.fn();

@@ -30,7 +30,7 @@ function rasterSerializer(format: 'png' | 'jpg' | 'webp'): ZIPFrameSerializer {
 			};
 		},
 		async serialize({ canvas, frameOptions }) {
-			const blob = await exporter.$toImageBlob(canvas, {
+			const blob = await exporter._toImageBlob(canvas, {
 				...sanitizedOptions(frameOptions),
 				format,
 			} as ImageExportOptions);
@@ -53,11 +53,11 @@ function svgSerializer(textmodifier: Textmodifier): ZIPFrameSerializer {
 		compression: 'deflate',
 		getDimensions({ frameOptions }) {
 			const clean = sanitizedOptions(frameOptions) as SVGExportOptions;
-			return exporter.$getDimensions(textmodifier, clean);
+			return exporter._getDimensions(textmodifier, clean);
 		},
 		async serialize({ frameOptions }) {
 			const clean = sanitizedOptions(frameOptions) as SVGExportOptions;
-			return textEncoder.encode(exporter.$generateSVG(textmodifier, clean));
+			return textEncoder.encode(exporter._generateSVG(textmodifier, clean));
 		},
 	};
 }
@@ -73,7 +73,7 @@ function textSerializer(textmodifier: Textmodifier): ZIPFrameSerializer {
 		},
 		async serialize({ frameOptions }) {
 			const clean = sanitizedOptions(frameOptions);
-			const output = new TXTExporter().$generateTXT(textmodifier, clean as TXTExportOptions);
+			const output = new TXTExporter()._generateTXT(textmodifier, clean as TXTExportOptions);
 			return textEncoder.encode(output);
 		},
 	};

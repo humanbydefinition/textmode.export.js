@@ -67,73 +67,73 @@ export class TextmodeExportController {
 		const exportMethods: Omit<TextmodeExportAPI, 'exportOverlay'> = {
 			saveCanvas: async (options: ImageExportOptions = {}) => {
 				this._assertLive();
-				return new ImageExporter().$saveImage(textmodifier.canvas, options);
+				return new ImageExporter()._saveImage(textmodifier.canvas, options);
 			},
 			copyCanvas: async (options: ImageExportOptions = {}) => {
 				this._assertLive();
-				return new ImageExporter().$copyImageToClipboard(textmodifier.canvas, options);
+				return new ImageExporter()._copyImageToClipboard(textmodifier.canvas, options);
 			},
 			toImageBlob: async (options: ImageExportOptions = {}) => {
 				this._assertLive();
-				return new ImageExporter().$toImageBlob(textmodifier.canvas, options);
+				return new ImageExporter()._toImageBlob(textmodifier.canvas, options);
 			},
 			saveSVG: (options: SVGExportOptions = {}) => {
 				this._assertLive();
-				new SVGExporter().$saveSVG(textmodifier, options);
+				new SVGExporter()._saveSVG(textmodifier, options);
 			},
 			saveStrings: (options: TXTExportOptions = {}) => {
 				this._assertLive();
-				new TXTExporter().$saveTXT(textmodifier, options);
+				new TXTExporter()._saveTXT(textmodifier, options);
 			},
 			toSVG: (options: SVGExportOptions = {}) => {
 				this._assertLive();
-				return new SVGExporter().$generateSVG(textmodifier, options);
+				return new SVGExporter()._generateSVG(textmodifier, options);
 			},
 			toString: (options: TXTExportOptions = {}) => {
 				this._assertLive();
-				return new TXTExporter().$generateTXT(textmodifier, options);
+				return new TXTExporter()._generateTXT(textmodifier, options);
 			},
 			toJSON: (options: JSONExportOptions = {}) => {
 				this._assertLive();
-				return new JSONExporter().$generateJSONData(textmodifier, options);
+				return new JSONExporter()._generateJSONData(textmodifier, options);
 			},
 			toJSONString: (options: JSONExportOptions = {}) => {
 				this._assertLive();
-				return new JSONExporter().$generateJSONString(textmodifier, options);
+				return new JSONExporter()._generateJSONString(textmodifier, options);
 			},
 			saveJSON: (options: JSONExportOptions = {}) => {
 				this._assertLive();
-				new JSONExporter().$saveJSON(textmodifier, options);
+				new JSONExporter()._saveJSON(textmodifier, options);
 			},
 			toJSONSequenceBlob: (options = {}) =>
 				this._runJSONCapture(options, (signal) =>
-					new JSONSequenceExporter(textmodifier, this._registerPostDrawHook).$generateBlob({
+					new JSONSequenceExporter(textmodifier, this._registerPostDrawHook)._generateBlob({
 						...options,
 						signal,
 					})
 				),
 			saveJSONSequence: (options = {}) =>
 				this._runJSONCapture(options, (signal) =>
-					new JSONSequenceExporter(textmodifier, this._registerPostDrawHook).$save({ ...options, signal })
+					new JSONSequenceExporter(textmodifier, this._registerPostDrawHook)._save({ ...options, signal })
 				),
 
 			saveGIF: (options: GIFExportOptions = {}) =>
 				this._runCaptureOperation('gif', options.signal, (signal) =>
-					new GIFExporter(textmodifier, (callback) => this._registerPostDrawHook(callback)).$saveGIF({
+					new GIFExporter(textmodifier, (callback) => this._registerPostDrawHook(callback))._saveGIF({
 						...options,
 						signal,
 					})
 				),
 			toGIFBlob: (options: GIFExportOptions = {}) =>
 				this._runCaptureOperation('gif', options.signal, (signal) =>
-					new GIFExporter(textmodifier, (callback) => this._registerPostDrawHook(callback)).$generateGIFBlob({
+					new GIFExporter(textmodifier, (callback) => this._registerPostDrawHook(callback))._generateGIFBlob({
 						...options,
 						signal,
 					})
 				),
 			saveVideo: (options: VideoExportOptions = {}) =>
 				this._runCaptureOperation('video', options.signal, (signal) =>
-					new VideoExporter(textmodifier, (callback) => this._registerPostDrawHook(callback)).$saveVideo({
+					new VideoExporter(textmodifier, (callback) => this._registerPostDrawHook(callback))._saveVideo({
 						...options,
 						signal,
 					})
@@ -142,7 +142,7 @@ export class TextmodeExportController {
 				this._runCaptureOperation('video', options.signal, (signal) =>
 					new VideoExporter(textmodifier, (callback) =>
 						this._registerPostDrawHook(callback)
-					).$generateVideoBlob({
+					)._generateVideoBlob({
 						...options,
 						signal,
 					})
@@ -152,7 +152,7 @@ export class TextmodeExportController {
 					'zip',
 					options?.signal,
 					(signal) =>
-						new ZIPExporter(textmodifier, (callback) => this._registerPostDrawHook(callback)).$saveZIP({
+						new ZIPExporter(textmodifier, (callback) => this._registerPostDrawHook(callback))._saveZIP({
 							...options,
 							signal,
 						}),
@@ -165,7 +165,7 @@ export class TextmodeExportController {
 					(signal) =>
 						new ZIPExporter(textmodifier, (callback) =>
 							this._registerPostDrawHook(callback)
-						).$generateZIPBlob({
+						)._generateZIPBlob({
 							...options,
 							signal,
 						}),
@@ -185,7 +185,7 @@ export class TextmodeExportController {
 				if (!this._disposed && overlayController.isVisible()) overlayController.refreshLayerTargets();
 			});
 		} catch (error) {
-			overlayController.$dispose();
+			overlayController._dispose();
 			throw error;
 		}
 		this._overlayController = overlayController;
@@ -200,7 +200,7 @@ export class TextmodeExportController {
 		this._activeOperations.clear();
 		this._captureGate.dispose();
 		this._stopOverlayRefresh();
-		this._overlayController.$dispose();
+		this._overlayController._dispose();
 	}
 
 	private _createOverlayAPI(): ExportOverlayController {

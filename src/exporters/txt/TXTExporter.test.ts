@@ -53,11 +53,11 @@ function createTextmodifierMock(): Textmodifier & { testLayer: TextmodeLayer } {
 
 describe('TXTExporter', () => {
 	it('exports the base layer by default', () => {
-		expect(new TXTExporter().$generateTXT(createTextmodifierMock())).toBe('AB');
+		expect(new TXTExporter()._generateTXT(createTextmodifierMock())).toBe('AB');
 	});
 
 	it('exports a selected user layer when provided', () => {
 		const textmodifier = createTextmodifierMock();
-		expect(new TXTExporter().$generateTXT(textmodifier, { layer: textmodifier.testLayer })).toBe('XY');
+		expect(new TXTExporter()._generateTXT(textmodifier, { layer: textmodifier.testLayer })).toBe('XY');
 	});
 });

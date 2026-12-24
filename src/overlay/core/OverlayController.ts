@@ -110,7 +110,7 @@ export class OverlayController {
 		this._registerEventHandlers();
 	}
 
-	public $mount(): void {
+	public _mount(): void {
 		this._createOverlay();
 		this._renderStaticContent();
 		this._positionService = new PositionService(this._textmodifier, this._shadowHost, this._overlayElement);
@@ -206,7 +206,7 @@ export class OverlayController {
 		}
 	}
 
-	public $dispose(): void {
+	public _dispose(): void {
 		this._copyRequest = undefined;
 		this._clearSVGStatus();
 		if (this._formatSelect.isMounted()) {
@@ -222,7 +222,7 @@ export class OverlayController {
 			unsubscribe();
 		}
 		this._eventUnsubscribers.length = 0;
-		this._events.$clear();
+		this._events._clear();
 		for (const context of this._formats.values()) {
 			context.blade.destroy();
 		}
@@ -353,13 +353,13 @@ export class OverlayController {
 
 	private _registerEventHandlers(): void {
 		this._eventUnsubscribers.push(
-			this._events.$on('export:request', ({ format }) => {
+			this._events._on('export:request', ({ format }) => {
 				if (format === this._currentFormat) {
-					this._state.$set({ isBusy: true, error: undefined });
+					this._state._set({ isBusy: true, error: undefined });
 					this._updateExportButton();
 				}
 			}),
-			this._events.$on('export:success', ({ format }) => {
+			this._events._on('export:success', ({ format }) => {
 				if (format === this._currentFormat) {
 					const patch: Partial<OverlayState> = { isBusy: false };
 					if (format === 'gif') {
@@ -368,29 +368,29 @@ export class OverlayController {
 					if (format === 'video') {
 						patch.videoProgress = undefined;
 					}
-					this._state.$set(patch);
+					this._state._set(patch);
 					this._updateExportButton();
 				}
 			}),
-			this._events.$on('export:error', ({ format, error }) => {
+			this._events._on('export:error', ({ format, error }) => {
 				if (format === this._currentFormat) {
-					this._state.$set({ isBusy: false, error });
+					this._state._set({ isBusy: false, error });
 					this._updateExportButton();
 				}
 			}),
-			this._events.$on('export:progress', ({ format, progress }) => {
+			this._events._on('export:progress', ({ format, progress }) => {
 				if (!progress) {
 					return;
 				}
 				if (format === 'gif') {
 					const gifProgress = progress as GIFExportProgress;
-					this._state.$set({ gifProgress });
+					this._state._set({ gifProgress });
 					if (this._currentBlade?.definition.format === 'gif' && isRecordingBlade(this._currentBlade.blade)) {
 						this._currentBlade.blade.handleProgress(gifProgress);
 					}
 				} else if (format === 'video') {
 					const videoProgress = progress as VideoExportProgress;
-					this._state.$set({ videoProgress });
+					this._state._set({ videoProgress });
 					if (
 						this._currentBlade?.definition.format === 'video' &&
 						isRecordingBlade(this._currentBlade.blade)
@@ -406,9 +406,9 @@ export class OverlayController {
 	private _handleFormatChange(format: ExportFormat): void {
 		this._clearSVGStatus();
 		this._currentFormat = format;
-		this._state.$set({ format });
+		this._state._set({ format });
 		this._switchFormat(format);
-		this._events.$emit('format:change', { format });
+		this._events._emit('format:change', { format });
 	}
 
 	private _switchFormat(format: ExportFormat): void {
@@ -474,7 +474,7 @@ export class OverlayController {
 			}
 			blade.setRecordingState('recording');
 			try {
-				await this._exportService.$requestExport(format, options, {
+				await this._exportService._requestExport(format, options, {
 					onGIFProgress: (progress) => {
 						blade.setRecordingState(progress.state, progress);
 					},
@@ -496,7 +496,7 @@ export class OverlayController {
 		this._exportButton.setDisabled(true);
 		this._exportButton.setLabel('exporting…');
 		try {
-			await this._exportService.$requestExport(format, options);
+			await this._exportService._requestExport(format, options);
 		} catch (error) {
 			if (format === 'svg') {
 				this._setSVGStatus(error, svgRequest);
@@ -523,16 +523,16 @@ export class OverlayController {
 		try {
 			switch (format) {
 				case 'txt':
-					await this._clipboardService.$copy('txt', options as ExportOptionsMap['txt']);
+					await this._clipboardService._copy('txt', options as ExportOptionsMap['txt']);
 					break;
 				case 'json':
-					await this._clipboardService.$copy('json', options as ExportOptionsMap['json']);
+					await this._clipboardService._copy('json', options as ExportOptionsMap['json']);
 					break;
 				case 'svg':
-					await this._clipboardService.$copy('svg', options as ExportOptionsMap['svg']);
+					await this._clipboardService._copy('svg', options as ExportOptionsMap['svg']);
 					break;
 				case 'image':
-					await this._clipboardService.$copy('image', options as ExportOptionsMap['image']);
+					await this._clipboardService._copy('image', options as ExportOptionsMap['image']);
 					break;
 				default:
 					return;

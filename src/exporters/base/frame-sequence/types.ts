@@ -17,5 +17,5 @@ export interface FrameSequenceRenderOptions {
 
 export interface FrameSequenceDriverLike {
 	readonly canvas: HTMLCanvasElement;
-	$render(options: FrameSequenceRenderOptions): Promise<void>;
+	_render(options: FrameSequenceRenderOptions): Promise<void>;
 }

@@ -19,7 +19,7 @@ export class EventBus<TEvents extends EventMap> {
 		return pool;
 	}
 
-	public $on<K extends keyof TEvents>(event: K, listener: Listener<TEvents[K]>): () => void {
+	public _on<K extends keyof TEvents>(event: K, listener: Listener<TEvents[K]>): () => void {
 		const pool = this._getPool(event);
 		pool.add(listener);
 
@@ -31,7 +31,7 @@ export class EventBus<TEvents extends EventMap> {
 		};
 	}
 
-	public $emit<K extends keyof TEvents>(event: K, payload: TEvents[K]): void {
+	public _emit<K extends keyof TEvents>(event: K, payload: TEvents[K]): void {
 		const pool = this._listeners[event];
 		if (!pool) {
 			return;
@@ -46,7 +46,7 @@ export class EventBus<TEvents extends EventMap> {
 		}
 	}
 
-	public $clear(): void {
+	public _clear(): void {
 		for (const event of Object.keys(this._listeners) as Array<keyof TEvents>) {
 			delete this._listeners[event];
 		}

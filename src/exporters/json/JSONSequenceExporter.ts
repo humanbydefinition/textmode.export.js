@@ -55,11 +55,11 @@ export class JSONSequenceExporter {
 		private readonly createDriver?: () => FrameSequenceDriverLike
 	) {}
 
-	public async $save(options: JSONSequenceExportOptions = {}): Promise<void> {
-		await this.$generateBlob(options, (blob) => new FileHandler().$downloadFile(blob, options.filename, '.json'));
+	public async _save(options: JSONSequenceExportOptions = {}): Promise<void> {
+		await this._generateBlob(options, (blob) => new FileHandler()._downloadFile(blob, options.filename, '.json'));
 	}
 
-	public async $generateBlob(options: JSONSequenceExportOptions = {}, onReady?: (blob: Blob) => void): Promise<Blob> {
+	public async _generateBlob(options: JSONSequenceExportOptions = {}, onReady?: (blob: Blob) => void): Promise<Blob> {
 		const frameCount = options.frameCount ?? 300;
 		const frameRate = options.frameRate ?? 60;
 		let done = 0;
@@ -113,7 +113,7 @@ export class JSONSequenceExporter {
 			let totalCells = 0;
 			const createdAt = new Date();
 			progress('capturing');
-			await driver.$render({
+			await driver._render({
 				frameCount,
 				frameRate,
 				prepareFrame: options.prepareFrame,
@@ -136,7 +136,7 @@ export class JSONSequenceExporter {
 							);
 						totalCells += count;
 					}
-					const snapshot = exporter.$generateJSONData(
+					const snapshot = exporter._generateJSONData(
 						this.modifier,
 						{ ...options, layer: selected },
 						createdAt,

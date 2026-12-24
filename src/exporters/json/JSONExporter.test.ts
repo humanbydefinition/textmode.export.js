@@ -32,6 +32,7 @@ function sourceData() {
 const defaultSource = sourceData();
 
 type LayerMockOptions = {
+	name?: unknown;
 	visible?: boolean;
 	opacity?: number;
 	blendMode?: LayerBlendMode;
@@ -107,6 +108,7 @@ function createLayerMock(
 		blendMode: () => blendMode,
 		offset: () => offset,
 		rotateZ: () => rotationZ,
+		name: () => options.name,
 	} as unknown as TextmodeLayer;
 }
 
@@ -157,11 +159,11 @@ describe('JSONExporter', () => {
 
 	it('generates a textmode.document with the full layer stack by default', () => {
 		const exporter = new JSONExporter();
-		const document = expectLayerStackDocument(exporter.$generateJSONData(createTextmodifierMock()));
+		const document = expectLayerStackDocument(exporter._generateJSONData(createTextmodifierMock()));
 
 		expect(document).not.toHaveProperty('$schema');
 		expect(document.format).toBe('textmode.document');
-		expect(document.formatVersion).toBe('4.1.0');
+		expect(document.formatVersion).toBe('4.2.0');
 		expect(document).not.toHaveProperty('target');
 		expect(document.frames[0].layers).toHaveLength(2);
 		expect(document.frames[0].layers[0].grid).toEqual({
@@ -209,7 +211,7 @@ describe('JSONExporter', () => {
 	it('supports rgba colors while keeping the row-based cell layout', () => {
 		const exporter = new JSONExporter();
 		const document = expectSingleLayerDocument(
-			exporter.$generateJSONData(createTextmodifierMock(), {
+			exporter._generateJSONData(createTextmodifierMock(), {
 				target: 'selected',
 				colorMode: 'rgba',
 				includeMetadata: false,
@@ -239,7 +241,7 @@ describe('JSONExporter', () => {
 	});
 
 	it.each(['selected', 'all'] as const)('emits a document accepted by the public codec for target %s', (target) => {
-		const document = new JSONExporter().$generateJSONData(createTextmodifierMock(), {
+		const document = new JSONExporter()._generateJSONData(createTextmodifierMock(), {
 			target,
 			includeMetadata: false,
 		});
@@ -253,7 +255,7 @@ describe('JSONExporter', () => {
 		const exporter = new JSONExporter();
 		const textmodifier = createTextmodifierMock();
 		const document = expectSingleLayerDocument(
-			exporter.$generateJSONData(textmodifier, {
+			exporter._generateJSONData(textmodifier, {
 				target: 'selected',
 				layer: textmodifier.testLayer,
 				includeMetadata: false,
@@ -287,10 +289,51 @@ describe('JSONExporter', () => {
 		});
 	});
 
+	it('copies live names for base, selected, and all-layer exports', () => {
+		const modifier = createTextmodifierMock();
+		(modifier.layers.base as unknown as { name: () => string }).name = () => 'Background';
+		(modifier.testLayer as unknown as { name: () => string }).name = () => 'Credits';
+		const exporter = new JSONExporter();
+
+		const all = exporter._generateJSONData(modifier, { target: 'all', includeMetadata: false });
+		expect(all.frames[0].layers.map(({ id, name }) => [id, name])).toEqual([
+			['base', 'Background'],
+			['layer-1', 'Credits'],
+		]);
+
+		const base = exporter._generateJSONData(modifier, {
+			target: 'selected',
+			layer: modifier.layers.base,
+			includeMetadata: false,
+		});
+		expect(base.frames[0].layers[0].name).toBe('Background');
+
+		const selected = exporter._generateJSONData(modifier, {
+			target: 'selected',
+			layer: modifier.testLayer,
+			includeMetadata: false,
+		});
+		expect(selected.frames[0].layers[0].name).toBe('Credits');
+	});
+
+	it('omits empty names and supports layers from cores without the name method', () => {
+		const modifier = createTextmodifierMock();
+		(modifier.layers.base as unknown as { name: () => string }).name = () => '';
+		Reflect.deleteProperty(modifier.testLayer, 'name');
+		const document = new JSONExporter()._generateJSONData(modifier, { target: 'all', includeMetadata: false });
+		expect(document.frames[0].layers.every((layer) => !Object.hasOwn(layer, 'name'))).toBe(true);
+	});
+
+	it.each([null, 17, 'x'.repeat(4097), '\ud800'])('rejects invalid names before export %j', (name) => {
+		const modifier = createTextmodifierMock();
+		(modifier.layers.base as unknown as { name: () => unknown }).name = () => name;
+		expect(() => new JSONExporter()._generateJSONData(modifier)).toThrow(TypeError);
+	});
+
 	it('exports the full layer stack when target is all', () => {
 		const exporter = new JSONExporter();
 		const document = expectLayerStackDocument(
-			exporter.$generateJSONData(createTextmodifierMock(), {
+			exporter._generateJSONData(createTextmodifierMock(), {
 				target: 'all',
 				includeMetadata: false,
 			})
@@ -298,7 +341,7 @@ describe('JSONExporter', () => {
 
 		expect(document).not.toHaveProperty('$schema');
 		expect(document.format).toBe('textmode.document');
-		expect(document.formatVersion).toBe('4.1.0');
+		expect(document.formatVersion).toBe('4.2.0');
 		expect(document).not.toHaveProperty('target');
 		expect(document.metadata).toBeUndefined();
 		expect(document).not.toHaveProperty('canvas');
@@ -371,13 +414,13 @@ describe('JSONExporter', () => {
 	] as const)('serializes LayerBlendMode.%s as %s', (mode, expectedName) => {
 		const exporter = new JSONExporter();
 		const document = expectLayerStackDocument(
-			exporter.$generateJSONData(createTextmodifierMock(mode), {
+			exporter._generateJSONData(createTextmodifierMock(mode), {
 				target: 'all',
 				includeMetadata: false,
 			})
 		);
 
-		expect(document.formatVersion).toBe('4.1.0');
+		expect(document.formatVersion).toBe('4.2.0');
 		expect(document.frames[0].layers[1].blendMode).toBe(expectedName);
 	});
 
@@ -385,7 +428,7 @@ describe('JSONExporter', () => {
 		const exporter = new JSONExporter();
 		const createdAt = new Date('2026-08-28T12:00:00.000Z');
 		const document = expectLayerStackDocument(
-			exporter.$generateJSONData(
+			exporter._generateJSONData(
 				createTextmodifierMock(),
 				{
 					target: 'all',
@@ -422,7 +465,7 @@ describe('JSONExporter', () => {
 		);
 
 		expect(() =>
-			exporter.$generateJSONData(createTextmodifierMock(), {
+			exporter._generateJSONData(createTextmodifierMock(), {
 				target: 'selected',
 				layer: unmanagedLayer,
 			})
@@ -445,7 +488,7 @@ describe('JSONExporter', () => {
 		const clickSpy = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
 		const appendSpy = vi.spyOn(document.body, 'appendChild');
 
-		exporter.$saveJSON(createTextmodifierMock(), {
+		exporter._saveJSON(createTextmodifierMock(), {
 			filename: 'layer.json',
 			pretty: false,
 			includeMetadata: false,
@@ -468,7 +511,7 @@ describe('JSONExporter', () => {
 		expect(blob.type).toBe('application/json;charset=utf-8');
 		const text = await readBlobAsText(blob);
 		expect(text).toContain('"format":"textmode.document"');
-		expect(text).toContain('"formatVersion":"4.1.0"');
+		expect(text).toContain('"formatVersion":"4.2.0"');
 		expect(text).not.toContain('"target"');
 		expect(text).not.toContain('$schema');
 		expect(text).not.toContain('schemas');
@@ -526,7 +569,7 @@ const serializationBaseline: Record<string, string> = {
 		'afc4ab68439465c4b1b43ea7add49a515d5610ebe92352729242c3980345fc4a',
 };
 const schema = JSON.parse(
-	readFileSync(fileURLToPath(import.meta.resolve('@textmode/document/schema/4.1')), 'utf8')
+	readFileSync(fileURLToPath(import.meta.resolve('@textmode/document/schema/4.2')), 'utf8')
 ) as object;
 const addFormats = addFormatsModule as unknown as FormatsPlugin;
 const schemaValidator = new Ajv2020({ validateFormats: true });
@@ -541,13 +584,13 @@ describe('extracted protocol compatibility', () => {
 			includeMetadata: boolean;
 			pretty: boolean | number;
 		};
-		const json = new JSONExporter().$generateJSONString(
+		const json = new JSONExporter()._generateJSONString(
 			createTextmodifierMock(),
 			options,
 			new Date('2026-09-21T12:00:00.000Z')
 		);
 		const compatibility = JSON.parse(json);
-		expect(compatibility.formatVersion).toBe('4.1.0');
+		expect(compatibility.formatVersion).toBe('4.2.0');
 		const frame = compatibility.frames[0];
 		delete compatibility.frames;
 		compatibility.layers = frame.layers;
@@ -584,7 +627,7 @@ describe('automatic font references', () => {
 		expect(next.copyBytes).toHaveBeenCalledOnce();
 	});
 	it('keeps font references when producer metadata is disabled', () => {
-		const doc = new JSONExporter().$generateJSONData(createTextmodifierMock(), {
+		const doc = new JSONExporter()._generateJSONData(createTextmodifierMock(), {
 			target: 'all',
 			includeMetadata: false,
 		});
@@ -643,7 +686,7 @@ describe('tileset references and JSON export', () => {
 		});
 	});
 
-	it('exports remap and native tileset layers as valid v4.1.0 documents and distinguishes cleared cells from tile 0', () => {
+	it('exports remap and native tileset layers as valid v4.2.0 documents and distinguishes cleared cells from tile 0', () => {
 		const { tileset } = createTilesetMock('SpriteSheet');
 		const makeLayer = (
 			useTileColors: boolean,
@@ -683,7 +726,7 @@ describe('tileset references and JSON export', () => {
 			layers: { base: remapLayer, all: [nativeLayer] },
 		} as unknown as Textmodifier;
 
-		const doc = new JSONExporter().$generateJSONData(tm, { target: 'all', colorMode: 'hex' });
+		const doc = new JSONExporter()._generateJSONData(tm, { target: 'all', colorMode: 'hex' });
 		expect(validateExport(doc), JSON.stringify(validateExport.errors)).toBe(true);
 		const decoded = decodeTextmodeDocument(doc);
 		expect(decoded.ok).toBe(true);
@@ -710,19 +753,22 @@ describe('JSON frame sequence', () => {
 		const original = modifier.testLayer;
 		const replacement = { ...original } as TextmodeLayer;
 		const all = modifier.layers.all as TextmodeLayer[];
+		let liveName = 'Text 1';
+		(modifier.testLayer as unknown as { name: () => string }).name = () => liveName;
 		const states: string[] = [];
 		const driver = {
 			canvas: document.createElement('canvas'),
-			$render: async (options: import('../base/index.js').FrameSequenceRenderOptions) => {
+			_render: async (options: import('../base/index.js').FrameSequenceRenderOptions) => {
 				for (let frameIndex = 0; frameIndex < options.frameCount; frameIndex++) {
 					if (frameIndex === 1) all.splice(0, 1, replacement, original);
+					if (frameIndex === 1) liveName = 'Credits';
 					if (frameIndex === 2) all.splice(0, 2, original);
 					await options.onFrame({ frameIndex, canvas: document.createElement('canvas') });
 				}
 			},
 		};
 		const exporter = new JSONSequenceExporter(modifier, vi.fn(), () => driver);
-		const blob = await exporter.$generateBlob({
+		const blob = await exporter._generateBlob({
 			frameCount: 3,
 			frameRate: 60,
 			onProgress: ({ state }) => states.push(state),
@@ -735,6 +781,11 @@ describe('JSON frame sequence', () => {
 			['base', 'layer-2', 'layer-1'],
 			['base', 'layer-1'],
 		]);
+		expect(value.frames.map((frame) => frame.layers.map((layer) => layer.name))).toEqual([
+			[undefined, 'Text 1'],
+			[undefined, undefined, 'Credits'],
+			[undefined, 'Credits'],
+		]);
 		expect(modifier.layers.base).toBe(base);
 		expect(value.frames[0].layers[0]).not.toBe(value.frames[1].layers[0]);
 		expect(validateExport(value), JSON.stringify(validateExport.errors)).toBe(true);
@@ -746,15 +797,15 @@ describe('JSON frame sequence', () => {
 		const { JSONSequenceExporter } = await import('./JSONSequenceExporter.js');
 		const factory = vi.fn();
 		const exporter = new JSONSequenceExporter(createTextmodifierMock(), vi.fn(), factory);
-		await expect(exporter.$generateBlob({ frameCount: 0 })).rejects.toMatchObject({
+		await expect(exporter._generateBlob({ frameCount: 0 })).rejects.toMatchObject({
 			code: 'JSON_SEQUENCE_INVALID_OPTIONS',
 		});
-		await expect(exporter.$generateBlob({ frameRate: 0 })).rejects.toMatchObject({
+		await expect(exporter._generateBlob({ frameRate: 0 })).rejects.toMatchObject({
 			code: 'JSON_SEQUENCE_INVALID_OPTIONS',
 		});
 		const controller = new AbortController();
 		controller.abort();
-		await expect(exporter.$generateBlob({ signal: controller.signal })).rejects.toMatchObject({
+		await expect(exporter._generateBlob({ signal: controller.signal })).rejects.toMatchObject({
 			code: 'JSON_SEQUENCE_ABORTED',
 		});
 		expect(factory).not.toHaveBeenCalled();
@@ -765,13 +816,13 @@ describe('JSON frame sequence', () => {
 		const modifier = createTextmodifierMock();
 		const driver = {
 			canvas: document.createElement('canvas'),
-			$render: async (options: import('../base/index.js').FrameSequenceRenderOptions) => {
+			_render: async (options: import('../base/index.js').FrameSequenceRenderOptions) => {
 				Object.assign(modifier.layers.base.grid!, { cols: 16_777_217, rows: 1 });
 				await options.onFrame({ frameIndex: 0, canvas: document.createElement('canvas') });
 			},
 		};
 		const exporter = new JSONSequenceExporter(modifier, vi.fn(), () => driver);
-		await expect(exporter.$generateBlob({ frameCount: 1 })).rejects.toMatchObject({
+		await expect(exporter._generateBlob({ frameCount: 1 })).rejects.toMatchObject({
 			code: 'JSON_SEQUENCE_LIMIT_EXCEEDED',
 		});
 	});
@@ -781,14 +832,14 @@ describe('JSON frame sequence', () => {
 		const modifier = createTextmodifierMock();
 		const driver = {
 			canvas: document.createElement('canvas'),
-			$render: async (options: import('../base/index.js').FrameSequenceRenderOptions) => {
+			_render: async (options: import('../base/index.js').FrameSequenceRenderOptions) => {
 				(modifier.layers.all as TextmodeLayer[]).splice(0, 1);
 				await options.onFrame({ frameIndex: 0, canvas: document.createElement('canvas') });
 			},
 		};
 		const exporter = new JSONSequenceExporter(modifier, vi.fn(), () => driver);
 		await expect(
-			exporter.$generateBlob({ frameCount: 1, target: 'selected', layer: modifier.testLayer })
+			exporter._generateBlob({ frameCount: 1, target: 'selected', layer: modifier.testLayer })
 		).rejects.toMatchObject({
 			code: 'JSON_SEQUENCE_FAILED',
 		});
@@ -801,13 +852,13 @@ describe('JSON sequence capture failures', () => {
 		const { FrameSequenceError } = await import('../base/index.js');
 		const driver = {
 			canvas: document.createElement('canvas'),
-			$render: async () => {
+			_render: async () => {
 				throw new FrameSequenceError('FRAME_SEQUENCE_TIMEOUT', 'Timed out');
 			},
 		};
 		const progress = vi.fn();
 		const exporter = new JSONSequenceExporter(createTextmodifierMock(), vi.fn(), () => driver);
-		await expect(exporter.$generateBlob({ frameCount: 1, onProgress: progress })).rejects.toMatchObject({
+		await expect(exporter._generateBlob({ frameCount: 1, onProgress: progress })).rejects.toMatchObject({
 			code: 'JSON_SEQUENCE_TIMEOUT',
 		});
 		expect(progress).toHaveBeenLastCalledWith(expect.objectContaining({ state: 'error', message: 'Timed out' }));
@@ -818,7 +869,7 @@ describe('JSON sequence capture failures', () => {
 		const controller = new AbortController();
 		const driver = {
 			canvas: document.createElement('canvas'),
-			$render: async (options: import('../base/index.js').FrameSequenceRenderOptions) => {
+			_render: async (options: import('../base/index.js').FrameSequenceRenderOptions) => {
 				await options.onFrame({ frameIndex: 0, canvas: document.createElement('canvas') });
 				controller.abort();
 				await options.onFrame({ frameIndex: 1, canvas: document.createElement('canvas') });
@@ -826,7 +877,7 @@ describe('JSON sequence capture failures', () => {
 		};
 		const ready = vi.fn();
 		const exporter = new JSONSequenceExporter(createTextmodifierMock(), vi.fn(), () => driver);
-		await expect(exporter.$generateBlob({ frameCount: 2, signal: controller.signal }, ready)).rejects.toMatchObject(
+		await expect(exporter._generateBlob({ frameCount: 2, signal: controller.signal }, ready)).rejects.toMatchObject(
 			{ code: 'JSON_SEQUENCE_ABORTED' }
 		);
 		expect(ready).not.toHaveBeenCalled();

@@ -236,11 +236,11 @@ export class SVGExporter {
 			background = options.background;
 		}
 
-		const cellData = dataExtractor.$extractSVGCellData(
-			dataExtractor.$extractFramebufferData(target.drawFramebuffer),
+		const cellData = dataExtractor._extractSVGCellData(
+			dataExtractor._extractFramebufferData(target.drawFramebuffer),
 			target.grid
 		);
-		const svg = contentGenerator.$generateSVGContent(
+		const svg = contentGenerator._generateSVGContent(
 			cellData,
 			target.grid,
 			target.font as TextmodeFont,
@@ -248,7 +248,7 @@ export class SVGExporter {
 			background,
 			options.background === 'layer'
 		);
-		return contentGenerator.$optimizeSVGContent(svg);
+		return contentGenerator._optimizeSVGContent(svg);
 	}
 
 	private _generateAll(
@@ -268,15 +268,15 @@ export class SVGExporter {
 				};
 			}
 
-			const cells = dataExtractor.$extractSVGCellData(
-				dataExtractor.$extractFramebufferData(target.drawFramebuffer),
+			const cells = dataExtractor._extractSVGCellData(
+				dataExtractor._extractFramebufferData(target.drawFramebuffer),
 				target.grid
 			);
 			return {
 				target,
 				fontSize: target.font.fontSize,
 				background,
-				content: contentGenerator.$generateCellsContent(
+				content: contentGenerator._generateCellsContent(
 					cells,
 					target.grid,
 					target.font as TextmodeFont,
@@ -285,7 +285,7 @@ export class SVGExporter {
 			};
 		});
 
-		return new SVGStackComposer().$compose(
+		return new SVGStackComposer()._compose(
 			snapshot.width,
 			snapshot.height,
 			layers,
@@ -298,7 +298,7 @@ export class SVGExporter {
 	 * Returns the viewport dimensions independently of layer content.
 	 * ZIP capture uses this after drawing a frame. SVG generation validates the content.
 	 */
-	public $getDimensions(textmodifier: Textmodifier, options: SVGExportOptions = {}): SVGDimensions {
+	public _getDimensions(textmodifier: Textmodifier, options: SVGExportOptions = {}): SVGDimensions {
 		const generationOptions = this._normalizeOptions(options);
 		if (generationOptions.target === 'all') return this._getCanvasDimensions(textmodifier);
 
@@ -308,7 +308,7 @@ export class SVGExporter {
 	}
 
 	/** Generates SVG content without saving it. The default target is the full layer stack. */
-	public $generateSVG(textmodifier: Textmodifier, options: SVGExportOptions = {}): string {
+	public _generateSVG(textmodifier: Textmodifier, options: SVGExportOptions = {}): string {
 		const generationOptions = this._normalizeOptions(options);
 		const contentGenerator = new SVGContentGenerator();
 		const dataExtractor = new SVGDataExtractor();
@@ -318,7 +318,7 @@ export class SVGExporter {
 	}
 
 	/** Exports SVG content to a downloadable file. */
-	public $saveSVG(textmodifier: Textmodifier, options: SVGExportOptions = {}): void {
+	public _saveSVG(textmodifier: Textmodifier, options: SVGExportOptions = {}): void {
 		const generationOptions = this._normalizeOptions(options);
 		const svg =
 			generationOptions.target === 'selected'
@@ -329,7 +329,7 @@ export class SVGExporter {
 						new SVGDataExtractor()
 					)
 				: this._generateAll(textmodifier, generationOptions, new SVGContentGenerator(), new SVGDataExtractor());
-		new FileHandler().$downloadFile(
+		new FileHandler()._downloadFile(
 			new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }),
 			options.filename,
 			'.svg'

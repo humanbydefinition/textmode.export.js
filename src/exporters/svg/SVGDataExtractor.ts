@@ -32,7 +32,7 @@ export class SVGDataExtractor extends DataExtractor {
 	 * @param grid Grid information
 	 * @returns Array of SVG cell data objects
 	 */
-	public $extractSVGCellData(framebufferData: FramebufferData, grid: TextmodeGrid): SVGCellData[] {
+	public _extractSVGCellData(framebufferData: FramebufferData, grid: TextmodeGrid): SVGCellData[] {
 		const cellData: SVGCellData[] = [];
 		let idx = 0;
 
@@ -41,14 +41,14 @@ export class SVGDataExtractor extends DataExtractor {
 				const pixelIdx = idx * 4;
 
 				// Use shared method to get the raw atlas slot encoded in the framebuffer.
-				const encodedGlyphSlot = this.$getEncodedCharacterValue(framebufferData.characterPixels, pixelIdx);
+				const encodedGlyphSlot = this._getEncodedCharacterValue(framebufferData.characterPixels, pixelIdx);
 
 				// Extract colors using shared method
 				let primaryColor = pixelsToRGBA(framebufferData.primaryColorPixels, pixelIdx);
 				let secondaryColor = pixelsToRGBA(framebufferData.secondaryColorPixels, pixelIdx);
 
 				// Extract transform data
-				const transform = this.$extractCellTransform(
+				const transform = this._extractCellTransform(
 					framebufferData.characterPixels,
 					pixelIdx
 				) as CellTransform;

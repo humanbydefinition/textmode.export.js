@@ -12,7 +12,7 @@ export class DataExtractor {
 	 * @param framebuffer The conversion pipeline containing framebuffers
 	 * @returns Object containing all pixel data arrays
 	 */
-	public $extractFramebufferData(framebuffer: TextmodeFramebuffer): FramebufferData {
+	public _extractFramebufferData(framebuffer: TextmodeFramebuffer): FramebufferData {
 		const characterPixels: Uint8Array = framebuffer.readPixels(0);
 		const primaryColorPixels: Uint8Array = framebuffer.readPixels(1);
 		const secondaryColorPixels: Uint8Array = framebuffer.readPixels(2);
@@ -27,7 +27,7 @@ export class DataExtractor {
 	 * @param pixelIndex Index in the pixel array (already multiplied by 4 for RGBA)
 	 * @returns Raw encoded character value
 	 */
-	public $getEncodedCharacterValue(characterPixels: Uint8Array, pixelIndex: number): number {
+	public _getEncodedCharacterValue(characterPixels: Uint8Array, pixelIndex: number): number {
 		// Get the raw encoded character value from red and green channels.
 		// Consumers must resolve this value according to their output format.
 		const r = characterPixels[pixelIndex];
@@ -42,8 +42,8 @@ export class DataExtractor {
 	 * @param pixelIndex Index in the pixel array (already multiplied by 4 for RGBA)
 	 * @returns Raw encoded character value
 	 */
-	public $getCharacterIndex(characterPixels: Uint8Array, pixelIndex: number): number {
-		return this.$getEncodedCharacterValue(characterPixels, pixelIndex);
+	public _getCharacterIndex(characterPixels: Uint8Array, pixelIndex: number): number {
+		return this._getEncodedCharacterValue(characterPixels, pixelIndex);
 	}
 
 	/**
@@ -53,7 +53,7 @@ export class DataExtractor {
 	 * @param pixelIndex Index in the pixel array (already multiplied by 4 for RGBA)
 	 * @returns Decoded transform flags and rotation
 	 */
-	public $extractCellTransform(
+	public _extractCellTransform(
 		characterPixels: Uint8Array,
 		pixelIndex: number
 	): { isInverted: boolean; flipHorizontal: boolean; flipVertical: boolean; rotation: number } {
