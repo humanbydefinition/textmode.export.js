@@ -24,21 +24,6 @@ Choose a compact still, structured document data, or a complete animation to sui
 - **Controlled animation capture** - Configure frames, frame rate, scale, GIF repetition, video encoding, transparency, progress, and more
 - **ZIP frame sequences** - Archive deterministic PNG, JPEG, WebP, SVG, or TXT frames with a versioned manifest
 
-## SVG export
-
-`toSVG()` and `saveSVG()` include the base layer and every managed layer by default. SVG export supports only layers with a `TextmodeFont`; a tileset layer causes an actionable error in selected mode, and any tileset layer causes an error in full-stack mode, including hidden layers. The SVG uses the canvas backing-store dimensions and keeps font glyphs as editable paths. Supported blend modes use SVG CSS blending; additive uses the `plus-lighter` approximation. It matches opaque swatches, but its alpha can differ from the renderer for translucent layers. Visible subtract, divide, and unknown blend modes return an actionable error. Use `saveCanvas()` when you need the final presented pixels or need to include tileset layers.
-
-```js
-t.saveSVG({ filename: 'artwork', background: 'layer' });
-
-// Keep the legacy single-layer crop and styling.
-t.saveSVG({ target: 'selected', layer: detailLayer });
-```
-
-Hidden layers keep metadata but do not include cached pixels. Glyph path coordinates are rounded to two decimal places. Some viewers do not support SVG CSS blending. Font outlines and transformed semitransparent cell fills can differ from the live canvas because SVG uses vector path edges.
-
-For `background: 'layer'`, full-stack export uses the backdrop from the most recent completed layer composite. This requires `textmode.js` 0.20.0-beta.2 or newer and at least one completed composite.
-
 ## Try it online first
 
 Open [editor.textmode.art](https://editor.textmode.art/), a browser-based live-coding environment for the
