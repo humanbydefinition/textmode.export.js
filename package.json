@@ -17,6 +17,7 @@
 	},
 	"main": "./dist/textmode.export.esm.js",
 	"module": "./dist/textmode.export.esm.js",
+	"jsdelivr": "./dist/textmode.export.umd.js",
 	"types": "./dist/types/index.d.ts",
 	"exports": {
 		".": {
