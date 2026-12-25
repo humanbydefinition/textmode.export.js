@@ -59,6 +59,22 @@ Use it to experiment with export functionality while your sketch is running.
 Follow the [official installation guide](https://code.textmode.art/docs/installation) to install
 `textmode.export.js` alongside `textmode.js` with npm or browser-ready UMD bundles.
 
+### Migrating script tags
+
+Load the core UMD bundle first and the add-on second. Replace the former bare
+`ExportPlugin` global with the namespace export. Adjust these paths to your local bundles.
+
+```html
+<script src="./textmode.umd.js"></script>
+<script src="./textmode.export.umd.js"></script>
+<script>
+  const t = textmode.create({ plugins: [TextmodeExport.ExportPlugin] });
+  t.draw(() => t.print('A', 0, 0));
+</script>
+```
+
+For ES modules, keep using `import { ExportPlugin } from 'textmode.export.js'`.
+
 ## Next steps
 
 - **[Read the exporting documentation](https://code.textmode.art/docs/exporting.html)** for supported formats and workflows.

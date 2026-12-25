@@ -40,7 +40,20 @@ interface FrameRenderRequest {
 	reject(error: unknown): void;
 }
 
-/** Drives deterministic export frames through public textmode.js lifecycle APIs. */
+/**
+ * Drives deterministic export frames through public textmode.js lifecycle APIs.
+ *
+ * Timing contract: `frameCount`/`millis`/`secs` are shadowed with own accessor
+ * properties backed by the synthetic timeline, `deltaTime()`/`frameRate()` are
+ * shadowed with deterministic values, and `resizeCanvas` is swallowed for the
+ * duration of the export. Snapshots capture own-property presence and
+ * descriptors before shadowing, and the `finally` block always restores them
+ * (deleting shadows that did not exist before, so prototype accessors apply
+ * again), restores the original target frame rate, and resumes the original
+ * looping state — on success, capture failure, and abort alike. This adapter
+ * is covered by `FrameSequenceDriver.test.ts`; no core extension point is
+ * needed while these restoration guarantees hold.
+ */
 export class FrameSequenceDriver {
 	public readonly canvas: HTMLCanvasElement;
 
