@@ -1,4 +1,4 @@
-import type { LayerExportOptions } from '../base/LayerTarget.js';
+import type { LayerExportOptions } from '../base/LayerTarget';
 import type { color } from 'textmode.js';
 
 /**
@@ -54,7 +54,6 @@ export interface SVGCellData {
  * Selects either one layer's legacy SVG or the complete managed layer stack.
  *
  * @category Layer data export
- * @see {@link https://code.textmode.art/api/textmode.export.js/type-aliases/SVGExportTarget | SVGExportTarget API reference}
  */
 export type SVGExportTarget = 'selected' | 'all';
 
@@ -71,8 +70,6 @@ export interface FramebufferData {
  * Options for exporting the textmode content to SVG format.
  *
  * @category Layer data export
- *
- * @see {@link https://code.textmode.art/api/textmode.export.js/type-aliases/SVGExportOptions | SVGExportOptions API reference}
  */
 export type SVGExportOptions = LayerExportOptions & {
 	/**

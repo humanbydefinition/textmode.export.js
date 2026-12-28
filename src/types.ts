@@ -1,19 +1,17 @@
-import type { ImageExportOptions } from './exporters/image/index.js';
-import type { TXTExportOptions } from './exporters/txt/index.js';
-import type { SVGExportOptions } from './exporters/svg/index.js';
-import type { GIFExportOptions } from './exporters/gif/index.js';
-import type { VideoExportOptions } from './exporters/video/index.js';
-import type { JSONExportOptions } from './exporters/json/index.js';
-import type { JSONSequenceExportOptions } from './exporters/json/index.js';
+import type { ImageExportOptions } from './exporters/image/index';
+import type { TXTExportOptions } from './exporters/txt/index';
+import type { SVGExportOptions } from './exporters/svg/index';
+import type { GIFExportOptions } from './exporters/gif/index';
+import type { VideoExportOptions } from './exporters/video/index';
+import type { JSONExportOptions } from './exporters/json/index';
+import type { JSONSequenceExportOptions } from './exporters/json/index';
 import type { TextmodeDocumentJSON } from '@textmode/document';
-import type { ZIPExportOptions } from './exporters/zip/index.js';
+import type { ZIPExportOptions } from './exporters/zip/index';
 
 /**
  * Default TXT export fields controlled by the export overlay.
  *
  * @category Overlay
- *
- * @see {@link https://code.textmode.art/api/textmode.export.js/type-aliases/TXTOverlayDefaults | TXTOverlayDefaults API reference}
  */
 export type TXTOverlayDefaults = Pick<TXTExportOptions, 'preserveTrailingSpaces' | 'emptyCharacter'>;
 
@@ -22,8 +20,6 @@ export type TXTOverlayDefaults = Pick<TXTExportOptions, 'preserveTrailingSpaces'
  * include all layers by default.
  *
  * @category Overlay
- *
- * @see {@link https://code.textmode.art/api/textmode.export.js/type-aliases/JSONOverlayDefaults | JSONOverlayDefaults API reference}
  */
 export type JSONOverlayDefaults = Pick<JSONExportOptions, 'target' | 'pretty' | 'includeMetadata' | 'colorMode'>;
 
@@ -31,8 +27,6 @@ export type JSONOverlayDefaults = Pick<JSONExportOptions, 'target' | 'pretty' | 
  * Default image export fields controlled by the export overlay.
  *
  * @category Overlay
- *
- * @see {@link https://code.textmode.art/api/textmode.export.js/type-aliases/ImageOverlayDefaults | ImageOverlayDefaults API reference}
  */
 export type ImageOverlayDefaults = Pick<ImageExportOptions, 'format' | 'scale'>;
 
@@ -42,8 +36,6 @@ export type ImageOverlayDefaults = Pick<ImageExportOptions, 'format' | 'scale'>;
  * `target: 'selected'` to keep the legacy single-layer SVG in the overlay.
  *
  * @category Overlay
- *
- * @see {@link https://code.textmode.art/api/textmode.export.js/type-aliases/SVGOverlayDefaults | SVGOverlayDefaults API reference}
  */
 export type SVGOverlayDefaults = Pick<
 	SVGExportOptions,
@@ -54,8 +46,6 @@ export type SVGOverlayDefaults = Pick<
  * Default GIF export fields controlled by the export overlay.
  *
  * @category Overlay
- *
- * @see {@link https://code.textmode.art/api/textmode.export.js/type-aliases/GIFOverlayDefaults | GIFOverlayDefaults API reference}
  */
 export type GIFOverlayDefaults = Pick<GIFExportOptions, 'frameCount' | 'frameRate' | 'scale' | 'repeat'>;
 
@@ -63,8 +53,6 @@ export type GIFOverlayDefaults = Pick<GIFExportOptions, 'frameCount' | 'frameRat
  * Default video export fields controlled by the export overlay.
  *
  * @category Overlay
- *
- * @see {@link https://code.textmode.art/api/textmode.export.js/type-aliases/VideoOverlayDefaults | VideoOverlayDefaults API reference}
  */
 export type VideoOverlayDefaults = Pick<
 	VideoExportOptions,
@@ -82,14 +70,10 @@ export type VideoOverlayDefaults = Pick<
  * {@link ExportOverlayController.setDefaults}.
  *
  * @category Overlay
- *
- * @see {@link https://code.textmode.art/api/textmode.export.js/type-aliases/ExportDefaults | ExportDefaults API reference}
  */
 export type ExportDefaults = {
 	/**
 	 * Export format selected by default in the overlay.
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.export.js/type-aliases/ExportDefaults#format | ExportDefaults.format API reference}
 	 */
 	format: 'txt' | 'json' | 'image' | 'gif' | 'video' | 'svg';
 	txt: TXTOverlayDefaults;
@@ -113,8 +97,6 @@ export type ExportDefaults = {
  * ```ts
  * t.exportOverlay.setDefaults({ format: 'image', image: { scale: 2 }, gif: { frameRate: 30 } });
  * ```
- *
- * @see {@link https://code.textmode.art/api/textmode.export.js/type-aliases/ExportDefaultsPatch | ExportDefaultsPatch API reference}
  */
 export type ExportDefaultsPatch = {
 	format?: ExportDefaults['format'];
@@ -129,8 +111,6 @@ export type ExportDefaultsPatch = {
  * textmode canvas. `custom` means the user or runtime API has moved it.
  *
  * @category Overlay
- *
- * @see {@link https://code.textmode.art/api/textmode.export.js/interfaces/ExportOverlayPosition | ExportOverlayPosition API reference}
  */
 export interface ExportOverlayPosition {
 	mode: 'auto' | 'custom';
@@ -142,8 +122,6 @@ export interface ExportOverlayPosition {
  * Canvas-relative placement coordinates for the export overlay UI.
  *
  * @category Overlay
- *
- * @see {@link https://code.textmode.art/api/textmode.export.js/interfaces/ExportOverlayPositionInput | ExportOverlayPositionInput API reference}
  */
 export interface ExportOverlayPositionInput {
 	offsetX: number;
@@ -154,8 +132,6 @@ export interface ExportOverlayPositionInput {
  * Controller for managing the export overlay UI visibility at runtime.
  *
  * @category Overlay
- *
- * @see {@link https://code.textmode.art/api/textmode.export.js/interfaces/ExportOverlayController | ExportOverlayController API reference}
  */
 export interface ExportOverlayController {
 	/**
@@ -163,8 +139,6 @@ export interface ExportOverlayController {
 	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/init/sketch.js}
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.export.js/interfaces/ExportOverlayController#show | ExportOverlayController.show API reference}
 	 */
 	show(): void;
 
@@ -173,8 +147,6 @@ export interface ExportOverlayController {
 	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/init/sketch.js}
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.export.js/interfaces/ExportOverlayController#hide | ExportOverlayController.hide API reference}
 	 */
 	hide(): void;
 
@@ -183,8 +155,6 @@ export interface ExportOverlayController {
 	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/init/sketch.js}
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.export.js/interfaces/ExportOverlayController#toggle | ExportOverlayController.toggle API reference}
 	 */
 	toggle(): void;
 
@@ -193,8 +163,6 @@ export interface ExportOverlayController {
 	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/init/sketch.js}
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.export.js/interfaces/ExportOverlayController#isvisible | ExportOverlayController.isVisible API reference}
 	 */
 	isVisible(): boolean;
 
@@ -204,8 +172,6 @@ export interface ExportOverlayController {
 	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/overlayPosition/sketch.js}
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.export.js/interfaces/ExportOverlayController#resetposition | ExportOverlayController.resetPosition API reference}
 	 */
 	resetPosition(): void;
 
@@ -216,8 +182,6 @@ export interface ExportOverlayController {
 	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/overlayPosition/sketch.js}
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.export.js/interfaces/ExportOverlayController#getposition | ExportOverlayController.getPosition API reference}
 	 */
 	getPosition(): Readonly<ExportOverlayPosition>;
 
@@ -229,8 +193,6 @@ export interface ExportOverlayController {
 	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/overlayPosition/sketch.js}
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.export.js/interfaces/ExportOverlayController#setposition | ExportOverlayController.setPosition API reference}
 	 */
 	setPosition(position: ExportOverlayPositionInput): void;
 
@@ -245,8 +207,6 @@ export interface ExportOverlayController {
 	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/defaults/sketch.js}
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.export.js/interfaces/ExportOverlayController#setdefaults | ExportOverlayController.setDefaults API reference}
 	 */
 	setDefaults(patch: ExportDefaultsPatch): void;
 
@@ -260,8 +220,6 @@ export interface ExportOverlayController {
 	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/defaults/sketch.js}
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.export.js/interfaces/ExportOverlayController#getdefaults | ExportOverlayController.getDefaults API reference}
 	 */
 	getDefaults(): Readonly<ExportDefaults>;
 
@@ -287,8 +245,6 @@ export interface ExportOverlayController {
 	 * // Reset all formats
 	 * t.exportOverlay.resetDefaults();
 	 * ```
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.export.js/interfaces/ExportOverlayController#resetdefaults | ExportOverlayController.resetDefaults API reference}
 	 */
 	resetDefaults(format?: keyof ExportDefaults): void;
 }
@@ -300,14 +256,11 @@ export interface ExportOverlayController {
  *
  * @example
  * {@includeCode ../examples/ExportPlugin/layerTargets/sketch.js}
- *
- * @see {@link https://code.textmode.art/api/textmode.export.js/interfaces/TextmodeExportAPI | TextmodeExportAPI API reference}
  */
 export interface TextmodeExportAPI {
 	/**
 	 * Controller for managing the export overlay UI visibility at runtime.
 	 *
-	 * @see {@link https://code.textmode.art/api/textmode.export.js/interfaces/TextmodeExportAPI#exportoverlay | TextmodeExportAPI.exportOverlay API reference}
 	 *
 	 * @category Overlay
 	 */
@@ -321,7 +274,6 @@ export interface TextmodeExportAPI {
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/canvasStills/sketch.js}
 	 *
-	 * @see {@link https://code.textmode.art/api/textmode.export.js/interfaces/TextmodeExportAPI#savecanvas | TextmodeExportAPI.saveCanvas API reference}
 	 *
 	 * @category Canvas capture
 	 */
@@ -333,7 +285,6 @@ export interface TextmodeExportAPI {
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/canvasStills/sketch.js}
 	 *
-	 * @see {@link https://code.textmode.art/api/textmode.export.js/interfaces/TextmodeExportAPI#toimageblob | TextmodeExportAPI.toImageBlob API reference}
 	 *
 	 * @category Canvas capture
 	 */
@@ -347,7 +298,6 @@ export interface TextmodeExportAPI {
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/canvasStills/sketch.js}
 	 *
-	 * @see {@link https://code.textmode.art/api/textmode.export.js/interfaces/TextmodeExportAPI#copycanvas | TextmodeExportAPI.copyCanvas API reference}
 	 *
 	 * @category Canvas capture
 	 */
@@ -364,7 +314,6 @@ export interface TextmodeExportAPI {
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/svgExport/sketch.js}
 	 *
-	 * @see {@link https://code.textmode.art/api/textmode.export.js/interfaces/TextmodeExportAPI#savesvg | TextmodeExportAPI.saveSVG API reference}
 	 *
 	 * @category Layer data export
 	 */
@@ -378,7 +327,6 @@ export interface TextmodeExportAPI {
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/layerTargets/sketch.js}
 	 *
-	 * @see {@link https://code.textmode.art/api/textmode.export.js/interfaces/TextmodeExportAPI#savestrings | TextmodeExportAPI.saveStrings API reference}
 	 *
 	 * @category Layer data export
 	 */
@@ -402,7 +350,6 @@ export interface TextmodeExportAPI {
 	 * const selected = t.toSVG({ target: 'selected', layer: detailLayer });
 	 * ```
 	 *
-	 * @see {@link https://code.textmode.art/api/textmode.export.js/interfaces/TextmodeExportAPI#tosvg | TextmodeExportAPI.toSVG API reference}
 	 *
 	 * @category Layer data export
 	 */
@@ -417,7 +364,6 @@ export interface TextmodeExportAPI {
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/layerTargets/sketch.js}
 	 *
-	 * @see {@link https://code.textmode.art/api/textmode.export.js/interfaces/TextmodeExportAPI#tostring | TextmodeExportAPI.toString API reference}
 	 *
 	 * @category Layer data export
 	 */
@@ -441,7 +387,6 @@ export interface TextmodeExportAPI {
 	 * console.log(layer.frames[0].layers[0].grid, stack.formatVersion); // 4.1.0
 	 * ```
 	 *
-	 * @see {@link https://code.textmode.art/api/textmode.export.js/interfaces/TextmodeExportAPI#tojson | TextmodeExportAPI.toJSON API reference}
 	 *
 	 * @category JSON document data
 	 */
@@ -462,7 +407,6 @@ export interface TextmodeExportAPI {
 	 * const stackJson = t.toJSONString(); // The full layer stack is the default.
 	 * ```
 	 *
-	 * @see {@link https://code.textmode.art/api/textmode.export.js/interfaces/TextmodeExportAPI#tojsonstring | TextmodeExportAPI.toJSONString API reference}
 	 *
 	 * @category JSON document data
 	 */
@@ -482,7 +426,6 @@ export interface TextmodeExportAPI {
 	 * t.saveJSON({ filename: 'stack' }); // The full layer stack is the default.
 	 * ```
 	 *
-	 * @see {@link https://code.textmode.art/api/textmode.export.js/interfaces/TextmodeExportAPI#savejson | TextmodeExportAPI.saveJSON API reference}
 	 *
 	 * @category JSON document data
 	 */
@@ -493,7 +436,6 @@ export interface TextmodeExportAPI {
 	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/jsonSequence/sketch.js}
-	 * @see {@link https://code.textmode.art/api/textmode.export.js/interfaces/TextmodeExportAPI#tojsonsequenceblob | TextmodeExportAPI.toJSONSequenceBlob API reference}
 	 *
 	 * @category JSON frame-sequence export
 	 */
@@ -504,7 +446,6 @@ export interface TextmodeExportAPI {
 	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/jsonSequence/sketch.js}
-	 * @see {@link https://code.textmode.art/api/textmode.export.js/interfaces/TextmodeExportAPI#savejsonsequence | TextmodeExportAPI.saveJSONSequence API reference}
 	 *
 	 * @category JSON frame-sequence export
 	 */
@@ -518,7 +459,6 @@ export interface TextmodeExportAPI {
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/gifExport/sketch.js}
 	 *
-	 * @see {@link https://code.textmode.art/api/textmode.export.js/interfaces/TextmodeExportAPI#savegif | TextmodeExportAPI.saveGIF API reference}
 	 *
 	 * @category GIF export
 	 */
@@ -530,7 +470,6 @@ export interface TextmodeExportAPI {
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/gifExport/sketch.js}
 	 *
-	 * @see {@link https://code.textmode.art/api/textmode.export.js/interfaces/TextmodeExportAPI#togifblob | TextmodeExportAPI.toGIFBlob API reference}
 	 *
 	 * @category GIF export
 	 */
@@ -572,7 +511,6 @@ export interface TextmodeExportAPI {
 	 * });
 	 * ```
 	 *
-	 * @see {@link https://code.textmode.art/api/textmode.export.js/interfaces/TextmodeExportAPI#savevideo | TextmodeExportAPI.saveVideo API reference}
 	 *
 	 * @category Video export
 	 */
@@ -586,7 +524,6 @@ export interface TextmodeExportAPI {
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/videoExport/sketch.js}
 	 *
-	 * @see {@link https://code.textmode.art/api/textmode.export.js/interfaces/TextmodeExportAPI#tovideoblob | TextmodeExportAPI.toVideoBlob API reference}
 	 *
 	 * @category Video export
 	 */
@@ -617,8 +554,6 @@ export interface TextmodeExportAPI {
 	 *     frameOptions: { scale: 2 },
 	 * });
 	 * ```
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.export.js/interfaces/TextmodeExportAPI#savezip | TextmodeExportAPI.saveZip API reference}
 	 */
 	saveZip(options: ZIPExportOptions): Promise<void>;
 
@@ -641,8 +576,6 @@ export interface TextmodeExportAPI {
 	 * ```ts
 	 * const archive = await t.toZipBlob({ format: 'svg', frameCount: 60, frameRate: 24 });
 	 * ```
-	 *
-	 * @see {@link https://code.textmode.art/api/textmode.export.js/interfaces/TextmodeExportAPI#tozipblob | TextmodeExportAPI.toZipBlob API reference}
 	 */
 	toZipBlob(options: ZIPExportOptions): Promise<Blob>;
 }

@@ -1,7 +1,7 @@
 import { LayerBlendMode, type TextmodeGrid } from 'textmode.js';
-import type { ResolvedLayerStackExportTarget } from '../base/index.js';
-import { getLayerBlendModeName } from '../base/index.js';
-import type { RGBA } from './types.js';
+import type { ResolvedLayerStackExportTarget } from '../base/index';
+import { getLayerBlendModeName } from '../base/index';
+import type { RGBA } from './types';
 
 export interface SVGStackLayerContent {
 	target: ResolvedLayerStackExportTarget;

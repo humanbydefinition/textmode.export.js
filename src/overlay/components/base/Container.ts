@@ -1,5 +1,5 @@
-import { overlayClasses } from '../../utils/classes.js';
-import { Component } from './Component.js';
+import { overlayClasses } from '../../utils/classes';
+import { Component } from './Component';
 
 export type ContainerVariant = 'stack' | 'stackDense' | 'stackCompact' | 'row' | 'section';
 

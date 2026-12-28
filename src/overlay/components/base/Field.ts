@@ -1,5 +1,5 @@
-import { overlayClasses } from '../../utils/classes.js';
-import { Component } from './Component.js';
+import { overlayClasses } from '../../utils/classes';
+import { Component } from './Component';
 
 export interface FieldProps {
 	label: string;

@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { TextmodePluginContext, Textmodifier } from 'textmode.js';
-import { ExportPlugin } from './index.js';
-import { TextmodeExportController } from './runtime/TextmodeExportController.js';
-import { ZIPExporter } from './exporters/zip/index.js';
-import { GIFExporter } from './exporters/gif/index.js';
-import { VideoExporter } from './exporters/video/VideoExporter.js';
+import { ExportPlugin } from './index';
+import { TextmodeExportController } from './runtime/TextmodeExportController';
+import { ZIPExporter } from './exporters/zip/index';
+import { GIFExporter } from './exporters/gif/index';
+import { VideoExporter } from './exporters/video/VideoExporter';
 
 function createMockTextmodifier(): Textmodifier {
 	const canvas = document.createElement('canvas');

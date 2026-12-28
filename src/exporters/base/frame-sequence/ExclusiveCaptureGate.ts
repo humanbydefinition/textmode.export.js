@@ -1,4 +1,4 @@
-import { createFrameSequenceBusyError, createFrameSequenceDisposedError } from './errors.js';
+import { createFrameSequenceBusyError, createFrameSequenceDisposedError } from './errors';
 
 /** Rejects overlapping deterministic captures for one installed plugin instance. */
 export class ExclusiveCaptureGate {

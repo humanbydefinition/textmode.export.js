@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { Textmodifier } from 'textmode.js';
-import { FrameSequenceDriver } from './FrameSequenceDriver.js';
+import { FrameSequenceDriver } from './FrameSequenceDriver';
 
 type SeenFrame = { frameCount: number; millis: number; delta: number; fps: number | void };
 

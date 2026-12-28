@@ -5,18 +5,18 @@ import {
 	FrameSequenceDriver,
 	type FrameSequenceDriverLike,
 	type PostDrawSubscription,
-} from '../base/index.js';
-import { createZIPFrameSerializerRegistry } from './FrameSerializerRegistry.js';
-import { createZIPAbortError, normalizeZIPExportError, ZIPExportError } from './errors.js';
-import { ZIPArchiveWriter } from './ZIPArchiveWriter.js';
-import { createZIPFramePath, createZIPManifest, encodeZIPManifest } from './ZIPManifest.js';
+} from '../base/index';
+import { createZIPFrameSerializerRegistry } from './FrameSerializerRegistry';
+import { createZIPAbortError, normalizeZIPExportError, ZIPExportError } from './errors';
+import { ZIPArchiveWriter } from './ZIPArchiveWriter';
+import { createZIPFramePath, createZIPManifest, encodeZIPManifest } from './ZIPManifest';
 import type {
 	ZIPExportOptions,
 	ZIPExportProgress,
 	ZIPFrameFormat,
 	ZIPFrameSerializer,
 	ZIPGenerationOptions,
-} from './types.js';
+} from './types';
 
 const DEFAULT_FRAME_COUNT = 300;
 const DEFAULT_FRAME_RATE = 60;

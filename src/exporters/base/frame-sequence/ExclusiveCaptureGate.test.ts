@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ExclusiveCaptureGate } from './ExclusiveCaptureGate.js';
+import { ExclusiveCaptureGate } from './ExclusiveCaptureGate';
 
 describe('ExclusiveCaptureGate', () => {
 	it('rejects overlap immediately and permits a new owner after release', () => {

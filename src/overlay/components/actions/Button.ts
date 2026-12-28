@@ -1,5 +1,5 @@
-import { Component } from '../base/Component.js';
-import { overlayClasses } from '../../utils/classes.js';
+import { Component } from '../base/Component';
+import { overlayClasses } from '../../utils/classes';
 
 export type ButtonVariant = 'primary' | 'secondary';
 

@@ -1,6 +1,6 @@
 import { Zip, ZipDeflate, ZipPassThrough, type ZipInputFile } from 'fflate';
-import { createZIPAbortError, ZIPExportError } from './errors.js';
-import type { ZIPEntryCompression } from './types.js';
+import { createZIPAbortError, ZIPExportError } from './errors';
+import type { ZIPEntryCompression } from './types';
 
 type WriterState = 'open' | 'finalizing' | 'closed' | 'failed';
 

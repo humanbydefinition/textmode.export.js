@@ -1,9 +1,9 @@
 import type { Textmodifier } from 'textmode.js';
-import type { TextmodeExportAPI } from '../types.js';
-import type { LayerTargetProvider } from '../exporters/base/index.js';
-import { OverlayController } from './core/OverlayController.js';
-import { DefaultsStore } from './config/DefaultsStore.js';
-import { getExportFormatDefinitions } from './formatRegistry.js';
+import type { TextmodeExportAPI } from '../types';
+import type { LayerTargetProvider } from '../exporters/base/index';
+import { OverlayController } from './core/OverlayController';
+import { DefaultsStore } from './config/DefaultsStore';
+import { getExportFormatDefinitions } from './formatRegistry';
 
 /**
  * Creates an export overlay controller.

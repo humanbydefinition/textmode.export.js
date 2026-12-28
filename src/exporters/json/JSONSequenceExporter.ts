@@ -8,16 +8,15 @@ import {
 	getLayerTargetOptions,
 	isFrameSequenceAbortError,
 	resolveLayerStackExportTargets,
-} from '../base/index.js';
-import type { FrameSequenceDriverLike, PostDrawSubscription } from '../base/index.js';
-import { JSONExporter } from './JSONExporter.js';
-import type { JSONSequenceExportErrorCode, JSONSequenceExportOptions, JSONSequenceExportProgress } from './types.js';
+} from '../base/index';
+import type { FrameSequenceDriverLike, PostDrawSubscription } from '../base/index';
+import { JSONExporter } from './JSONExporter';
+import type { JSONSequenceExportErrorCode, JSONSequenceExportOptions, JSONSequenceExportProgress } from './types';
 
 /**
  * Error raised by JSON sequence capture.
  *
  * @category JSON frame-sequence export
- * @see {@link https://code.textmode.art/api/textmode.export.js/classes/JSONSequenceExportError | JSONSequenceExportError API reference}
  */
 export class JSONSequenceExportError extends Error {
 	public override readonly cause?: unknown;

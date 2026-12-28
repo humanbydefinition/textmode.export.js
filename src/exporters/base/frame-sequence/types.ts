@@ -1,4 +1,4 @@
-import type { PrepareExportFrame } from '../FramePreparation.js';
+import type { PrepareExportFrame } from '../FramePreparation';
 
 export type PostDrawSubscription = (callback: () => void) => () => void;
 

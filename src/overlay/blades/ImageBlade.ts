@@ -1,12 +1,12 @@
-import type { ImageExportOptions, ImageFormat } from '../../exporters/image/index.js';
-import { IMAGE_EXTENSIONS } from '../../exporters/image/index.js';
-import { overlayClasses } from '../utils/classes.js';
-import { SelectInput } from '../components/inputs/SelectInput.js';
-import { NumberInput } from '../components/inputs/NumberInput.js';
-import { Field } from '../components/base/Field.js';
-import { Container } from '../components/base/Container.js';
-import type { BladeConfig } from './Blade.js';
-import { Blade } from './Blade.js';
+import type { ImageExportOptions, ImageFormat } from '../../exporters/image/index';
+import { IMAGE_EXTENSIONS } from '../../exporters/image/index';
+import { overlayClasses } from '../utils/classes';
+import { SelectInput } from '../components/inputs/SelectInput';
+import { NumberInput } from '../components/inputs/NumberInput';
+import { Field } from '../components/base/Field';
+import { Container } from '../components/base/Container';
+import type { BladeConfig } from './Blade';
+import { Blade } from './Blade';
 
 export class ImageBlade extends Blade<ImageExportOptions> {
 	private formatSelect = this._manageComponent(

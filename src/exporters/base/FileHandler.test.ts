@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { FileHandler } from './FileHandler.js';
+import { FileHandler } from './FileHandler';
 
 describe('FileHandler', () => {
 	afterEach(() => {

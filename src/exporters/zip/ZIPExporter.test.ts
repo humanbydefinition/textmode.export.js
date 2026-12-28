@@ -2,13 +2,13 @@
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { unzipSync } from 'fflate';
-import type { FrameSequenceRenderOptions } from '../base/index.js';
-import { FileHandler } from '../base/index.js';
-import { IMAGE_MIME_TYPES, ImageExporter } from '../image/index.js';
-import { SVGExporter } from '../svg/index.js';
-import { TXTExporter } from '../txt/index.js';
-import { ZIPExporter } from './ZIPExporter.js';
-import type { ZIPEntryCompression, ZIPExportProgress, ZIPFrameSerializer } from './types.js';
+import type { FrameSequenceRenderOptions } from '../base/index';
+import { FileHandler } from '../base/index';
+import { IMAGE_MIME_TYPES, ImageExporter } from '../image/index';
+import { SVGExporter } from '../svg/index';
+import { TXTExporter } from '../txt/index';
+import { ZIPExporter } from './ZIPExporter';
+import type { ZIPEntryCompression, ZIPExportProgress, ZIPFrameSerializer } from './types';
 
 class FakeWriter {
 	public readonly entries: Array<{ path: string; data: Uint8Array; compression: ZIPEntryCompression }> = [];

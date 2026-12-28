@@ -1,5 +1,5 @@
 import type { TextmodeFramebuffer } from 'textmode.js';
-import type { FramebufferData } from '../svg/types.js';
+import type { FramebufferData } from '../svg/types';
 
 /**
  * Base class for data extraction from textmode framebuffers.

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { TextmodeLayer, Textmodifier } from 'textmode.js';
 
-import { getLayerTargetOptions } from './LayerTarget.js';
+import { getLayerTargetOptions } from './LayerTarget';
 
 describe('LayerTarget visibility', () => {
 	it('uses the public layer visibility getter', () => {

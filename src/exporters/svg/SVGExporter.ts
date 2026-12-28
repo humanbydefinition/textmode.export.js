@@ -1,21 +1,16 @@
 import { LayerBlendMode, type Textmodifier, type TextmodeFont, type TextmodeGrid } from 'textmode.js';
-import type { ResolvedLayerStackExportTarget } from '../base/index.js';
+import type { ResolvedLayerStackExportTarget } from '../base/index';
 import {
 	FileHandler,
 	getLayerBlendModeName,
 	resolveLayerExportTarget,
 	resolveLayerStackExportTargets,
-} from '../base/index.js';
-import { isTilesetAtlas } from '../json/tileset-reference.js';
-import { SVGContentGenerator } from './SVGContentGenerator.js';
-import { SVGDataExtractor } from './SVGDataExtractor.js';
-import {
-	SVGStackComposer,
-	isValidSVGGrid,
-	resolveCSSBlendMode,
-	type SVGStackLayerContent,
-} from './SVGStackComposer.js';
-import type { RGBA, SVGExportOptions, SVGGenerationOptions } from './types.js';
+} from '../base/index';
+import { isTilesetAtlas } from '../json/tileset-reference';
+import { SVGContentGenerator } from './SVGContentGenerator';
+import { SVGDataExtractor } from './SVGDataExtractor';
+import { SVGStackComposer, isValidSVGGrid, resolveCSSBlendMode, type SVGStackLayerContent } from './SVGStackComposer';
+import type { RGBA, SVGExportOptions, SVGGenerationOptions } from './types';
 
 interface SVGDimensions {
 	width: number;

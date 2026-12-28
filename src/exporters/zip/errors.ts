@@ -1,11 +1,10 @@
-import { FrameSequenceError, isFrameSequenceAbortError } from '../base/index.js';
-import type { ZIPExportErrorCode } from './types.js';
+import { FrameSequenceError, isFrameSequenceAbortError } from '../base/index';
+import type { ZIPExportErrorCode } from './types';
 
 /**
  * Error raised by ZIP frame-sequence validation, capture, or archive creation.
  *
  * @category ZIP frame-sequence export
- * @see {@link https://code.textmode.art/api/textmode.export.js/classes/ZIPExportError | ZIPExportError API reference}
  */
 export class ZIPExportError extends Error {
 	public readonly code: ZIPExportErrorCode;

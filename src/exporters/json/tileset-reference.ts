@@ -6,7 +6,7 @@ import type {
 	TextmodeDocumentTilesetColorMode,
 } from '@textmode/document';
 import { identifyTileset } from '@textmode/document/tileset';
-import { getFontReference } from './font-reference.js';
+import { getFontReference } from './font-reference';
 
 type CachedTilesetBase = {
 	readonly id: `tileset-v1-sha256:${string}`;
@@ -25,7 +25,6 @@ const references = new WeakMap<TextmodeTilesetSourceData, CachedTilesetBase>();
  * @returns `true` if `source` is a `TextmodeTileset`.
  *
  * @category JSON document data
- * @see {@link https://code.textmode.art/api/textmode.export.js/functions/isTilesetAtlas | isTilesetAtlas API reference}
  * @example
  * ```ts
  * if (isTilesetAtlas(t.layers.base.font)) {
@@ -52,7 +51,6 @@ export function isTilesetAtlas(source: unknown): source is TextmodeTileset {
  * @returns An independent canonical tileset reference.
  *
  * @category JSON document data
- * @see {@link https://code.textmode.art/api/textmode.export.js/functions/getTilesetReference | getTilesetReference API reference}
  * @example
  * ```ts
  * const reference = getTilesetReference(await t.loadTileset({ source: 'tiles.png', columns: 16, rows: 16 }));
@@ -97,7 +95,6 @@ export function getTilesetReference(
  * Discriminated portable glyph-source reference returned by {@link getGlyphSourceReference}.
  *
  * @category JSON document data
- * @see {@link https://code.textmode.art/api/textmode.export.js/type-aliases/GlyphSourceReference | GlyphSourceReference API reference}
  */
 export type GlyphSourceReference =
 	| { kind: 'font'; font: TextmodeDocumentFontReference }
@@ -112,7 +109,6 @@ export type GlyphSourceReference =
  * @returns A discriminated font or tileset reference.
  *
  * @category JSON document data
- * @see {@link https://code.textmode.art/api/textmode.export.js/functions/getGlyphSourceReference | getGlyphSourceReference API reference}
  * @example
  * ```ts
  * const ref = getGlyphSourceReference(t.layers.base.font, { colorMode: t.useTileColors() ? 'native' : 'remap' });

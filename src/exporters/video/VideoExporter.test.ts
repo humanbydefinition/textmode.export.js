@@ -2,11 +2,11 @@
 
 import type { Textmodifier } from 'textmode.js';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { FileHandler } from '../base/index.js';
-import type { PostDrawSubscription } from '../base/index.js';
-import { VideoExporter } from './VideoExporter.js';
-import { VideoRecorder } from './VideoRecorder.js';
-import type { VideoGenerationOptions } from './types.js';
+import { FileHandler } from '../base/index';
+import type { PostDrawSubscription } from '../base/index';
+import { VideoExporter } from './VideoExporter';
+import { VideoRecorder } from './VideoRecorder';
+import type { VideoGenerationOptions } from './types';
 
 function createTextmodifier(): Textmodifier {
 	const canvas = document.createElement('canvas');

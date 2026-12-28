@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { VideoExportOptions } from '../../exporters/video/index.js';
-import type { BladeConfig } from './Blade.js';
-import { VideoBlade } from './VideoBlade.js';
+import type { VideoExportOptions } from '../../exporters/video/index';
+import type { BladeConfig } from './Blade';
+import { VideoBlade } from './VideoBlade';
 
 class ResizeObserverMock {
 	static instances: ResizeObserverMock[] = [];

@@ -1,4 +1,4 @@
-import { Component } from '../base/Component.js';
+import { Component } from '../base/Component';
 
 export interface NumberInputProps {
 	defaultValue: string;
