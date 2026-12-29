@@ -9,7 +9,7 @@ export class StateManager<TState extends object> {
 	}
 
 	public _set(partial: Partial<TState>): void {
-		const keys = Object.keys(partial) as Array<keyof TState>;
+		const keys = Object.keys(partial) as (keyof TState)[];
 		if (keys.length === 0) {
 			return;
 		}
@@ -29,6 +29,7 @@ export class StateManager<TState extends object> {
 			try {
 				listener(snapshot);
 			} catch (error) {
+				// eslint-disable-next-line no-console -- Isolate subscriber failures in overlay state updates.
 				console.error('[textmode-export] State listener failed', error);
 			}
 		}

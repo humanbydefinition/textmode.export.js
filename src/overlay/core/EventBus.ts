@@ -41,13 +41,14 @@ export class EventBus<TEvents extends EventMap> {
 			try {
 				listener(payload);
 			} catch (error) {
+				// eslint-disable-next-line no-console -- Isolate listener failures in overlay event dispatch.
 				console.error('[textmode-export] Event handler failed', error);
 			}
 		}
 	}
 
 	public _clear(): void {
-		for (const event of Object.keys(this._listeners) as Array<keyof TEvents>) {
+		for (const event of Object.keys(this._listeners) as (keyof TEvents)[]) {
 			delete this._listeners[event];
 		}
 	}

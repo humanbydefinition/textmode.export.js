@@ -16,7 +16,7 @@ export function getExportFormatDefinitions(
 	getDefaults: ExportDefaultsProvider = createStandaloneDefaultsProvider(),
 	videoDimensionsProvider?: () => { width: number; height: number },
 	videoDimensionsTarget?: Element
-): ReadonlyArray<FormatDefinition<ExportFormat>> {
+): readonly FormatDefinition<ExportFormat>[] {
 	return [
 		{
 			format: 'txt',

@@ -29,7 +29,7 @@ describe('VideoExporter', () => {
 	let getContextSpy: { mockRestore(): void };
 	let downloadSpy: ReturnType<typeof vi.spyOn>;
 	let recordSpy: {
-		mock: { calls: Array<[VideoGenerationOptions, unknown?, unknown?, unknown?]> };
+		mock: { calls: [VideoGenerationOptions, unknown?, unknown?, unknown?][] };
 		mockRestore(): void;
 	};
 

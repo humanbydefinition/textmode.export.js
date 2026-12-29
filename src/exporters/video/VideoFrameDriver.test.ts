@@ -103,7 +103,7 @@ describe('FrameSequenceDriver', () => {
 			width: 320,
 			height: 240,
 		});
-		const frames: Array<{ frameIndex: number; frameCount: number; millis: number; secs: number }> = [];
+		const frames: { frameIndex: number; frameCount: number; millis: number; secs: number }[] = [];
 
 		await driver._render({
 			frameCount: 2,

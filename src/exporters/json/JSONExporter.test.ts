@@ -36,7 +36,7 @@ function sourceData() {
 }
 const defaultSource = sourceData();
 
-type LayerMockOptions = {
+interface LayerMockOptions {
 	name?: unknown;
 	visible?: boolean;
 	opacity?: number;
@@ -44,7 +44,7 @@ type LayerMockOptions = {
 	offsetX?: number;
 	offsetY?: number;
 	rotationZ?: number;
-};
+}
 
 function expectSingleLayerDocument(document: TextmodeDocumentJSON): TextmodeDocumentJSON {
 	if (document.frames[0].layers.length !== 1) {
@@ -75,7 +75,7 @@ function createLayerMock(
 	characterPixels: Uint8Array,
 	primaryColorPixels: Uint8Array,
 	secondaryColorPixels: Uint8Array,
-	characters: Array<{ character: string; color: [number, number, number] }>,
+	characters: { character: string; color: [number, number, number] }[],
 	options: LayerMockOptions = {}
 ): TextmodeLayer {
 	const visible = options.visible ?? true;

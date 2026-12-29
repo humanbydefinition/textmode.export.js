@@ -7,7 +7,7 @@ export type GIFRecordingState = 'idle' | 'recording' | 'encoding' | 'completed' 
  *
  * @category GIF export
  */
-export type GIFExportProgress = {
+export interface GIFExportProgress {
 	/**
 	 * Current GIF capture or encoding state.
 	 */
@@ -24,14 +24,14 @@ export type GIFExportProgress = {
 	 * Optional status message for UI consumption.
 	 */
 	message?: string;
-};
+}
 
 /**
  * Options for capturing deterministic textmode frames as an animated GIF.
  *
  * @category GIF export
  */
-export type GIFExportOptions = {
+export interface GIFExportOptions {
 	/**
 	 * Target filename without extension. Defaults to an auto-generated value.
 	 */
@@ -68,7 +68,7 @@ export type GIFExportOptions = {
 	 * Progress callback invoked throughout the recording lifecycle.
 	 */
 	onProgress?: (progress: GIFExportProgress) => void;
-};
+}
 
 export interface GIFGenerationOptions {
 	filename?: string;

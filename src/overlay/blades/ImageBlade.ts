@@ -4,7 +4,7 @@ import { SelectInput } from '../components/inputs/SelectInput';
 import { NumberInput } from '../components/inputs/NumberInput';
 import { Field } from '../components/base/Field';
 import { Container } from '../components/base/Container';
-import { Blade, type BladeConfig } from './Blade';
+import { Blade } from './Blade';
 
 export class ImageBlade extends Blade<ImageExportOptions> {
 	private formatSelect = this._manageComponent(
@@ -25,10 +25,6 @@ export class ImageBlade extends Blade<ImageExportOptions> {
 			attributes: { min: '0.1', step: '0.1' },
 		})
 	);
-
-	constructor(config: BladeConfig<ImageExportOptions>) {
-		super(config);
-	}
 
 	public render(): HTMLElement {
 		const container = document.createElement('div');

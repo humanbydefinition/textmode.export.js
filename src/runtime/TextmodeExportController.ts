@@ -22,7 +22,7 @@ import { normalizeVideoExportError } from '../exporters/video/errors';
 import { normalizeZIPExportError } from '../exporters/zip/errors';
 import type { ExportDefaults, ExportDefaultsPatch, ExportOverlayController, TextmodeExportAPI } from '../types';
 
-export const EXPORT_API_METHOD_KEYS: ReadonlyArray<Exclude<keyof TextmodeExportAPI, 'exportOverlay'>> = [
+export const EXPORT_API_METHOD_KEYS: readonly Exclude<keyof TextmodeExportAPI, 'exportOverlay'>[] = [
 	'saveCanvas',
 	'toImageBlob',
 	'copyCanvas',

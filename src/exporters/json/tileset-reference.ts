@@ -7,10 +7,10 @@ import type {
 import { identifyTileset } from '@textmode/document/tileset';
 import { getFontReference } from './font-reference';
 
-type CachedTilesetBase = {
+interface CachedTilesetBase {
 	readonly id: `tileset-v1-sha256:${string}`;
 	readonly name?: string;
-};
+}
 
 const references = new WeakMap<TextmodeTilesetSourceData, CachedTilesetBase>();
 

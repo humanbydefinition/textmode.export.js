@@ -198,7 +198,7 @@ export class FrameSequenceDriver {
 		return canvas;
 	}
 
-	private _captureMethodSnapshots(): Array<MethodSnapshot<MethodKey>> {
+	private _captureMethodSnapshots(): MethodSnapshot<MethodKey>[] {
 		return (['deltaTime', 'frameRate', 'resizeCanvas'] as const).map((key) => ({
 			key,
 			hadOwnProperty: Object.prototype.hasOwnProperty.call(this._textmodifier, key),
@@ -256,7 +256,7 @@ export class FrameSequenceDriver {
 		this._textmodifier.resizeCanvas = () => undefined;
 	}
 
-	private _restoreMethods(snapshots: Array<MethodSnapshot<MethodKey>>): void {
+	private _restoreMethods(snapshots: MethodSnapshot<MethodKey>[]): void {
 		const textmodifier = this._textmodifier as unknown as Record<MethodKey, unknown>;
 		for (const snapshot of snapshots) {
 			if (snapshot.hadOwnProperty) textmodifier[snapshot.key] = snapshot.value;

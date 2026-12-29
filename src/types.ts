@@ -70,7 +70,7 @@ export type VideoOverlayDefaults = Pick<
  *
  * @category Overlay
  */
-export type ExportDefaults = {
+export interface ExportDefaults {
 	/**
 	 * Export format selected by default in the overlay.
 	 */
@@ -81,7 +81,7 @@ export type ExportDefaults = {
 	svg: SVGOverlayDefaults;
 	gif: GIFOverlayDefaults;
 	video: VideoOverlayDefaults;
-};
+}
 
 /**
  * Partial patch accepted by {@link ExportOverlayController.setDefaults}.

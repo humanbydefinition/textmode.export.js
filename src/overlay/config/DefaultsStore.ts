@@ -4,7 +4,7 @@ import { createExportDefaults } from './ExportDefaults';
 export type ExportDefaultsResetTarget = ExportFormat | 'format';
 
 function replaceObject<TValue extends object>(target: TValue, source: TValue): void {
-	for (const key of Object.keys(target) as Array<keyof TValue>) {
+	for (const key of Object.keys(target) as (keyof TValue)[]) {
 		delete target[key];
 	}
 	Object.assign(target, source);

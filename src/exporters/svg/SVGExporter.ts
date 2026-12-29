@@ -20,10 +20,10 @@ interface SVGDimensions {
 interface SVGStackSnapshot {
 	width: number;
 	height: number;
-	layers: Array<{
+	layers: {
 		target: Omit<ResolvedLayerStackExportTarget, 'font'> & { font: TextmodeFont };
 		background?: RGBA;
-	}>;
+	}[];
 	backdrop?: RGBA;
 	includeOutsideBackgrounds: boolean;
 }

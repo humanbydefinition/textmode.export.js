@@ -5,9 +5,9 @@ import { VideoRecorder } from './VideoRecorder';
 import type { VideoFrameDriverLike, VideoGenerationOptions } from './types';
 
 const mediabunnyMock = vi.hoisted(() => ({
-	canvasSourceConfigs: [] as Array<Record<string, unknown>>,
-	canvasSourceAdds: [] as Array<{ timestamp: number; duration: number }>,
-	trackMetadata: [] as Array<Record<string, unknown>>,
+	canvasSourceConfigs: [] as Record<string, unknown>[],
+	canvasSourceAdds: [] as { timestamp: number; duration: number }[],
+	trackMetadata: [] as Record<string, unknown>[],
 	addImpl: vi.fn(async () => undefined as void),
 	outputStart: vi.fn(async () => undefined as void),
 	outputFinalize: vi.fn(async () => undefined as void),

@@ -46,9 +46,9 @@ export class OverlayController {
 	private readonly _events: EventBus<OverlayEvents>;
 	private readonly _exportService: ExportService;
 	private readonly _clipboardService: ClipboardService;
-	private readonly _definitions: ReadonlyArray<FormatDefinition>;
+	private readonly _definitions: readonly FormatDefinition[];
 	private readonly _formats = new Map<ExportFormat, FormatContext>();
-	private readonly _eventUnsubscribers: Array<() => void> = [];
+	private readonly _eventUnsubscribers: (() => void)[] = [];
 
 	private _shadowHost!: HTMLDivElement;
 	private _shadowRoot!: ShadowRoot;
@@ -79,12 +79,14 @@ export class OverlayController {
 
 	private readonly _handleExportClickSafe = () => {
 		this._handleExportClick().catch((error) => {
+			// eslint-disable-next-line no-console -- Surface unhandled async overlay export failures.
 			console.error('[textmode-export] Export failed', error);
 		});
 	};
 
 	private readonly _handleCopyClickSafe = () => {
 		this._handleCopyClick().catch((error) => {
+			// eslint-disable-next-line no-console -- Surface unhandled async overlay copy failures.
 			console.error('[textmode-export] Copy failed', error);
 		});
 	};
@@ -93,7 +95,7 @@ export class OverlayController {
 		textmodifier: Textmodifier,
 		exportAPI: TextmodeExportAPI,
 		defaultsStore: DefaultsStore,
-		definitions: ReadonlyArray<FormatDefinition>
+		definitions: readonly FormatDefinition[]
 	) {
 		this._textmodifier = textmodifier;
 		this._defaultsStore = defaultsStore;
@@ -235,7 +237,7 @@ export class OverlayController {
 
 	// ---- Private helpers -------------------------------------------------------
 
-	private _resetAffectedBlades(formats?: ReadonlyArray<ExportFormat>): void {
+	private _resetAffectedBlades(formats?: readonly ExportFormat[]): void {
 		const affected = new Set<ExportFormat>(formats ?? this._formats.keys());
 		for (const [format, context] of this._formats) {
 			if (!affected.has(format)) {
@@ -264,7 +266,7 @@ export class OverlayController {
 
 	private _resolveInitialFormat(
 		requestedFormat: ExportFormat,
-		definitions: ReadonlyArray<FormatDefinition>
+		definitions: readonly FormatDefinition[]
 	): ExportFormat {
 		return definitions.some((definition) => definition.format === requestedFormat)
 			? requestedFormat
@@ -454,6 +456,7 @@ export class OverlayController {
 		const svgRequest = format === 'svg' ? this._beginSVGAction() : undefined;
 
 		if (!this._currentBlade.blade.validate()) {
+			// eslint-disable-next-line no-console -- Report invalid overlay export options.
 			console.warn('[textmode-export] Export options failed validation');
 			if (format === 'svg') {
 				this._setSVGStatus(
@@ -539,6 +542,7 @@ export class OverlayController {
 			if (this._copyRequest === request) this._copyButton.setLabel('copied!');
 		} catch (error) {
 			if (this._copyRequest !== request) return;
+			// eslint-disable-next-line no-console -- Report clipboard copy failures from overlay UI.
 			console.error('[textmode-export] Failed to copy to clipboard', error);
 			this._copyButton.setLabel('copy failed!');
 			this._setSVGStatus(error, svgRequest);

@@ -10,7 +10,7 @@ import { ZIPExporter } from './ZIPExporter';
 import type { ZIPEntryCompression, ZIPExportProgress, ZIPFrameSerializer } from './types';
 
 class FakeWriter {
-	public readonly entries: Array<{ path: string; data: Uint8Array; compression: ZIPEntryCompression }> = [];
+	public readonly entries: { path: string; data: Uint8Array; compression: ZIPEntryCompression }[] = [];
 	public aborted = false;
 	public readonly blob = new Blob([new Uint8Array([80, 75])], { type: 'application/zip' });
 

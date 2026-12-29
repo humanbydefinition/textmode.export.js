@@ -2,7 +2,12 @@ import { describe, expect, it, vi } from 'vitest';
 import type { Textmodifier } from 'textmode.js';
 import { FrameSequenceDriver } from './FrameSequenceDriver';
 
-type SeenFrame = { frameCount: number; millis: number; delta: number; fps: number | void };
+interface SeenFrame {
+	frameCount: number;
+	millis: number;
+	delta: number;
+	fps: number | void;
+}
 
 // A minimal host double with the prototype accessors/methods the driver shadows,
 // mirroring Textmodifier where timing accessors live on the prototype.

@@ -117,7 +117,7 @@ export type VideoExportErrorCode =
  *
  * @category Video export
  */
-export type VideoExportProgress = {
+export interface VideoExportProgress {
 	/**
 	 * Current high-level export state.
 	 */
@@ -164,14 +164,14 @@ export type VideoExportProgress = {
 	 * Exact output frame rate passed to the muxer.
 	 */
 	frameRate?: number;
-};
+}
 
 /**
  * Options for capturing deterministic textmode frames as MP4 or WebM video.
  *
  * @category Video export
  */
-export type VideoExportOptions = {
+export interface VideoExportOptions {
 	/**
 	 * Target filename without extension. Defaults to an auto-generated value.
 	 */
@@ -241,7 +241,7 @@ export type VideoExportOptions = {
 	 * Enables verbose logging. Defaults to `false`.
 	 */
 	debugLogging?: boolean;
-};
+}
 
 export interface VideoGenerationOptions {
 	filename?: string;

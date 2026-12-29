@@ -3,7 +3,7 @@
 import type { Textmodifier } from 'textmode.js';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { TextmodeExportAPI } from '../../types';
-import { Blade, type BladeCapabilities, type BladeConfig } from '../blades';
+import { Blade, type BladeConfig } from '../blades';
 import { DefaultsStore } from '../config/DefaultsStore';
 import type { FormatDefinition } from '../models/FormatDefinition';
 import type { OverlayEvents } from '../models/OverlayEvents';
@@ -16,10 +16,6 @@ import { OverlayController } from './OverlayController';
 class TestBlade extends Blade<Record<string, unknown>> {
 	public resetCount = 0;
 	public progressCount = 0;
-
-	constructor(config: BladeConfig<Record<string, unknown>>, capabilities?: Partial<BladeCapabilities>) {
-		super(config, capabilities);
-	}
 
 	public render(): HTMLElement {
 		return document.createElement('div');
@@ -140,7 +136,7 @@ function createHarness(
 			blades.set(format, blade);
 			return blade as unknown as Blade<ExportOptionsMap[ExportFormat]>;
 		},
-	})) satisfies Array<FormatDefinition<ExportFormat>>;
+	})) satisfies FormatDefinition<ExportFormat>[];
 
 	const controller = new OverlayController(createTextmodifier(), createExportAPI(), defaultsStore, definitions);
 	controller._mount();

@@ -39,13 +39,13 @@ describe('ExportPlugin', () => {
 	afterEach(() => vi.restoreAllMocks());
 
 	it('registers all 18 export extension methods and overlay getter', async () => {
-		const definedExtensions: Array<{
+		const definedExtensions: {
 			target: string;
 			name: string;
 			descriptor: PropertyDescriptor;
 			isAccessor: boolean;
-		}> = [];
-		const postDrawHooks: Array<() => void> = [];
+		}[] = [];
+		const postDrawHooks: (() => void)[] = [];
 
 		const mockContext: TextmodePluginContext = {
 			defineExtension: vi.fn((target: string, name: string, descriptor: unknown) => {

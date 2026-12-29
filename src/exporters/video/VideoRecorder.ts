@@ -233,6 +233,7 @@ export class VideoRecorder {
 	}
 
 	private _log(options: VideoGenerationOptions, ...args: unknown[]): void {
+		// eslint-disable-next-line no-console -- Opt-in debug logging for video recording.
 		if (options.debugLogging) console.debug('[textmode-export]', ...args);
 	}
 }

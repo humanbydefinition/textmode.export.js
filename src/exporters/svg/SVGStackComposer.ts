@@ -91,7 +91,7 @@ function transformedGridPath(target: ResolvedLayerStackExportTarget, canvasHeigh
 	const sin = Math.sin(angle);
 	const centerX = target.grid.width / 2;
 	const centerY = target.grid.height / 2;
-	const corners: Array<[number, number]> = [
+	const corners: [number, number][] = [
 		[0, 0],
 		[target.grid.width, 0],
 		[target.grid.width, target.grid.height],

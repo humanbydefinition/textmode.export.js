@@ -12,7 +12,7 @@ export type ImageFormat = 'png' | 'jpg' | 'webp';
  *
  * @category Canvas capture
  */
-export type ImageExportOptions = {
+export interface ImageExportOptions {
 	/**
 	 * Target filename without extension. Defaults to an auto-generated value.
 	 */
@@ -31,7 +31,7 @@ export type ImageExportOptions = {
 	 * Defaults to `1.0`.
 	 */
 	scale?: number;
-};
+}
 
 /**
  * Internal options used by image generation (with all defaults applied).

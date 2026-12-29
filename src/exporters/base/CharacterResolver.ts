@@ -1,12 +1,12 @@
-type ResolvableGlyph = {
+interface ResolvableGlyph {
 	character: string;
 	color: [number, number, number];
 	glyphData?: unknown;
-};
+}
 
-type ResolvableFont = {
+interface ResolvableFont {
 	characters: readonly ResolvableGlyph[];
-};
+}
 
 const resolverCache = new WeakMap<ResolvableFont, Map<number, ResolvableGlyph>>();
 
