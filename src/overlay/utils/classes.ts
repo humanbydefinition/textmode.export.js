@@ -32,7 +32,6 @@ export const overlayClasses = {
 	buttonPrimary: 'textmode-export-overlay__button--primary',
 	buttonSecondary: 'textmode-export-overlay__button--secondary',
 	buttonFull: 'textmode-export-overlay__button--full',
-	supportLink: 'textmode-export-overlay__support-link',
-	supportIcon: 'textmode-export-overlay__support-icon',
+	headerLink: 'textmode-export-overlay__header-link',
 	linkIcon: 'textmode-export-overlay__link-icon',
 } as const;
