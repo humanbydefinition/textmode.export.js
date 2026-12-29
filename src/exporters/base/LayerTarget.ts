@@ -1,6 +1,12 @@
-import { LayerBlendMode, type Textmodifier, type TextmodeFramebuffer, type TextmodeGrid } from 'textmode.js';
-import type { TextmodeFont, TextmodeTileset } from 'textmode.js';
-import type { TextmodeLayer } from 'textmode.js';
+import {
+	LayerBlendMode,
+	type Textmodifier,
+	type TextmodeFramebuffer,
+	type TextmodeGrid,
+	type TextmodeFont,
+	type TextmodeTileset,
+	type TextmodeLayer,
+} from 'textmode.js';
 
 /**
  * Shared option for exporters that read layer framebuffer data.

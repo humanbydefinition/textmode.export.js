@@ -1,4 +1,4 @@
-import type { PrepareExportFrame } from '../base/index';
+import type { PrepareExportFrame } from '../base';
 
 export type GIFRecordingState = 'idle' | 'recording' | 'encoding' | 'completed' | 'error';
 

@@ -16,7 +16,7 @@ export class Field extends Component<FieldProps> {
 		this.props = props;
 	}
 
-	render(): HTMLElement {
+	public render(): HTMLElement {
 		const element = document.createElement('div');
 		element.classList.add(overlayClasses.field);
 		this.applyVariant(element, this.props.variant);
@@ -39,11 +39,11 @@ export class Field extends Component<FieldProps> {
 		return element;
 	}
 
-	attachControl(controlElement: HTMLElement): void {
+	public attachControl(controlElement: HTMLElement): void {
 		this.root.appendChild(controlElement);
 	}
 
-	override update(props: FieldProps): void {
+	public override update(props: FieldProps): void {
 		this.props = props;
 		super.update(props);
 	}

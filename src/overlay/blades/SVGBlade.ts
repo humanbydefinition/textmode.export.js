@@ -1,4 +1,4 @@
-import type { SVGExportOptions } from '../../exporters/svg/index';
+import type { SVGExportOptions } from '../../exporters/svg';
 import { overlayClasses } from '../utils/classes';
 import { CheckboxInput } from '../components/inputs/CheckboxInput';
 import { SelectInput } from '../components/inputs/SelectInput';
@@ -6,8 +6,7 @@ import { NumberInput } from '../components/inputs/NumberInput';
 import { Field } from '../components/base/Field';
 import { Container } from '../components/base/Container';
 import { LayerTargetSelect } from '../components/inputs/LayerTargetSelect';
-import type { BladeConfig } from './Blade';
-import { Blade } from './Blade';
+import { Blade, type BladeConfig } from './Blade';
 
 export class SVGBlade extends Blade<SVGExportOptions> {
 	private readonly layerTarget?: LayerTargetSelect;
@@ -62,7 +61,7 @@ export class SVGBlade extends Blade<SVGExportOptions> {
 		}
 	}
 
-	render(): HTMLElement {
+	public render(): HTMLElement {
 		const container = document.createElement('div');
 		container.classList.add(overlayClasses.stack);
 
@@ -109,7 +108,7 @@ export class SVGBlade extends Blade<SVGExportOptions> {
 		return container;
 	}
 
-	getOptions(): SVGExportOptions {
+	public getOptions(): SVGExportOptions {
 		return {
 			target: this.target.value,
 			layer: this.target.value === 'selected' ? this.layerTarget?.layer : undefined,
@@ -119,7 +118,7 @@ export class SVGBlade extends Blade<SVGExportOptions> {
 		};
 	}
 
-	setDefaults(values: Partial<SVGExportOptions>): void {
+	public setDefaults(values: Partial<SVGExportOptions>): void {
 		const { target, ...options } = values;
 		if (target !== undefined && target !== 'selected' && target !== 'all') {
 			throw new TypeError("[textmode-export] SVG target must be 'selected' or 'all'.");
@@ -129,12 +128,12 @@ export class SVGBlade extends Blade<SVGExportOptions> {
 		this.reset();
 	}
 
-	reset(): void {
+	public reset(): void {
 		this.applyDefaults();
 		this.updateStrokeControls();
 	}
 
-	validate(): boolean {
+	public validate(): boolean {
 		const value = Number.parseFloat(this.strokeWidth.value);
 		if (this.drawMode.value === 'stroke') {
 			return Number.isFinite(value) && value >= 0;
@@ -142,7 +141,7 @@ export class SVGBlade extends Blade<SVGExportOptions> {
 		return true;
 	}
 
-	refreshLayerTargets(): void {
+	public refreshLayerTargets(): void {
 		this.layerTarget?.refresh();
 	}
 

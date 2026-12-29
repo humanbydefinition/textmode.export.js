@@ -1,21 +1,21 @@
 // @vitest-environment jsdom
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { VideoExportOptions } from '../../exporters/video/index';
+import type { VideoExportOptions } from '../../exporters/video';
 import type { BladeConfig } from './Blade';
 import { VideoBlade } from './VideoBlade';
 
 class ResizeObserverMock {
-	static instances: ResizeObserverMock[] = [];
+	public static instances: ResizeObserverMock[] = [];
 
-	readonly observe = vi.fn();
-	readonly disconnect = vi.fn();
+	public readonly observe = vi.fn();
+	public readonly disconnect = vi.fn();
 
 	constructor(private readonly callback: ResizeObserverCallback) {
 		ResizeObserverMock.instances.push(this);
 	}
 
-	emit(): void {
+	public emit(): void {
 		this.callback([], this as unknown as ResizeObserver);
 	}
 }

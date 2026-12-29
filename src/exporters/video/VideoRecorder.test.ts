@@ -62,9 +62,11 @@ vi.mock('mediabunny', () => ({
 		public async start(): Promise<void> {
 			await mediabunnyMock.outputStart();
 		}
+
 		public async finalize(): Promise<void> {
 			await mediabunnyMock.outputFinalize();
 		}
+
 		public async cancel(): Promise<void> {
 			await mediabunnyMock.outputCancel();
 		}

@@ -1,6 +1,9 @@
 import type { TextmodeLayer, Textmodifier } from 'textmode.js';
-import { DEFAULT_TEXTMODE_DOCUMENT_LIMITS } from '@textmode/document';
-import type { TextmodeDocumentFrame, TextmodeDocumentJSON } from '@textmode/document';
+import {
+	DEFAULT_TEXTMODE_DOCUMENT_LIMITS,
+	type TextmodeDocumentFrame,
+	type TextmodeDocumentJSON,
+} from '@textmode/document';
 import {
 	FileHandler,
 	FrameSequenceDriver,
@@ -8,8 +11,9 @@ import {
 	getLayerTargetOptions,
 	isFrameSequenceAbortError,
 	resolveLayerStackExportTargets,
-} from '../base/index';
-import type { FrameSequenceDriverLike, PostDrawSubscription } from '../base/index';
+	type FrameSequenceDriverLike,
+	type PostDrawSubscription,
+} from '../base';
 import { JSONExporter } from './JSONExporter';
 import type { JSONSequenceExportErrorCode, JSONSequenceExportOptions, JSONSequenceExportProgress } from './types';
 

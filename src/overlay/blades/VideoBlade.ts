@@ -6,7 +6,7 @@ import type {
 	VideoHardwareAcceleration,
 	VideoQualityLevel,
 	VideoRecordingState,
-} from '../../exporters/video/index';
+} from '../../exporters/video';
 import { createVideoEncodingPlan } from '../../exporters/video/VideoEncodingPolicy';
 import { overlayClasses } from '../utils/classes';
 import { NumberInput } from '../components/inputs/NumberInput';
@@ -15,8 +15,7 @@ import { CheckboxInput } from '../components/inputs/CheckboxInput';
 import { Field } from '../components/base/Field';
 import { Container } from '../components/base/Container';
 import { StatusDisplay } from '../components/display/StatusDisplay';
-import type { BladeConfig } from './Blade';
-import { Blade } from './Blade';
+import { Blade, type BladeConfig } from './Blade';
 
 const FRAME_RATE_MIN = 1;
 const FRAME_RATE_MAX = 60;
@@ -118,7 +117,7 @@ export class VideoBlade extends Blade<VideoExportOptions> {
 		super(config, { recording: true });
 	}
 
-	render(): HTMLElement {
+	public render(): HTMLElement {
 		const container = document.createElement('div');
 		container.classList.add(overlayClasses.stack);
 
@@ -201,7 +200,7 @@ export class VideoBlade extends Blade<VideoExportOptions> {
 		return container;
 	}
 
-	getOptions(): VideoExportOptions {
+	public getOptions(): VideoExportOptions {
 		const defaults = this._config.defaultOptions;
 		const frameCount = Number.parseInt(this.frameCountInput.value, 10);
 		const frameRate = Number.parseFloat(this.frameRateInput.value);
@@ -224,18 +223,18 @@ export class VideoBlade extends Blade<VideoExportOptions> {
 		return options;
 	}
 
-	setDefaults(values: Partial<VideoExportOptions>): void {
+	public setDefaults(values: Partial<VideoExportOptions>): void {
 		Object.assign(this._config.defaultOptions, values);
 		this.reset();
 	}
 
-	reset(): void {
+	public reset(): void {
 		this.recordingState = 'idle';
 		this.applyDefaults();
 		this.syncReadyStatus();
 	}
 
-	validate(): boolean {
+	public validate(): boolean {
 		const frameCount = Number.parseInt(this.frameCountInput.value, 10);
 		const frameRate = Number.parseFloat(this.frameRateInput.value);
 		const keyFrameInterval = Number.parseFloat(this.keyFrameIntervalInput.value);
@@ -249,11 +248,11 @@ export class VideoBlade extends Blade<VideoExportOptions> {
 		);
 	}
 
-	isRecording(): boolean {
+	public isRecording(): boolean {
 		return this.recordingState === 'recording' || this.recordingState === 'encoding';
 	}
 
-	setRecordingState(state: VideoRecordingState, progress?: VideoExportProgress): void {
+	public setRecordingState(state: VideoRecordingState, progress?: VideoExportProgress): void {
 		this.recordingState = state;
 		const disabled = state === 'recording' || state === 'encoding';
 		this.formatSelect.selectElement.disabled = disabled;
@@ -267,7 +266,7 @@ export class VideoBlade extends Blade<VideoExportOptions> {
 		this.syncStatus(state, progress);
 	}
 
-	handleProgress(progress: VideoExportProgress): void {
+	public handleProgress(progress: VideoExportProgress): void {
 		this.syncStatus(progress.state, progress);
 	}
 

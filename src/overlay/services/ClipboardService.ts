@@ -12,7 +12,7 @@ export class ClipboardService {
 		this.api = api;
 	}
 
-	async _copy(format: ClipboardExportFormat, options: ExportOptionsMap[ClipboardExportFormat]): Promise<void> {
+	public async _copy(format: ClipboardExportFormat, options: ExportOptionsMap[ClipboardExportFormat]): Promise<void> {
 		switch (format) {
 			case 'txt': {
 				const content = this.api.toString(options as ExportOptionsMap['txt']);
@@ -38,7 +38,7 @@ export class ClipboardService {
 		}
 	}
 
-	static isClipboardFormat(format: ExportFormat): format is ClipboardExportFormat {
+	public static isClipboardFormat(format: ExportFormat): format is ClipboardExportFormat {
 		return (CLIPBOARD_FORMATS as ReadonlySet<ExportFormat>).has(format);
 	}
 }

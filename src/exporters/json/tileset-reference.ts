@@ -1,5 +1,4 @@
-import { TextmodeTileset } from 'textmode.js';
-import type { TextmodeFont, TextmodeTilesetSourceData } from 'textmode.js';
+import { TextmodeTileset, type TextmodeFont, type TextmodeTilesetSourceData } from 'textmode.js';
 import type {
 	CanonicalTextmodeDocumentTilesetReference,
 	TextmodeDocumentFontReference,

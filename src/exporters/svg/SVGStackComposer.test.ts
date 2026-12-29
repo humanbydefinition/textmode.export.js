@@ -2,7 +2,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { LayerBlendMode, type TextmodeGrid } from 'textmode.js';
-import type { ResolvedLayerStackExportTarget } from '../base/index';
+import type { ResolvedLayerStackExportTarget } from '../base';
 import { SVGStackComposer, resolveCSSBlendMode } from './SVGStackComposer';
 
 describe('SVGStackComposer', () => {

@@ -19,7 +19,7 @@ export class Button extends Component<ButtonProps> {
 		this.props = props;
 	}
 
-	render(): HTMLElement {
+	public render(): HTMLElement {
 		this.button = document.createElement('button');
 		this.button.type = 'button';
 		this.button.textContent = this.props.label;
@@ -36,16 +36,12 @@ export class Button extends Component<ButtonProps> {
 		return this.button;
 	}
 
-	get buttonElement(): HTMLButtonElement {
-		return this.button;
-	}
-
-	setLabel(label: string): void {
+	public setLabel(label: string): void {
 		this.props.label = label;
 		this.button.textContent = label;
 	}
 
-	setDisabled(disabled: boolean): void {
+	public setDisabled(disabled: boolean): void {
 		this.props.disabled = disabled;
 		this.button.disabled = disabled;
 	}
@@ -62,5 +58,9 @@ export class Button extends Component<ButtonProps> {
 			this.button.classList.remove(overlayClasses.buttonSecondary);
 		}
 		this.button.classList.toggle(overlayClasses.buttonFull, Boolean(props.fullWidth));
+	}
+
+	public get buttonElement(): HTMLButtonElement {
+		return this.button;
 	}
 }

@@ -1,8 +1,8 @@
 import type { Textmodifier } from 'textmode.js';
-import { resolveLayerExportTarget, type LayerExportOptions } from '../base/index';
-import { IMAGE_MIME_TYPES, ImageExporter, type ImageExportOptions } from '../image/index';
-import { SVGExporter, type SVGExportOptions } from '../svg/index';
-import { TXTExporter, type TXTExportOptions } from '../txt/index';
+import { resolveLayerExportTarget, type LayerExportOptions } from '../base';
+import { IMAGE_MIME_TYPES, ImageExporter, type ImageExportOptions } from '../image';
+import { SVGExporter, type SVGExportOptions } from '../svg';
+import { TXTExporter, type TXTExportOptions } from '../txt';
 import type { ZIPFrameFormat, ZIPFrameSerializer } from './types';
 import { ZIPExportError } from './errors';
 

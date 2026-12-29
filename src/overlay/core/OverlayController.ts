@@ -9,17 +9,15 @@ import { Button } from '../components/actions/Button';
 import { EventBus } from './EventBus';
 import { StateManager } from './StateManager';
 import type { OverlayEvents } from '../models/OverlayEvents';
-import type { OverlayState } from '../models/OverlayState';
-import { createInitialOverlayState } from '../models/OverlayState';
+import { createInitialOverlayState, type OverlayState } from '../models/OverlayState';
 import type { FormatDefinition } from '../models/FormatDefinition';
 import { ClipboardService } from '../services/ClipboardService';
 import { ExportService } from '../services/ExportService';
 import { PositionService, type OverlayPosition } from '../services/PositionService';
-import type { Blade } from '../blades/index';
-import { isRecordingBlade } from '../blades/index';
-import type { GIFExportProgress } from '../../exporters/gif/index';
-import type { VideoExportProgress } from '../../exporters/video/index';
-import { DefaultsStore } from '../config/DefaultsStore';
+import { isRecordingBlade, type Blade } from '../blades';
+import type { GIFExportProgress } from '../../exporters/gif';
+import type { VideoExportProgress } from '../../exporters/video';
+import type { DefaultsStore } from '../config/DefaultsStore';
 import overlayStyles from '../style.css?inline';
 
 const COPY_BUTTON_LABEL = 'copy to clipboard';
@@ -66,6 +64,7 @@ export class OverlayController {
 		id: 'textmode-export-format',
 		options: [],
 	});
+
 	private _exportButton = new Button({ label: 'download file', fullWidth: true, variant: 'primary' });
 	private _copyButton = new Button({ label: COPY_BUTTON_LABEL, fullWidth: true, variant: 'primary' });
 
@@ -173,7 +172,7 @@ export class OverlayController {
 	 * visible blade is updated immediately; other formats pick up
 	 * the new defaults when the user switches to them.
 	 */
-	setDefaults(patch: ExportDefaultsPatch): void {
+	public setDefaults(patch: ExportDefaultsPatch): void {
 		if (patch.format) {
 			this._assertKnownFormat(patch.format);
 		}
@@ -187,14 +186,14 @@ export class OverlayController {
 	/**
 	 * Read the current effective defaults for every format.
 	 */
-	getDefaults(): Readonly<ExportDefaults> {
+	public getDefaults(): Readonly<ExportDefaults> {
 		return this._defaultsStore.current;
 	}
 
 	/**
 	 * Restore one or all formats to the library's curated defaults.
 	 */
-	resetDefaults(target?: keyof ExportDefaults): void {
+	public resetDefaults(target?: keyof ExportDefaults): void {
 		this._defaultsStore.reset(target);
 		if (target === 'format') {
 			this._handleFormatChange(this._defaultsStore.current.format);

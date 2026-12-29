@@ -1,5 +1,5 @@
 import type { FramebufferData, SVGCellData, CellTransform, CellPosition } from './types';
-import { DataExtractor } from '../base/index';
+import { DataExtractor } from '../base';
 import type { TextmodeGrid } from 'textmode.js';
 import { pixelsToRGBA } from '../../utils/pixels';
 

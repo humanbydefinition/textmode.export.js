@@ -1,6 +1,5 @@
-import type { TextmodeGrid } from 'textmode.js';
-import type { TextmodeFont, TextmodeTileset } from 'textmode.js';
-import { DataExtractor, resolveGlyphByEncodedValue, type ResolvedLayerExportTarget } from '../base/index';
+import type { TextmodeFont, TextmodeGrid, TextmodeTileset } from 'textmode.js';
+import { DataExtractor, resolveGlyphByEncodedValue, type ResolvedLayerExportTarget } from '../base';
 import { pixelsToRGBA } from '../../utils/pixels';
 import type { JSONCellData } from './types';
 

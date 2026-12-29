@@ -2,18 +2,23 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { Ajv2020 } from 'ajv/dist/2020.js';
-import addFormatsModule from 'ajv-formats';
-import type { FormatsPlugin } from 'ajv-formats';
+import addFormatsModule, { type FormatsPlugin } from 'ajv-formats';
 import packageJson from '../../../package.json' with { type: 'json' };
 // @vitest-environment jsdom
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { LayerBlendMode, type Textmodifier, type TextmodeLayer } from 'textmode.js';
-import { decodeTextmodeDocument } from '@textmode/document';
+import {
+	LayerBlendMode,
+	type TextmodeFont,
+	type Textmodifier,
+	type TextmodeLayer,
+	type TextmodeTileset,
+} from 'textmode.js';
+import { decodeTextmodeDocument, type TextmodeDocumentJSON } from '@textmode/document';
+import type { FrameSequenceRenderOptions } from '../base';
 import { getFontReference } from './font-reference';
 import { getGlyphSourceReference, getTilesetReference, isTilesetAtlas } from './tileset-reference';
 import { JSONExporter } from './JSONExporter';
-import type { TextmodeDocumentJSON } from '@textmode/document';
 
 function sourceData() {
 	return {
@@ -616,14 +621,14 @@ describe('extracted protocol compatibility', () => {
 describe('automatic font references', () => {
 	it('caches a shared source, returns copies, and identifies replacements', () => {
 		const source = sourceData();
-		const font = { sourceData: source } as unknown as import('textmode.js').TextmodeFont;
+		const font = { sourceData: source } as unknown as TextmodeFont;
 		const first = getFontReference(font);
-		getFontReference({ ...font } as import('textmode.js').TextmodeFont);
+		getFontReference({ ...font } as TextmodeFont);
 		expect(source.copyBytes).toHaveBeenCalledOnce();
 		first.name = 'changed';
 		expect(getFontReference(font)).not.toHaveProperty('name');
 		const next = sourceData();
-		getFontReference({ sourceData: next } as unknown as import('textmode.js').TextmodeFont);
+		getFontReference({ sourceData: next } as unknown as TextmodeFont);
 		expect(next.copyBytes).toHaveBeenCalledOnce();
 	});
 	it('keeps font references when producer metadata is disabled', () => {
@@ -663,15 +668,13 @@ describe('tileset references and JSON export', () => {
 			],
 			sourceData: source,
 		};
-		return { tileset: tileset as unknown as import('textmode.js').TextmodeTileset, source, copyTilePixels };
+		return { tileset: tileset as unknown as TextmodeTileset, source, copyTilePixels };
 	}
 
 	it('caches tileset references per sourceData, distinguishes remap/native, and rejects getFontReference on tilesets', () => {
 		const { tileset, copyTilePixels } = createTilesetMock();
 		expect(isTilesetAtlas(tileset)).toBe(true);
-		expect(() => getFontReference(tileset as unknown as import('textmode.js').TextmodeFont)).toThrow(
-			/getTilesetReference/
-		);
+		expect(() => getFontReference(tileset as unknown as TextmodeFont)).toThrow(/getTilesetReference/);
 
 		const remap = getTilesetReference(tileset, 'remap');
 		const native = getTilesetReference(tileset, 'native');
@@ -758,7 +761,7 @@ describe('JSON frame sequence', () => {
 		const states: string[] = [];
 		const driver = {
 			canvas: document.createElement('canvas'),
-			_render: async (options: import('../base/index').FrameSequenceRenderOptions) => {
+			_render: async (options: FrameSequenceRenderOptions) => {
 				for (let frameIndex = 0; frameIndex < options.frameCount; frameIndex++) {
 					if (frameIndex === 1) all.splice(0, 1, replacement, original);
 					if (frameIndex === 1) liveName = 'Credits';
@@ -816,7 +819,7 @@ describe('JSON frame sequence', () => {
 		const modifier = createTextmodifierMock();
 		const driver = {
 			canvas: document.createElement('canvas'),
-			_render: async (options: import('../base/index').FrameSequenceRenderOptions) => {
+			_render: async (options: FrameSequenceRenderOptions) => {
 				Object.assign(modifier.layers.base.grid!, { cols: 16_777_217, rows: 1 });
 				await options.onFrame({ frameIndex: 0, canvas: document.createElement('canvas') });
 			},
@@ -832,7 +835,7 @@ describe('JSON frame sequence', () => {
 		const modifier = createTextmodifierMock();
 		const driver = {
 			canvas: document.createElement('canvas'),
-			_render: async (options: import('../base/index').FrameSequenceRenderOptions) => {
+			_render: async (options: FrameSequenceRenderOptions) => {
 				(modifier.layers.all as TextmodeLayer[]).splice(0, 1);
 				await options.onFrame({ frameIndex: 0, canvas: document.createElement('canvas') });
 			},
@@ -849,7 +852,7 @@ describe('JSON frame sequence', () => {
 describe('JSON sequence capture failures', () => {
 	it('normalizes frame timeouts and reports the failure', async () => {
 		const { JSONSequenceExporter } = await import('./JSONSequenceExporter');
-		const { FrameSequenceError } = await import('../base/index');
+		const { FrameSequenceError } = await import('../base');
 		const driver = {
 			canvas: document.createElement('canvas'),
 			_render: async () => {
@@ -869,7 +872,7 @@ describe('JSON sequence capture failures', () => {
 		const controller = new AbortController();
 		const driver = {
 			canvas: document.createElement('canvas'),
-			_render: async (options: import('../base/index').FrameSequenceRenderOptions) => {
+			_render: async (options: FrameSequenceRenderOptions) => {
 				await options.onFrame({ frameIndex: 0, canvas: document.createElement('canvas') });
 				controller.abort();
 				await options.onFrame({ frameIndex: 1, canvas: document.createElement('canvas') });

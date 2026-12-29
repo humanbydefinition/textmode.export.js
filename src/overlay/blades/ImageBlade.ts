@@ -1,12 +1,10 @@
-import type { ImageExportOptions, ImageFormat } from '../../exporters/image/index';
-import { IMAGE_EXTENSIONS } from '../../exporters/image/index';
+import { IMAGE_EXTENSIONS, type ImageExportOptions, type ImageFormat } from '../../exporters/image';
 import { overlayClasses } from '../utils/classes';
 import { SelectInput } from '../components/inputs/SelectInput';
 import { NumberInput } from '../components/inputs/NumberInput';
 import { Field } from '../components/base/Field';
 import { Container } from '../components/base/Container';
-import type { BladeConfig } from './Blade';
-import { Blade } from './Blade';
+import { Blade, type BladeConfig } from './Blade';
 
 export class ImageBlade extends Blade<ImageExportOptions> {
 	private formatSelect = this._manageComponent(
@@ -32,7 +30,7 @@ export class ImageBlade extends Blade<ImageExportOptions> {
 		super(config);
 	}
 
-	render(): HTMLElement {
+	public render(): HTMLElement {
 		const container = document.createElement('div');
 		container.classList.add(overlayClasses.stack);
 
@@ -59,7 +57,7 @@ export class ImageBlade extends Blade<ImageExportOptions> {
 		return container;
 	}
 
-	getOptions(): ImageExportOptions {
+	public getOptions(): ImageExportOptions {
 		const parsedScale = Number.parseFloat(this.scaleInput.value);
 		return {
 			format: this.formatSelect.value,
@@ -67,17 +65,17 @@ export class ImageBlade extends Blade<ImageExportOptions> {
 		};
 	}
 
-	setDefaults(values: Partial<ImageExportOptions>): void {
+	public setDefaults(values: Partial<ImageExportOptions>): void {
 		Object.assign(this._config.defaultOptions, values);
 		this.reset();
 	}
 
-	reset(): void {
+	public reset(): void {
 		this.applyDefaults();
 		this.scaleInput.refresh();
 	}
 
-	validate(): boolean {
+	public validate(): boolean {
 		const scale = Number.parseFloat(this.scaleInput.value);
 		return Number.isFinite(scale) && scale > 0;
 	}

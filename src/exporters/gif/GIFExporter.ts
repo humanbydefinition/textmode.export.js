@@ -1,6 +1,6 @@
 import type { Textmodifier } from 'textmode.js';
 import { applyPalette, GIFEncoder, quantize, type GIFPalette } from 'gifenc';
-import { FileHandler, FrameSequenceDriver, type PostDrawSubscription } from '../base/index';
+import { FileHandler, FrameSequenceDriver, type PostDrawSubscription } from '../base';
 import { GIFWorkerClient } from './GIFWorkerClient';
 import type { GIFExportOptions, GIFGenerationOptions } from './types';
 

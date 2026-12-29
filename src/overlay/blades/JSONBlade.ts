@@ -1,11 +1,10 @@
-import type { JSONExportColorMode, JSONExportOptions } from '../../exporters/json/index';
+import type { JSONExportColorMode, JSONExportOptions } from '../../exporters/json';
 import { overlayClasses } from '../utils/classes';
 import { CheckboxInput } from '../components/inputs/CheckboxInput';
 import { Field } from '../components/base/Field';
 import { SelectInput } from '../components/inputs/SelectInput';
 import { LayerTargetSelect } from '../components/inputs/LayerTargetSelect';
-import type { BladeConfig } from './Blade';
-import { Blade } from './Blade';
+import { Blade, type BladeConfig } from './Blade';
 
 export class JSONBlade extends Blade<JSONExportOptions> {
 	private readonly layerTarget?: LayerTargetSelect;
@@ -61,7 +60,7 @@ export class JSONBlade extends Blade<JSONExportOptions> {
 		}
 	}
 
-	render(): HTMLElement {
+	public render(): HTMLElement {
 		const container = document.createElement('div');
 		container.classList.add(overlayClasses.stack);
 
@@ -95,7 +94,7 @@ export class JSONBlade extends Blade<JSONExportOptions> {
 		return container;
 	}
 
-	getOptions(): JSONExportOptions {
+	public getOptions(): JSONExportOptions {
 		const target = this.target.value;
 		return {
 			target,
@@ -106,20 +105,20 @@ export class JSONBlade extends Blade<JSONExportOptions> {
 		};
 	}
 
-	setDefaults(values: Partial<JSONExportOptions>): void {
+	public setDefaults(values: Partial<JSONExportOptions>): void {
 		Object.assign(this._config.defaultOptions, values);
 		this.reset();
 	}
 
-	reset(): void {
+	public reset(): void {
 		this.applyDefaults();
 	}
 
-	validate(): boolean {
+	public validate(): boolean {
 		return true;
 	}
 
-	refreshLayerTargets(): void {
+	public refreshLayerTargets(): void {
 		this.layerTarget?.refresh();
 	}
 

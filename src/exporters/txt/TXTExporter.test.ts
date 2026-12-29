@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { Textmodifier } from 'textmode.js';
-import type { TextmodeLayer } from 'textmode.js';
+import type { Textmodifier, TextmodeLayer } from 'textmode.js';
 import { TXTExporter } from './TXTExporter';
 
 function createLayerMock(characters: string): TextmodeLayer {

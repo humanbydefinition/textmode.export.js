@@ -8,10 +8,6 @@ export class StateManager<TState extends object> {
 		this._state = initial;
 	}
 
-	get snapshot(): Readonly<TState> {
-		return Object.freeze({ ...this._state });
-	}
-
 	public _set(partial: Partial<TState>): void {
 		const keys = Object.keys(partial) as Array<keyof TState>;
 		if (keys.length === 0) {
@@ -52,5 +48,9 @@ export class StateManager<TState extends object> {
 		for (const listener of [...this._listeners]) {
 			listener(snapshot);
 		}
+	}
+
+	public get snapshot(): Readonly<TState> {
+		return Object.freeze({ ...this._state });
 	}
 }

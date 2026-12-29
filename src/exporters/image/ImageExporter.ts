@@ -1,5 +1,5 @@
 import { IMAGE_MIME_TYPES, type ImageExportOptions, type ImageGenerationOptions } from './types';
-import { FileHandler } from '../base/index';
+import { FileHandler } from '../base';
 
 /**
  * Main image exporter for the textmode.js library.

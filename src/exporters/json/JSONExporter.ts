@@ -5,7 +5,7 @@ import {
 	resolveLayerStackExportTargets,
 	type ResolvedLayerExportTarget,
 	type ResolvedLayerStackExportTarget,
-} from '../base/index';
+} from '../base';
 import { getFontReference } from './font-reference';
 import { getTilesetReference, isTilesetAtlas } from './tileset-reference';
 import { JSONDataExtractor } from './JSONDataExtractor';
@@ -15,17 +15,15 @@ import {
 	TEXTMODE_DOCUMENT_FORMAT_VERSION,
 	TEXTMODE_OBJECT_ROWS_ENCODING,
 	isValidTextmodeDisplayName,
+	type TextmodeDocumentCellCollection,
+	type TextmodeDocumentColor,
+	type TextmodeDocumentMetadata,
+	type TextmodeDocumentGrid,
+	type TextmodeDocumentCell,
+	type TextmodeDocumentJSON,
+	type TextmodeDocumentLayer,
 } from '@textmode/document';
 import type { JSONCellData, JSONExportOptions, JSONGenerationOptions } from './types';
-import type {
-	TextmodeDocumentCellCollection,
-	TextmodeDocumentColor,
-	TextmodeDocumentMetadata,
-	TextmodeDocumentGrid,
-	TextmodeDocumentCell,
-	TextmodeDocumentJSON,
-	TextmodeDocumentLayer,
-} from '@textmode/document';
 
 /**
  * Main JSON exporter for the textmode.js library.

@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import type { TextmodeLayer } from 'textmode.js';
 import { SVGBlade } from './SVGBlade';
-import type { LayerTargetProvider } from '../../exporters/base/index';
+import type { LayerTargetProvider } from '../../exporters/base';
 import { createExportDefaults } from '../config/ExportDefaults';
 
 function layer(): TextmodeLayer {

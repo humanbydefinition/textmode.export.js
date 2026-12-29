@@ -5,9 +5,9 @@ export abstract class Component<TProps = void> {
 	private mounted = false;
 	private destroyed = false;
 
-	abstract render(): HTMLElement;
+	public abstract render(): HTMLElement;
 
-	mount(container: HTMLElement): void {
+	public mount(container: HTMLElement): void {
 		if (this.destroyed) {
 			throw new Error('Cannot mount a destroyed component');
 		}
@@ -21,7 +21,7 @@ export abstract class Component<TProps = void> {
 		this.mounted = true;
 	}
 
-	unmount(): void {
+	public unmount(): void {
 		if (!this.mounted || !this.element) {
 			return;
 		}
@@ -31,7 +31,7 @@ export abstract class Component<TProps = void> {
 		this.mounted = false;
 	}
 
-	destroy(): void {
+	public destroy(): void {
 		if (this.destroyed) {
 			return;
 		}
@@ -40,11 +40,15 @@ export abstract class Component<TProps = void> {
 		this.destroyed = true;
 	}
 
-	update(props: TProps): void {
+	public update(props: TProps): void {
 		if (!this.mounted) {
 			return;
 		}
 		this.onUpdate(props);
+	}
+
+	public isMounted(): boolean {
+		return this.mounted;
 	}
 
 	protected onMount(): void {
@@ -63,14 +67,10 @@ export abstract class Component<TProps = void> {
 		// Optional hook
 	}
 
-	get root(): HTMLElement {
+	public get root(): HTMLElement {
 		if (!this.element) {
 			throw new Error('Component is not mounted yet');
 		}
 		return this.element;
-	}
-
-	isMounted(): boolean {
-		return this.mounted;
 	}
 }

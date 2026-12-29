@@ -1,5 +1,5 @@
 import type { TextmodeLayer } from 'textmode.js';
-import type { LayerTargetOption, LayerTargetProvider } from '../../../exporters/base/index';
+import type { LayerTargetOption, LayerTargetProvider } from '../../../exporters/base';
 import { Field } from '../base/Field';
 import { Component } from '../base/Component';
 import { SelectInput } from './SelectInput';
@@ -35,7 +35,7 @@ export class LayerTargetSelect extends Component<void> {
 		});
 	}
 
-	render(): HTMLElement {
+	public render(): HTMLElement {
 		const container = document.createElement('div');
 		this.field.mount(container);
 		this.refresh();
@@ -43,24 +43,11 @@ export class LayerTargetSelect extends Component<void> {
 		return container;
 	}
 
-	get layer(): TextmodeLayer | undefined {
-		this.refresh();
-		return this.selectedLayer;
-	}
-
-	get selectElement(): HTMLSelectElement {
-		return this.select.selectElement;
-	}
-
-	get fieldElement(): HTMLElement {
-		return this.field.root;
-	}
-
-	setDisabled(disabled: boolean): void {
+	public setDisabled(disabled: boolean): void {
 		this.select.selectElement.disabled = disabled;
 	}
 
-	refresh(): void {
+	public refresh(): void {
 		const options = this.provider.getOptions();
 		const retained = options.find((option) => option.layer === this.selectedLayer);
 		const nextOption =
@@ -98,5 +85,18 @@ export class LayerTargetSelect extends Component<void> {
 	protected override _onDestroy(): void {
 		this.select.destroy();
 		this.field.destroy();
+	}
+
+	public get layer(): TextmodeLayer | undefined {
+		this.refresh();
+		return this.selectedLayer;
+	}
+
+	public get selectElement(): HTMLSelectElement {
+		return this.select.selectElement;
+	}
+
+	public get fieldElement(): HTMLElement {
+		return this.field.root;
 	}
 }

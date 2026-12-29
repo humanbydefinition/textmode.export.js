@@ -7,7 +7,7 @@ import {
 	FrameSequenceError,
 	isFrameSequenceAbortError,
 	type PostDrawSubscription,
-} from '../base/index';
+} from '../base';
 import { createVideoEncodingPlan } from './VideoEncodingPolicy';
 import { VideoRecorder, type VideoOutputDestination } from './VideoRecorder';
 import { normalizeVideoExportError, VideoExportError } from './errors';

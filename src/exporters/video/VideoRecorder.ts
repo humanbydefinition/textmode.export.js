@@ -10,7 +10,7 @@ import {
 	type StreamTargetChunk,
 	type VideoCodec as MediabunnyVideoCodec,
 } from 'mediabunny';
-import { frameTiming } from '../base/index';
+import { frameTiming } from '../base';
 import { VideoExportError, createAbortError, normalizeVideoExportError } from './errors';
 import { createVideoEncodingPlan } from './VideoEncodingPolicy';
 import type { VideoEncodingPlan, VideoExportProgress, VideoFrameDriverLike, VideoGenerationOptions } from './types';

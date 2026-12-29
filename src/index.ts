@@ -46,7 +46,7 @@
  */
 
 import type { TextmodePlugin, TextmodePluginContext } from 'textmode.js';
-import './augmentations/index';
+import './augmentations';
 import { EXPORT_API_METHOD_KEYS, TextmodeExportController } from './runtime/TextmodeExportController';
 import packageJson from '../package.json' with { type: 'json' };
 
@@ -64,18 +64,18 @@ export type {
 	VideoOverlayDefaults,
 } from './types';
 export type { TextmodeExportAPI, ExportOverlayController } from './types';
-export type { ImageExportOptions } from './exporters/image/index';
-export type { SVGExportOptions, SVGExportTarget } from './exporters/svg/index';
-export type { TXTExportOptions } from './exporters/txt/index';
-export { JSONSequenceExportError } from './exporters/json/index';
+export type { ImageExportOptions } from './exporters/image';
+export type { SVGExportOptions, SVGExportTarget } from './exporters/svg';
+export type { TXTExportOptions } from './exporters/txt';
+export { JSONSequenceExportError } from './exporters/json';
 export type {
 	JSONSequenceExportOptions,
 	JSONSequenceExportProgress,
 	JSONSequenceExportErrorCode,
-} from './exporters/json/index';
-export type { JSONExportTarget, JSONExportColorMode, JSONExportOptions } from './exporters/json/index';
-export type { GIFExportOptions, GIFExportProgress } from './exporters/gif/index';
-export { ZIPExportError } from './exporters/zip/index';
+} from './exporters/json';
+export type { JSONExportTarget, JSONExportColorMode, JSONExportOptions } from './exporters/json';
+export type { GIFExportOptions, GIFExportProgress } from './exporters/gif';
+export { ZIPExportError } from './exporters/zip';
 export type {
 	ZIPCaptureOptions,
 	ZIPExportErrorCode,
@@ -84,7 +84,7 @@ export type {
 	ZIPExportState,
 	ZIPFrameFormat,
 	ZIPFrameOptionsMap,
-} from './exporters/zip/index';
+} from './exporters/zip';
 export type {
 	VideoBitrateMode,
 	VideoExportFormat,
@@ -96,8 +96,8 @@ export type {
 	VideoQualityLevel,
 	VideoSaveDestination,
 	VideoRecordingState,
-} from './exporters/video/index';
-export type { LayerExportOptions } from './exporters/base/index';
+} from './exporters/video';
+export type { LayerExportOptions } from './exporters/base';
 
 /**
  * Default export plugin instance for the standard textmode.js workflow.

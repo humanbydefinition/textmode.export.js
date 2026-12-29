@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { ImageExporter } from '../image/index';
-import { SVGExporter } from '../svg/index';
-import { TXTExporter } from '../txt/index';
+import { ImageExporter } from '../image';
+import { SVGExporter } from '../svg';
+import { TXTExporter } from '../txt';
 import { createZIPFrameSerializerRegistry } from './FrameSerializerRegistry';
 
 describe('ZIP frame serializer registry', () => {

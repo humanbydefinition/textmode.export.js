@@ -1,11 +1,11 @@
 import { LayerBlendMode, type Textmodifier, type TextmodeFont, type TextmodeGrid } from 'textmode.js';
-import type { ResolvedLayerStackExportTarget } from '../base/index';
 import {
 	FileHandler,
 	getLayerBlendModeName,
 	resolveLayerExportTarget,
 	resolveLayerStackExportTargets,
-} from '../base/index';
+	type ResolvedLayerStackExportTarget,
+} from '../base';
 import { isTilesetAtlas } from '../json/tileset-reference';
 import { SVGContentGenerator } from './SVGContentGenerator';
 import { SVGDataExtractor } from './SVGDataExtractor';

@@ -2,8 +2,7 @@
 
 import type { Textmodifier } from 'textmode.js';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { FileHandler } from '../base/index';
-import type { PostDrawSubscription } from '../base/index';
+import { FileHandler, type PostDrawSubscription } from '../base';
 import { VideoExporter } from './VideoExporter';
 import { VideoRecorder } from './VideoRecorder';
 import type { VideoGenerationOptions } from './types';

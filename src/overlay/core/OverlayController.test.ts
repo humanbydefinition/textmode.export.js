@@ -3,8 +3,7 @@
 import type { Textmodifier } from 'textmode.js';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { TextmodeExportAPI } from '../../types';
-import type { BladeCapabilities, BladeConfig } from '../blades/index';
-import { Blade } from '../blades/index';
+import { Blade, type BladeCapabilities, type BladeConfig } from '../blades';
 import { DefaultsStore } from '../config/DefaultsStore';
 import type { FormatDefinition } from '../models/FormatDefinition';
 import type { OverlayEvents } from '../models/OverlayEvents';
@@ -15,43 +14,43 @@ import type { EventBus } from './EventBus';
 import { OverlayController } from './OverlayController';
 
 class TestBlade extends Blade<Record<string, unknown>> {
-	resetCount = 0;
-	progressCount = 0;
+	public resetCount = 0;
+	public progressCount = 0;
 
 	constructor(config: BladeConfig<Record<string, unknown>>, capabilities?: Partial<BladeCapabilities>) {
 		super(config, capabilities);
 	}
 
-	render(): HTMLElement {
+	public render(): HTMLElement {
 		return document.createElement('div');
 	}
 
-	getOptions(): Record<string, unknown> {
+	public getOptions(): Record<string, unknown> {
 		return { ...this._config.defaultOptions };
 	}
 
-	setDefaults(values: Record<string, unknown>): void {
+	public setDefaults(values: Record<string, unknown>): void {
 		Object.assign(this._config.defaultOptions, values);
 		this.reset();
 	}
 
-	reset(): void {
+	public reset(): void {
 		this.resetCount += 1;
 	}
 
-	validate(): boolean {
+	public validate(): boolean {
 		return true;
 	}
 
-	isRecording(): boolean {
+	public isRecording(): boolean {
 		return false;
 	}
 
-	setRecordingState(): void {
+	public setRecordingState(): void {
 		// Test double
 	}
 
-	handleProgress(): void {
+	public handleProgress(): void {
 		this.progressCount += 1;
 	}
 }

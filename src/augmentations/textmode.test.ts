@@ -1,8 +1,8 @@
 import { describe, expectTypeOf, it } from 'vitest';
 import type { Textmodifier } from 'textmode.js';
 import type { TextmodeExportAPI } from '../types';
-import type { ZIPExportOptions } from '../exporters/zip/index';
-import type { ExportDefaultsPatch, SVGExportOptions, SVGExportTarget } from '../index';
+import type { ZIPExportOptions } from '../exporters/zip';
+import type { ExportDefaultsPatch, SVGExportOptions, SVGExportTarget } from '..';
 import './textmode';
 
 describe('textmode.js type augmentation', () => {

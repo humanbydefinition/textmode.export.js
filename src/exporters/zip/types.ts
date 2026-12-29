@@ -1,7 +1,7 @@
-import type { PrepareExportFrame } from '../base/index';
-import type { ImageExportOptions } from '../image/index';
-import type { SVGExportOptions } from '../svg/index';
-import type { TXTExportOptions } from '../txt/index';
+import type { PrepareExportFrame } from '../base';
+import type { ImageExportOptions } from '../image';
+import type { SVGExportOptions } from '../svg';
+import type { TXTExportOptions } from '../txt';
 
 /**
  * File format used for every frame in a ZIP frame-sequence export.

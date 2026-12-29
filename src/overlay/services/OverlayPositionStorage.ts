@@ -17,7 +17,7 @@ export class OverlayPositionStorage {
 		this.key = key;
 	}
 
-	load(): StoredOverlayPosition | undefined {
+	public load(): StoredOverlayPosition | undefined {
 		try {
 			const raw = window.localStorage.getItem(this.key);
 			if (!raw) {
@@ -37,7 +37,7 @@ export class OverlayPositionStorage {
 		}
 	}
 
-	save(offsetX: number, offsetY: number): void {
+	public save(offsetX: number, offsetY: number): void {
 		if (!isFiniteOffset(offsetX) || !isFiniteOffset(offsetY)) {
 			return;
 		}
@@ -53,7 +53,7 @@ export class OverlayPositionStorage {
 		}
 	}
 
-	clear(): void {
+	public clear(): void {
 		try {
 			window.localStorage.removeItem(this.key);
 		} catch {

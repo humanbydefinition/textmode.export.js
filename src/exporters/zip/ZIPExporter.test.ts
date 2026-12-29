@@ -2,11 +2,10 @@
 
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { unzipSync } from 'fflate';
-import type { FrameSequenceRenderOptions } from '../base/index';
-import { FileHandler } from '../base/index';
-import { IMAGE_MIME_TYPES, ImageExporter } from '../image/index';
-import { SVGExporter } from '../svg/index';
-import { TXTExporter } from '../txt/index';
+import { FileHandler, type FrameSequenceRenderOptions } from '../base';
+import { IMAGE_MIME_TYPES, ImageExporter } from '../image';
+import { SVGExporter } from '../svg';
+import { TXTExporter } from '../txt';
 import { ZIPExporter } from './ZIPExporter';
 import type { ZIPEntryCompression, ZIPExportProgress, ZIPFrameSerializer } from './types';
 

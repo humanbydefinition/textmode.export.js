@@ -23,12 +23,15 @@ function createHost() {
 		public noLoop(): void {
 			looping = false;
 		}
+
 		public loop(): void {
 			looping = true;
 		}
+
 		public resizeCanvas(_width: number, _height: number): void {
 			resizeSpy();
 		}
+
 		public redraw(): void {
 			seen.push({
 				frameCount: this.frameCount,
@@ -39,34 +42,41 @@ function createHost() {
 			postDraw?.();
 		}
 
-		public get frameCount(): number {
-			return frameCountValue;
-		}
-		public set frameCount(value: number) {
-			frameCountValue = value;
-		}
-		public get millis(): number {
-			return millisValue;
-		}
-		public set millis(value: number) {
-			millisValue = value;
-		}
-		public get secs(): number {
-			return millisValue / 1000;
-		}
-		public set secs(value: number) {
-			millisValue = value * 1000;
-		}
-
 		public isLooping(): boolean {
 			return looping;
 		}
+
 		public deltaTime(): number {
 			return 16.7;
 		}
+
 		public frameRate(fps?: number): number | void {
 			if (fps === undefined) return fpsValue;
 			fpsValue = fps;
+		}
+
+		public get frameCount(): number {
+			return frameCountValue;
+		}
+
+		public set frameCount(value: number) {
+			frameCountValue = value;
+		}
+
+		public get millis(): number {
+			return millisValue;
+		}
+
+		public set millis(value: number) {
+			millisValue = value;
+		}
+
+		public get secs(): number {
+			return millisValue / 1000;
+		}
+
+		public set secs(value: number) {
+			millisValue = value * 1000;
 		}
 	}
 

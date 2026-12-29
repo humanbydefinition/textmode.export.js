@@ -1,4 +1,4 @@
-import { FrameSequenceError, isFrameSequenceAbortError } from '../base/index';
+import { FrameSequenceError, isFrameSequenceAbortError } from '../base';
 import type { ZIPExportErrorCode } from './types';
 
 /**

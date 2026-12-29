@@ -2,7 +2,7 @@
 
 import { describe, expect, it, vi } from 'vitest';
 import type { TextmodeLayer } from 'textmode.js';
-import type { LayerTargetProvider } from '../exporters/base/index';
+import type { LayerTargetProvider } from '../exporters/base';
 import { getExportFormatDefinitions } from './formatRegistry';
 import { EventBus } from './core/EventBus';
 import { ExportService } from './services/ExportService';

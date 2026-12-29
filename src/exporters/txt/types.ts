@@ -1,4 +1,4 @@
-import type { LayerExportOptions } from '../base/index';
+import type { LayerExportOptions } from '../base';
 
 /**
  * Options for exporting the textmode content to TXT format.

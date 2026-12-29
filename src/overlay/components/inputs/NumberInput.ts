@@ -43,7 +43,7 @@ export class NumberInput extends Component<NumberInputProps> {
 		this.props = props;
 	}
 
-	render(): HTMLElement {
+	public render(): HTMLElement {
 		const wrapper = document.createElement('div');
 		wrapper.className = WRAPPER_CLASS;
 
@@ -77,20 +77,7 @@ export class NumberInput extends Component<NumberInputProps> {
 		return wrapper;
 	}
 
-	get inputElement(): HTMLInputElement {
-		return this.input;
-	}
-
-	get value(): string {
-		return this.input.value;
-	}
-
-	set value(next: string) {
-		this.input.value = next;
-		this.updateDisplay();
-	}
-
-	refresh(): void {
+	public refresh(): void {
 		this.updateDisplay();
 	}
 
@@ -258,5 +245,18 @@ export class NumberInput extends Component<NumberInputProps> {
 			window.clearInterval(this.holdIntervalId);
 			this.holdIntervalId = undefined;
 		}
+	}
+
+	public get inputElement(): HTMLInputElement {
+		return this.input;
+	}
+
+	public get value(): string {
+		return this.input.value;
+	}
+
+	public set value(next: string) {
+		this.input.value = next;
+		this.updateDisplay();
 	}
 }

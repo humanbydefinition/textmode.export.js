@@ -1,11 +1,11 @@
 import type { Textmodifier } from 'textmode.js';
 
-import { SVGExporter, type SVGExportOptions } from '../exporters/svg/index';
-import { ImageExporter, type ImageExportOptions } from '../exporters/image/index';
-import { TXTExporter, type TXTExportOptions } from '../exporters/txt/index';
-import { GIFExporter, type GIFExportOptions } from '../exporters/gif/index';
+import { SVGExporter, type SVGExportOptions } from '../exporters/svg';
+import { ImageExporter, type ImageExportOptions } from '../exporters/image';
+import { TXTExporter, type TXTExportOptions } from '../exporters/txt';
+import { GIFExporter, type GIFExportOptions } from '../exporters/gif';
 import { VideoExporter } from '../exporters/video/VideoExporter';
-import type { VideoExportOptions } from '../exporters/video/index';
+import type { VideoExportOptions } from '../exporters/video';
 import {
 	JSONExporter,
 	JSONSequenceExporter,
@@ -13,11 +13,11 @@ import {
 	normalizeJSONSequenceError,
 	type JSONExportOptions,
 	type JSONSequenceExportOptions,
-} from '../exporters/json/index';
-import { ZIPExporter, type ZIPExportOptions } from '../exporters/zip/index';
-import { createExportOverlay } from '../overlay/index';
+} from '../exporters/json';
+import { ZIPExporter, type ZIPExportOptions } from '../exporters/zip';
+import { createExportOverlay } from '../overlay';
 import type { OverlayController } from '../overlay/core/OverlayController';
-import { createLayerTargetProvider, ExclusiveCaptureGate } from '../exporters/base/index';
+import { createLayerTargetProvider, ExclusiveCaptureGate } from '../exporters/base';
 import { normalizeVideoExportError } from '../exporters/video/errors';
 import { normalizeZIPExportError } from '../exporters/zip/errors';
 import type { ExportDefaults, ExportDefaultsPatch, ExportOverlayController, TextmodeExportAPI } from '../types';

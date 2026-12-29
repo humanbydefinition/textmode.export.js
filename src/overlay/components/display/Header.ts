@@ -7,14 +7,7 @@ export class Header extends Component<void> {
 	private static readonly _iconNamespace = 'http://www.w3.org/2000/svg';
 	private _dragHandle?: HTMLButtonElement;
 
-	get dragHandleElement(): HTMLButtonElement {
-		if (!this._dragHandle) {
-			throw new Error('Header drag handle is not mounted yet');
-		}
-		return this._dragHandle;
-	}
-
-	render(): HTMLElement {
+	public render(): HTMLElement {
 		this._dragHandle = undefined;
 		const container = document.createElement('div');
 		container.classList.add(overlayClasses.stack, overlayClasses.stackDense, overlayClasses.header);
@@ -130,5 +123,12 @@ export class Header extends Component<void> {
 		}
 
 		return svg;
+	}
+
+	public get dragHandleElement(): HTMLButtonElement {
+		if (!this._dragHandle) {
+			throw new Error('Header drag handle is not mounted yet');
+		}
+		return this._dragHandle;
 	}
 }

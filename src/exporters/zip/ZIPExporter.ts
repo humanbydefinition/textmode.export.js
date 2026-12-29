@@ -5,7 +5,7 @@ import {
 	FrameSequenceDriver,
 	type FrameSequenceDriverLike,
 	type PostDrawSubscription,
-} from '../base/index';
+} from '../base';
 import { createZIPFrameSerializerRegistry } from './FrameSerializerRegistry';
 import { createZIPAbortError, normalizeZIPExportError, ZIPExportError } from './errors';
 import { ZIPArchiveWriter } from './ZIPArchiveWriter';

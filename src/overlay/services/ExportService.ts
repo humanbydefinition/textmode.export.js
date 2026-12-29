@@ -1,13 +1,13 @@
 import type { ExportFormat } from '../types';
 import type { TextmodeExportAPI } from '../../types';
 import type { OverlayEvents } from '../models/OverlayEvents';
-import type { GIFExportOptions, GIFExportProgress } from '../../exporters/gif/index';
-import type { VideoExportOptions, VideoExportProgress } from '../../exporters/video/index';
-import type { ImageExportOptions } from '../../exporters/image/index';
-import type { SVGExportOptions } from '../../exporters/svg/index';
-import type { TXTExportOptions } from '../../exporters/txt/index';
-import type { JSONExportOptions } from '../../exporters/json/index';
-import { EventBus } from '../core/EventBus';
+import type { GIFExportOptions, GIFExportProgress } from '../../exporters/gif';
+import type { VideoExportOptions, VideoExportProgress } from '../../exporters/video';
+import type { ImageExportOptions } from '../../exporters/image';
+import type { SVGExportOptions } from '../../exporters/svg';
+import type { TXTExportOptions } from '../../exporters/txt';
+import type { JSONExportOptions } from '../../exporters/json';
+import type { EventBus } from '../core/EventBus';
 
 export interface ExportHooks {
 	onGIFProgress?: (progress: GIFExportProgress) => void;

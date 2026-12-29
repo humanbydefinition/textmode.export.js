@@ -13,7 +13,7 @@ export class Container extends Component<void> {
 		this.additionalClasses = additionalClasses;
 	}
 
-	render(): HTMLElement {
+	public render(): HTMLElement {
 		const element = document.createElement('div');
 		const classes = [
 			this.variant === 'stack' ? overlayClasses.stack : undefined,

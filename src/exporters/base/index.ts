@@ -25,10 +25,10 @@ export {
 	createFrameSequenceAbortError,
 	frameTiming,
 	isFrameSequenceAbortError,
-} from './frame-sequence/index';
+} from './frame-sequence';
 export type {
 	FrameSequenceDriverLike,
 	FrameSequenceRenderOptions,
 	FrameSequenceStagingSurface,
 	PostDrawSubscription,
-} from './frame-sequence/index';
+} from './frame-sequence';

@@ -1,6 +1,6 @@
 import type { Textmodifier } from 'textmode.js';
 import type { TextmodeExportAPI } from '../types';
-import type { LayerTargetProvider } from '../exporters/base/index';
+import type { LayerTargetProvider } from '../exporters/base';
 import { OverlayController } from './core/OverlayController';
 import { DefaultsStore } from './config/DefaultsStore';
 import { getExportFormatDefinitions } from './formatRegistry';

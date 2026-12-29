@@ -1,12 +1,11 @@
-import type { ImageExportOptions } from './exporters/image/index';
-import type { TXTExportOptions } from './exporters/txt/index';
-import type { SVGExportOptions } from './exporters/svg/index';
-import type { GIFExportOptions } from './exporters/gif/index';
-import type { VideoExportOptions } from './exporters/video/index';
-import type { JSONExportOptions } from './exporters/json/index';
-import type { JSONSequenceExportOptions } from './exporters/json/index';
+import type { ImageExportOptions } from './exporters/image';
+import type { TXTExportOptions } from './exporters/txt';
+import type { SVGExportOptions } from './exporters/svg';
+import type { GIFExportOptions } from './exporters/gif';
+import type { VideoExportOptions } from './exporters/video';
+import type { JSONExportOptions, JSONSequenceExportOptions } from './exporters/json';
 import type { TextmodeDocumentJSON } from '@textmode/document';
-import type { ZIPExportOptions } from './exporters/zip/index';
+import type { ZIPExportOptions } from './exporters/zip';
 
 /**
  * Default TXT export fields controlled by the export overlay.
@@ -260,7 +259,6 @@ export interface ExportOverlayController {
 export interface TextmodeExportAPI {
 	/**
 	 * Controller for managing the export overlay UI visibility at runtime.
-	 *
 	 *
 	 * @category Overlay
 	 */
