@@ -10,7 +10,7 @@ export class JSONDataExtractor extends DataExtractor {
 	/**
 	 * Extracts all base-layer cell data needed for JSON export.
 	 *
-	 * @param target The resolved layer target to extract data from
+	 * @param target - The resolved layer target to extract data from
 	 * @returns Row-major cell data for the current base layer
 	 */
 	public _extractCellData(target: ResolvedLayerExportTarget): JSONCellData[] {

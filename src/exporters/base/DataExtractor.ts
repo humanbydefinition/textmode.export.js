@@ -9,7 +9,7 @@ export class DataExtractor {
 	/**
 	 * Extracts pixel data from all framebuffers needed for export
 	 *
-	 * @param framebuffer The conversion pipeline containing framebuffers
+	 * @param framebuffer - The conversion pipeline containing framebuffers
 	 * @returns Object containing all pixel data arrays
 	 */
 	public _extractFramebufferData(framebuffer: TextmodeFramebuffer): FramebufferData {
@@ -23,8 +23,8 @@ export class DataExtractor {
 	/**
 	 * Gets the raw encoded character value from character framebuffer pixels.
 	 *
-	 * @param characterPixels Character framebuffer pixel data
-	 * @param pixelIndex Index in the pixel array (already multiplied by 4 for RGBA)
+	 * @param characterPixels - Character framebuffer pixel data
+	 * @param pixelIndex - Index in the pixel array (already multiplied by 4 for RGBA)
 	 * @returns Raw encoded character value
 	 */
 	public _getEncodedCharacterValue(characterPixels: Uint8Array, pixelIndex: number): number {
@@ -38,8 +38,8 @@ export class DataExtractor {
 	/**
 	 * Gets character index from character framebuffer pixels.
 	 *
-	 * @param characterPixels Character framebuffer pixel data
-	 * @param pixelIndex Index in the pixel array (already multiplied by 4 for RGBA)
+	 * @param characterPixels - Character framebuffer pixel data
+	 * @param pixelIndex - Index in the pixel array (already multiplied by 4 for RGBA)
 	 * @returns Raw encoded character value
 	 */
 	public _getCharacterIndex(characterPixels: Uint8Array, pixelIndex: number): number {
@@ -49,8 +49,8 @@ export class DataExtractor {
 	/**
 	 * Extracts per-cell transform flags from the character framebuffer.
 	 *
-	 * @param characterPixels Character framebuffer pixel data
-	 * @param pixelIndex Index in the pixel array (already multiplied by 4 for RGBA)
+	 * @param characterPixels - Character framebuffer pixel data
+	 * @param pixelIndex - Index in the pixel array (already multiplied by 4 for RGBA)
 	 * @returns Decoded transform flags and rotation
 	 */
 	public _extractCellTransform(

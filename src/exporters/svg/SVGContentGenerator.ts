@@ -26,7 +26,7 @@ export class SVGContentGenerator {
 	/**
 	 * Generates the SVG header with metadata
 	 *
-	 * @param gridInfo Grid dimensions
+	 * @param gridInfo - Grid dimensions
 	 * @returns SVG header string
 	 */
 	public _generateSVGHeader(gridInfo: TextmodeGrid): string {
@@ -46,8 +46,8 @@ export class SVGContentGenerator {
 	/**
 	 * Generates SVG transform attribute string
 	 *
-	 * @param cellData Cell data with transform information
-	 * @param gridInfo Grid information for center calculations
+	 * @param cellData - Cell data with transform information
+	 * @param gridInfo - Grid information for center calculations
 	 * @returns Transform attribute string or empty string
 	 */
 	private _generateTransformAttribute(cellData: SVGCellData, gridInfo: TextmodeGrid): string {
@@ -77,9 +77,9 @@ export class SVGContentGenerator {
 	/**
 	 * Generates background rectangle for a cell
 	 *
-	 * @param cellData Cell data
-	 * @param gridInfo Grid information
-	 * @param options SVG generation options
+	 * @param cellData - Cell data
+	 * @param gridInfo - Grid information
+	 * @param options - SVG generation options
 	 * @returns Background rectangle SVG string or empty string
 	 */
 	private _generateCellBackground(
@@ -100,10 +100,10 @@ export class SVGContentGenerator {
 	/**
 	 * Generates character path element for a cell
 	 *
-	 * @param cellData Cell data
-	 * @param gridInfo Grid information
-	 * @param fontInfo Font information
-	 * @param options SVG generation options
+	 * @param cellData - Cell data
+	 * @param gridInfo - Grid information
+	 * @param fontInfo - Font information
+	 * @param options - SVG generation options
 	 * @returns Character path SVG string
 	 */
 	private _generateCharacterPath(
@@ -138,10 +138,10 @@ export class SVGContentGenerator {
 	/**
 	 * Generates complete SVG content for a single cell
 	 *
-	 * @param cellData Cell data
-	 * @param gridInfo Grid information
-	 * @param fontInfo Font information
-	 * @param options SVG generation options
+	 * @param cellData - Cell data
+	 * @param gridInfo - Grid information
+	 * @param fontInfo - Font information
+	 * @param options - SVG generation options
 	 * @returns Complete cell SVG content
 	 */
 	public _generateCellContent(
@@ -196,10 +196,10 @@ export class SVGContentGenerator {
 	/**
 	 * Generates the complete SVG content from cell data
 	 *
-	 * @param cellDataArray Array of cell data
-	 * @param grid Grid information
-	 * @param fontInfo Font information
-	 * @param options SVG generation options
+	 * @param cellDataArray - Array of cell data
+	 * @param grid - Grid information
+	 * @param fontInfo - Font information
+	 * @param options - SVG generation options
 	 * @returns Complete SVG string
 	 */
 	public _generateSVGContent(
@@ -226,7 +226,7 @@ export class SVGContentGenerator {
 	/**
 	 * Optimizes SVG content by removing empty elements and unnecessary whitespace
 	 *
-	 * @param svgContent Raw SVG content
+	 * @param svgContent - Raw SVG content
 	 * @returns Optimized SVG content
 	 */
 	public _optimizeSVGContent(svgContent: string): string {

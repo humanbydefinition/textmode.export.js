@@ -188,7 +188,7 @@ export interface ExportOverlayController {
 	 * Moves the export overlay to a custom canvas-relative placement and
 	 * remembers that placement for future sessions on the same origin.
 	 *
-	 * @param position Canvas-relative overlay offsets in CSS pixels.
+	 * @param position - Canvas-relative overlay offsets in CSS pixels.
 	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/overlayPosition/sketch.js}
@@ -202,7 +202,7 @@ export interface ExportOverlayController {
 	 * option patches are pushed into mounted blades; top-level `format` updates
 	 * the overlay's selected export format immediately.
 	 *
-	 * @param patch Partial defaults to merge per format.
+	 * @param patch - Partial defaults to merge per format.
 	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/defaults/sketch.js}
@@ -228,7 +228,7 @@ export interface ExportOverlayController {
 	 * If a format is specified, only that format is reset; otherwise all
 	 * formats are restored.
 	 *
-	 * @param format Optional format to reset. Omit to reset all.
+	 * @param format - Optional format to reset. Omit to reset all.
 	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/defaults/sketch.js}
@@ -267,7 +267,7 @@ export interface TextmodeExportAPI {
 	/**
 	 * Saves the current canvas content to an image file *(`'png'` by default)*.
 	 *
-	 * @param options Export options.
+	 * @param options - Export options.
 	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/canvasStills/sketch.js}
@@ -291,7 +291,7 @@ export interface TextmodeExportAPI {
 	/**
 	 * Copies the current canvas to the user's clipboard as an image.
 	 *
-	 * @param options Export options.
+	 * @param options - Export options.
 	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/canvasStills/sketch.js}
@@ -307,7 +307,7 @@ export interface TextmodeExportAPI {
 	 * `layer` selects the layer and defaults to the base layer. SVG export requires
 	 * every exported layer to use a `TextmodeFont`; tileset layers cause an error.
 	 *
-	 * @param options Export options.
+	 * @param options - Export options.
 	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/svgExport/sketch.js}
@@ -320,7 +320,7 @@ export interface TextmodeExportAPI {
 	/**
 	 * Downloads the selected layer's text content as a plain-text file.
 	 *
-	 * @param options Export options.
+	 * @param options - Export options.
 	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/layerTargets/sketch.js}
@@ -336,7 +336,7 @@ export interface TextmodeExportAPI {
 	 * `layer` selects the layer and defaults to the base layer. SVG export requires
 	 * every exported layer to use a `TextmodeFont`; tileset layers cause an error.
 	 *
-	 * @param options Export options.
+	 * @param options - Export options.
 	 * @returns The SVG content representing the artwork.
 	 *
 	 * @example
@@ -356,7 +356,7 @@ export interface TextmodeExportAPI {
 	/**
 	 * Produces the selected layer's text content as a string.
 	 *
-	 * @param options Export options.
+	 * @param options - Export options.
 	 * @returns The textual representation of the artwork.
 	 *
 	 * @example
@@ -373,7 +373,7 @@ export interface TextmodeExportAPI {
 	 * blending, and transforms. With textmode.js 0.20.0-beta.3 or later, the
 	 * export includes explicit layer names.
 	 *
-	 * @param options Export options.
+	 * @param options - Export options.
 	 * @returns The JSON document representing the selected layer or layer stack.
 	 *
 	 * @example
@@ -394,7 +394,7 @@ export interface TextmodeExportAPI {
 	/**
 	 * Produces the full layer stack as a v4 JSON document string by default.
 	 *
-	 * @param options Export options.
+	 * @param options - Export options.
 	 * @returns Serialized JSON string for the selected layer or layer stack.
 	 *
 	 * @example
@@ -414,7 +414,7 @@ export interface TextmodeExportAPI {
 	/**
 	 * Downloads the full layer stack as a v4 JSON document by default.
 	 *
-	 * @param options Export options.
+	 * @param options - Export options.
 	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/jsonDocument/sketch.js}
@@ -453,7 +453,7 @@ export interface TextmodeExportAPI {
 	/**
 	 * Records an animated GIF and saves it to disk.
 	 *
-	 * @param options Export options.
+	 * @param options - Export options.
 	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/gifExport/sketch.js}
@@ -477,7 +477,7 @@ export interface TextmodeExportAPI {
 	/**
 	 * Captures a video and saves it to disk *(`'mp4'` by default)*.
 	 *
-	 * @param options Export options.
+	 * @param options - Export options.
 	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/videoExport/sketch.js}
@@ -534,7 +534,7 @@ export interface TextmodeExportAPI {
 	 * The archive contains a versioned manifest followed by one-based, zero-padded frame files. ZIP export is available
 	 * through code only and does not appear in the export overlay.
 	 *
-	 * @param options Required archive format, deterministic capture controls, and per-frame exporter options.
+	 * @param options - Required archive format, deterministic capture controls, and per-frame exporter options.
 	 * @returns A promise that resolves after the archive download is initiated.
 	 * @throws {Error} When validation, capture, serialization, archive writing, or download fails.
 	 *
@@ -562,7 +562,7 @@ export interface TextmodeExportAPI {
 	 * Peak memory includes the completed ZIP because this method returns a `Blob`; individual uncompressed frame
 	 * payloads are serialized and released sequentially.
 	 *
-	 * @param options Required archive format, deterministic capture controls, and per-frame exporter options.
+	 * @param options - Required archive format, deterministic capture controls, and per-frame exporter options.
 	 * @returns The completed `application/zip` blob.
 	 * @throws {Error} When validation, capture, serialization, archive writing, or cancellation fails.
 	 *

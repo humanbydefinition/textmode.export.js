@@ -113,8 +113,8 @@ export const ExportPlugin: TextmodePlugin = {
 	/**
 	 * Installs the export plugin into a Textmodifier instance
 	 *
-	 * @param textmodifier The Textmodifier instance
-	 * @param api The plugin API
+	 * @param textmodifier - The Textmodifier instance
+	 * @param api - The plugin API
 	 * @returns A cleanup function that releases the mounted overlay and its post-draw subscription.
 	 */
 	install(textmodifier, api: TextmodePluginContext): () => void {
