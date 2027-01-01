@@ -169,23 +169,51 @@ export interface VideoExportProgress {
 /**
  * Options for capturing deterministic textmode frames as MP4 or WebM video.
  *
+ * Properties are grouped by setup step:
+ *
+ * - **Output file:** Select the container, filename and save destination.
+ * - **Frame capture:** Set timing and resolution and prepare each frame.
+ * - **Encoding:** Balance encoder preferences, image quality and transparency.
+ * - **Progress & cancellation:** Track the recording, enable diagnostics or cancel the operation.
+ *
  * @category Video export
+ * @categoryDescription Output file
+ * Configure output file.
+ *
+ * @categoryDescription Frame capture
+ * Configure frame capture.
+ *
+ * @categoryDescription Encoding
+ * Configure encoding.
+ *
+ * @categoryDescription Progress & cancellation
+ * Configure progress & cancellation.
+ *
+ * @showCategories
  */
 export interface VideoExportOptions {
 	/**
 	 * Target filename without extension. Defaults to an auto-generated value.
+	 *
+	 * @category Output file
 	 */
 	filename?: string;
 	/**
 	 * Video container format. Defaults to `'mp4'`.
+	 *
+	 * @category Output file
 	 */
 	format?: VideoExportFormat;
 	/**
 	 * Desired total number of frames to capture. Defaults to `300`.
+	 *
+	 * @category Frame capture
 	 */
 	frameCount?: number;
 	/**
 	 * Target frame rate for the export, in frames per second. Defaults to `60`.
+	 *
+	 * @category Frame capture
 	 */
 	frameRate?: number;
 	/**
@@ -193,6 +221,8 @@ export interface VideoExportOptions {
 	 *
 	 * Named levels map one-to-one to Mediabunny's qualitative levels and produce content-dependent file sizes. Use the
 	 * object form to request a positive target bitrate in bits per second and an optional bitrate mode.
+	 *
+	 * @category Encoding
 	 */
 	quality?: VideoQuality;
 	/**
@@ -200,6 +230,8 @@ export interface VideoExportOptions {
 	 *
 	 * `'file-system'` opens a save picker and streams directly to the selected file when the File System Access API is
 	 * available. `toVideoBlob()` always returns an in-memory blob and does not use this setting.
+	 *
+	 * @category Output file
 	 */
 	destination?: VideoSaveDestination;
 	/**
@@ -207,6 +239,8 @@ export interface VideoExportOptions {
 	 *
 	 * Browsers may ignore this hint. `'prefer-hardware'` can be faster on supported devices; `'prefer-software'` can be
 	 * more predictable but slower. `'no-preference'` lets the browser choose.
+	 *
+	 * @category Encoding
 	 */
 	hardwareAcceleration?: VideoHardwareAcceleration;
 	/**
@@ -215,30 +249,44 @@ export interface VideoExportOptions {
 	 * Key frames are independently decodable frames used for seeking and recovery. Shorter intervals improve seeking
 	 * responsiveness but increase file size. Longer intervals can shrink files but make seeking less precise.
 	 * Use `0` to request every frame as a key frame.
+	 *
+	 * @category Encoding
 	 */
 	keyFrameInterval?: number;
 	/**
 	 * Pixel density used during export. Defaults to `1` so video dimensions match the logical canvas size.
+	 *
+	 * @category Frame capture
 	 */
 	pixelDensity?: number;
 	/**
 	 * Abort signal for cancelling an in-progress export.
+	 *
+	 * @category Progress & cancellation
 	 */
 	signal?: AbortSignal;
 	/**
 	 * Prepares external media before each deterministic frame is redrawn.
+	 *
+	 * @category Frame capture
 	 */
 	prepareFrame?: PrepareExportFrame;
 	/**
 	 * When `true`, attempts to preserve alpha data in WebM recordings. MP4 exports reject this option.
+	 *
+	 * @category Encoding
 	 */
 	transparent?: boolean;
 	/**
 	 * Progress callback invoked throughout the recording lifecycle.
+	 *
+	 * @category Progress & cancellation
 	 */
 	onProgress?: (progress: VideoExportProgress) => void;
 	/**
 	 * Enables verbose logging. Defaults to `false`.
+	 *
+	 * @category Progress & cancellation
 	 */
 	debugLogging?: boolean;
 }

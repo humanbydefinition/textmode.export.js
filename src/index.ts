@@ -5,42 +5,48 @@
  *
  * ## Choose an output
  *
- * Use **canvas capture** for the rendered image on screen: PNG, JPEG, WebP,
- * GIF, and video preserve compositing, filters, shaders, and post-processing.
+ * Use **canvas capture** for the composited result on screen: PNG, JPEG, and
+ * WebP stills include compositing, filters, shaders, and post-processing; GIF
+ * and video also capture deterministic frame sequences.
  * Use **layer data export** when the artwork should stay editable or machine
- * readable: TXT reads the selected layer, SVG includes all managed layers by
- * default, and JSON can describe either the selected layer or the full stack.
+ * readable: TXT reads one selected layer, while SVG and JSON can represent
+ * multiple layers. SVG includes all managed layers by default, and JSON can
+ * describe either the selected layer or the full stack.
  *
- * Start with {@link ExportPlugin}, then call the helpers added to your sketch
- * or use the built-in export overlay. For recipes and format trade-offs, read
+ * Start with {@link ExportPlugin}, then call the methods on
+ * {@link TextmodeExportAPI} or control the built-in export overlay through
+ * {@link ExportOverlayController}. For recipes and format trade-offs, read
  * the [Exporting guide](/docs/exporting).
  *
- * @categoryDescription Workflow
- * Install the plugin and use the export helpers added to a textmode.js sketch.
+ * @categoryDescription Core workflow
+ * Install the plugin and find the operations it adds to the sketch.
  *
  * @categoryDescription Canvas capture
- * Export a still image from the rendered canvas.
+ * Choose the image format, scale and filename for a still.
  *
  * @categoryDescription GIF export
- * Capture deterministic frames and encode an animated GIF.
+ * Set GIF timing, repetition and progress callbacks.
  *
  * @categoryDescription Video export
- * Capture deterministic frames and encode MP4 or WebM video with Mediabunny.
- *
- * @categoryDescription JSON frame-sequence export
- * Capture deterministic frames as a single JSON document.
- *
- * @categoryDescription ZIP frame-sequence export
- * Capture deterministic PNG, JPEG, WebP, SVG, or TXT frames in a code-only ZIP archive.
+ * Choose a container, encoding policy and destination, then track progress.
  *
  * @categoryDescription Layer data export
- * Export selected-layer text as TXT or selected-layer or full-stack vector data as SVG.
+ * Select layers and configure text or vector output.
  *
  * @categoryDescription JSON document data
- * Export selected-layer or full-stack document data as JSON.
+ * Describe the layer stack, color representation and glyph sources.
+ *
+ * @categoryDescription JSON frame-sequence export
+ * Configure a sequence in one JSON document and handle progress or errors.
+ *
+ * @categoryDescription ZIP frame-sequence export
+ * Choose a frame format and handle archive progress or errors.
  *
  * @categoryDescription Overlay
- * Configure and control the built-in export overlay.
+ * Show the export controls and place them on screen.
+ *
+ * @categoryDescription Overlay defaults
+ * Choose the initial format and settings for the export controls.
  *
  * @showCategories
  */
@@ -100,12 +106,15 @@ export type {
 export type { LayerExportOptions } from './exporters/base';
 
 /**
- * Default export plugin instance for the standard textmode.js workflow.
+ * Install the export plugin on a textmode.js sketch.
+ *
+ * The plugin adds the {@link TextmodeExportAPI} methods and the
+ * `t.exportOverlay` controls to that sketch.
  *
  * @example
  * {@includeCode ../examples/ExportPlugin/init/sketch.js}
  *
- * @category Workflow
+ * @category Core workflow
  */
 export const ExportPlugin: TextmodePlugin = {
 	name: packageJson.name,

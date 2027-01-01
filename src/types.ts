@@ -10,7 +10,7 @@ import type { ZIPExportOptions } from './exporters/zip';
 /**
  * Default TXT export fields controlled by the export overlay.
  *
- * @category Overlay
+ * @category Overlay defaults
  */
 export type TXTOverlayDefaults = Pick<TXTExportOptions, 'preserveTrailingSpaces' | 'emptyCharacter'>;
 
@@ -18,14 +18,14 @@ export type TXTOverlayDefaults = Pick<TXTExportOptions, 'preserveTrailingSpaces'
  * Default JSON export fields controlled by the export overlay. JSON exports
  * include all layers by default.
  *
- * @category Overlay
+ * @category Overlay defaults
  */
 export type JSONOverlayDefaults = Pick<JSONExportOptions, 'target' | 'pretty' | 'includeMetadata' | 'colorMode'>;
 
 /**
  * Default image export fields controlled by the export overlay.
  *
- * @category Overlay
+ * @category Overlay defaults
  */
 export type ImageOverlayDefaults = Pick<ImageExportOptions, 'format' | 'scale'>;
 
@@ -34,7 +34,7 @@ export type ImageOverlayDefaults = Pick<ImageExportOptions, 'format' | 'scale'>;
  * target is `'all'`; `resetDefaults('svg')` restores that value. Set
  * `target: 'selected'` to keep the legacy single-layer SVG in the overlay.
  *
- * @category Overlay
+ * @category Overlay defaults
  */
 export type SVGOverlayDefaults = Pick<
 	SVGExportOptions,
@@ -44,14 +44,14 @@ export type SVGOverlayDefaults = Pick<
 /**
  * Default GIF export fields controlled by the export overlay.
  *
- * @category Overlay
+ * @category Overlay defaults
  */
 export type GIFOverlayDefaults = Pick<GIFExportOptions, 'frameCount' | 'frameRate' | 'scale' | 'repeat'>;
 
 /**
  * Default video export fields controlled by the export overlay.
  *
- * @category Overlay
+ * @category Overlay defaults
  */
 export type VideoOverlayDefaults = Pick<
 	VideoExportOptions,
@@ -68,7 +68,7 @@ export type VideoOverlayDefaults = Pick<
  * {@link ExportOverlayController.getDefaults} and
  * {@link ExportOverlayController.setDefaults}.
  *
- * @category Overlay
+ * @category Overlay defaults
  */
 export interface ExportDefaults {
 	/**
@@ -90,12 +90,12 @@ export interface ExportDefaults {
  * format's curated defaults. Top-level `format` changes the overlay's selected
  * format. Omitted keys keep their current value.
  *
- * @category Overlay
- *
  * @example
  * ```ts
  * t.exportOverlay.setDefaults({ format: 'image', image: { scale: 2 }, gif: { frameRate: 30 } });
  * ```
+ *
+ * @category Overlay defaults
  */
 export type ExportDefaultsPatch = {
 	format?: ExportDefaults['format'];
@@ -128,70 +128,100 @@ export interface ExportOverlayPositionInput {
 }
 
 /**
- * Controller for managing the export overlay UI visibility at runtime.
+ * Control the visibility, placement and defaults of the built-in export overlay.
+ *
+ * Access the controller through `t.exportOverlay` on a sketch that installed
+ * {@link ExportPlugin}.
  *
  * @category Overlay
+ *
+ * @categoryDescription Visibility
+ * Check or change whether the controls are visible.
+ *
+ * @categoryDescription Position
+ * Read, change or reset the position of the controls.
+ *
+ * @categoryDescription Overlay defaults
+ * Read, update or reset format settings.
+ *
+ * @showCategories
  */
 export interface ExportOverlayController {
 	/**
-	 * Shows the export overlay UI.
+	 * Show the export overlay UI.
 	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/init/sketch.js}
+	 *
+	 * @category Visibility
 	 */
 	show(): void;
 
 	/**
-	 * Hides the export overlay UI.
+	 * Hide the export overlay UI.
 	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/init/sketch.js}
+	 *
+	 * @category Visibility
 	 */
 	hide(): void;
 
 	/**
-	 * Toggles the export overlay UI visibility.
+	 * Toggle the export overlay UI visibility.
 	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/init/sketch.js}
+	 *
+	 * @category Visibility
 	 */
 	toggle(): void;
 
 	/**
-	 * Checks if the export overlay is currently visible.
+	 * Check whether the export overlay is currently visible.
+	 *
+	 * @returns `true` when the overlay is visible; `false` otherwise.
 	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/init/sketch.js}
+	 *
+	 * @category Visibility
 	 */
 	isVisible(): boolean;
 
 	/**
-	 * Restores the export overlay to its default canvas-relative placement and
-	 * clears any remembered placement.
+	 * Restore the export overlay to its default canvas-relative placement and
+	 * clear any remembered placement.
 	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/overlayPosition/sketch.js}
+	 *
+	 * @category Position
 	 */
 	resetPosition(): void;
 
 	/**
-	 * Reads the current export overlay placement.
+	 * Read the current export overlay placement.
 	 *
 	 * @returns The current canvas-relative overlay placement state.
 	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/overlayPosition/sketch.js}
+	 *
+	 * @category Position
 	 */
 	getPosition(): Readonly<ExportOverlayPosition>;
 
 	/**
-	 * Moves the export overlay to a custom canvas-relative placement and
-	 * remembers that placement for future sessions on the same origin.
+	 * Move the export overlay to a custom canvas-relative placement and
+	 * remember that placement for future sessions on the same origin.
 	 *
 	 * @param position - Canvas-relative overlay offsets in CSS pixels.
 	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/overlayPosition/sketch.js}
+	 *
+	 * @category Position
 	 */
 	setPosition(position: ExportOverlayPositionInput): void;
 
@@ -206,6 +236,8 @@ export interface ExportOverlayController {
 	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/defaults/sketch.js}
+	 *
+	 * @category Overlay defaults
 	 */
 	setDefaults(patch: ExportDefaultsPatch): void;
 
@@ -219,6 +251,8 @@ export interface ExportOverlayController {
 	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/defaults/sketch.js}
+	 *
+	 * @category Overlay defaults
 	 */
 	getDefaults(): Readonly<ExportDefaults>;
 
@@ -244,6 +278,8 @@ export interface ExportOverlayController {
 	 * // Reset all formats
 	 * t.exportOverlay.resetDefaults();
 	 * ```
+	 *
+	 * @category Overlay defaults
 	 */
 	resetDefaults(format?: keyof ExportDefaults): void;
 }
@@ -251,58 +287,88 @@ export interface ExportOverlayController {
 /**
  * Runtime export helpers that `ExportPlugin` attaches to the `Textmodifier` instance.
  *
- * @category Workflow
+ * Access these helpers on the sketch instance, for example `t.saveCanvas()`.
+ * Exporters that target layers read the layer stack from the sketch they
+ * were installed on.
+ *
+ * @category Core workflow
+ *
+ * @categoryDescription Canvas capture
+ * Copy the rendered canvas, save a still or return an image blob.
+ *
+ * @categoryDescription GIF export
+ * Save an animated GIF or return its blob.
+ *
+ * @categoryDescription Video export
+ * Save a video or return encoded video data as a blob.
+ *
+ * @categoryDescription Layer data export
+ * Read or save text and SVG from the selected layer or supported stack.
+ *
+ * @categoryDescription JSON document data
+ * Get a document object, serialize it or save it as JSON.
+ *
+ * @categoryDescription JSON frame-sequence export
+ * Save a JSON sequence or return it as a blob.
+ *
+ * @categoryDescription ZIP frame-sequence export
+ * Save a ZIP archive or return its blob.
+ *
+ * @categoryDescription Overlay
+ * Access the sketch's export controls.
  *
  * @example
  * {@includeCode ../examples/ExportPlugin/layerTargets/sketch.js}
+ *
+ * @showCategories
  */
 export interface TextmodeExportAPI {
 	/**
-	 * Controller for managing the export overlay UI visibility at runtime.
+	 * Access the sketch's export controls.
 	 *
 	 * @category Overlay
 	 */
 	exportOverlay: ExportOverlayController;
 
 	/**
-	 * Saves the current canvas content to an image file *(`'png'` by default)*.
+	 * Save the current canvas content to an image file *(`'png'` by default)*.
 	 *
 	 * @param options - Export options.
 	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/canvasStills/sketch.js}
-	 *
 	 *
 	 * @category Canvas capture
 	 */
 	saveCanvas(options?: ImageExportOptions): Promise<void>;
 
 	/**
-	 * Generates the current canvas as an image blob without downloading it.
+	 * Generate the current canvas as an image blob without downloading it.
+	 *
+	 * @param options - Export options.
+	 * @returns An image blob of the current canvas.
 	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/canvasStills/sketch.js}
-	 *
 	 *
 	 * @category Canvas capture
 	 */
 	toImageBlob(options?: ImageExportOptions): Promise<Blob>;
 
 	/**
-	 * Copies the current canvas to the user's clipboard as an image.
+	 * Copy the current canvas to the user's clipboard as an image.
 	 *
 	 * @param options - Export options.
 	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/canvasStills/sketch.js}
 	 *
-	 *
 	 * @category Canvas capture
 	 */
 	copyCanvas(options?: ImageExportOptions): Promise<void>;
 
 	/**
-	 * Downloads all managed layers as an SVG file by default.
+	 * Download all managed layers as an SVG file by default.
 	 * Pass `target: 'selected'` to keep the legacy single-layer output. In that mode,
 	 * `layer` selects the layer and defaults to the base layer. SVG export requires
 	 * every exported layer to use a `TextmodeFont`; tileset layers cause an error.
@@ -312,26 +378,24 @@ export interface TextmodeExportAPI {
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/svgExport/sketch.js}
 	 *
-	 *
 	 * @category Layer data export
 	 */
 	saveSVG(options?: SVGExportOptions): void;
 
 	/**
-	 * Downloads the selected layer's text content as a plain-text file.
+	 * Download the selected layer's text content as a plain-text file.
 	 *
 	 * @param options - Export options.
 	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/layerTargets/sketch.js}
 	 *
-	 *
 	 * @category Layer data export
 	 */
 	saveStrings(options?: TXTExportOptions): void;
 
 	/**
-	 * Generates SVG markup for all managed layers by default.
+	 * Generate SVG markup for all managed layers by default.
 	 * Pass `target: 'selected'` to keep the legacy single-layer output. In that mode,
 	 * `layer` selects the layer and defaults to the base layer. SVG export requires
 	 * every exported layer to use a `TextmodeFont`; tileset layers cause an error.
@@ -348,13 +412,12 @@ export interface TextmodeExportAPI {
 	 * const selected = t.toSVG({ target: 'selected', layer: detailLayer });
 	 * ```
 	 *
-	 *
 	 * @category Layer data export
 	 */
 	toSVG(options?: SVGExportOptions): string;
 
 	/**
-	 * Produces the selected layer's text content as a string.
+	 * Produce the selected layer's text content as a string.
 	 *
 	 * @param options - Export options.
 	 * @returns The textual representation of the artwork.
@@ -362,13 +425,12 @@ export interface TextmodeExportAPI {
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/layerTargets/sketch.js}
 	 *
-	 *
 	 * @category Layer data export
 	 */
 	toString(options?: TXTExportOptions): string;
 
 	/**
-	 * Produces a 4.2.0 document with a nonempty frames array. The full layer stack
+	 * Produce a 4.2.0 document with a nonempty frames array. The full layer stack
 	 * is included by default. Selected layers retain their visibility, opacity,
 	 * blending, and transforms. With textmode.js 0.20.0-beta.3 or later, the
 	 * export includes explicit layer names.
@@ -386,13 +448,12 @@ export interface TextmodeExportAPI {
 	 * console.log(document.frames[0].layers[0].name); // 'Background'
 	 * ```
 	 *
-	 *
 	 * @category JSON document data
 	 */
 	toJSON(options?: JSONExportOptions): TextmodeDocumentJSON;
 
 	/**
-	 * Produces the full layer stack as a v4 JSON document string by default.
+	 * Produce the full layer stack as a v4 JSON document string by default.
 	 *
 	 * @param options - Export options.
 	 * @returns Serialized JSON string for the selected layer or layer stack.
@@ -406,13 +467,12 @@ export interface TextmodeExportAPI {
 	 * const stackJson = t.toJSONString(); // The full layer stack is the default.
 	 * ```
 	 *
-	 *
 	 * @category JSON document data
 	 */
 	toJSONString(options?: JSONExportOptions): string;
 
 	/**
-	 * Downloads the full layer stack as a v4 JSON document by default.
+	 * Download the full layer stack as a v4 JSON document by default.
 	 *
 	 * @param options - Export options.
 	 *
@@ -425,13 +485,15 @@ export interface TextmodeExportAPI {
 	 * t.saveJSON({ filename: 'stack' }); // The full layer stack is the default.
 	 * ```
 	 *
-	 *
 	 * @category JSON document data
 	 */
 	saveJSON(options?: JSONExportOptions): void;
 
 	/**
 	 * Capture a fixed-rate sequence as one JSON blob.
+	 *
+	 * @param options - Export options.
+	 * @returns The completed JSON sequence blob.
 	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/jsonSequence/sketch.js}
@@ -443,6 +505,8 @@ export interface TextmodeExportAPI {
 	/**
 	 * Capture and download a fixed-rate JSON sequence.
 	 *
+	 * @param options - Export options.
+	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/jsonSequence/sketch.js}
 	 *
@@ -451,31 +515,32 @@ export interface TextmodeExportAPI {
 	saveJSONSequence(options?: JSONSequenceExportOptions): Promise<void>;
 
 	/**
-	 * Records an animated GIF and saves it to disk.
+	 * Record an animated GIF and save it to disk.
 	 *
 	 * @param options - Export options.
 	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/gifExport/sketch.js}
 	 *
-	 *
 	 * @category GIF export
 	 */
 	saveGIF(options?: GIFExportOptions): Promise<void>;
 
 	/**
-	 * Generates an animated GIF blob without downloading it.
+	 * Generate an animated GIF blob without downloading it.
+	 *
+	 * @param options - Export options.
+	 * @returns An animated GIF blob.
 	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/gifExport/sketch.js}
-	 *
 	 *
 	 * @category GIF export
 	 */
 	toGIFBlob(options?: GIFExportOptions): Promise<Blob>;
 
 	/**
-	 * Captures a video and saves it to disk *(`'mp4'` by default)*.
+	 * Capture a video and save it to disk *(`'mp4'` by default)*.
 	 *
 	 * @param options - Export options.
 	 *
@@ -510,26 +575,27 @@ export interface TextmodeExportAPI {
 	 * });
 	 * ```
 	 *
-	 *
 	 * @category Video export
 	 */
 	saveVideo(options?: VideoExportOptions): Promise<void>;
 
 	/**
-	 * Generates an in-memory video blob without downloading it.
+	 * Generate an in-memory video blob without downloading it.
 	 *
 	 * `destination` is only used by {@link saveVideo}; this method always buffers and returns a `Blob`.
 	 *
+	 * @param options - Export options.
+	 * @returns Encoded video data as a blob.
+	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/videoExport/sketch.js}
-	 *
 	 *
 	 * @category Video export
 	 */
 	toVideoBlob(options?: VideoExportOptions): Promise<Blob>;
 
 	/**
-	 * Captures and downloads a deterministic frame sequence as a ZIP archive.
+	 * Capture and download a deterministic frame sequence as a ZIP archive.
 	 *
 	 * The archive contains a versioned manifest followed by one-based, zero-padded frame files. ZIP export is available
 	 * through code only and does not appear in the export overlay.
@@ -537,8 +603,6 @@ export interface TextmodeExportAPI {
 	 * @param options - Required archive format, deterministic capture controls, and per-frame exporter options.
 	 * @returns A promise that resolves after the archive download is initiated.
 	 * @throws {Error} When validation, capture, serialization, archive writing, or download fails.
-	 *
-	 * @category ZIP frame-sequence export
 	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/zipSequence/sketch.js}
@@ -553,11 +617,13 @@ export interface TextmodeExportAPI {
 	 *     frameOptions: { scale: 2 },
 	 * });
 	 * ```
+	 *
+	 * @category ZIP frame-sequence export
 	 */
 	saveZip(options: ZIPExportOptions): Promise<void>;
 
 	/**
-	 * Captures a deterministic frame sequence as an in-memory ZIP archive without downloading it.
+	 * Capture a deterministic frame sequence as an in-memory ZIP archive without downloading it.
 	 *
 	 * Peak memory includes the completed ZIP because this method returns a `Blob`; individual uncompressed frame
 	 * payloads are serialized and released sequentially.
@@ -566,8 +632,6 @@ export interface TextmodeExportAPI {
 	 * @returns The completed `application/zip` blob.
 	 * @throws {Error} When validation, capture, serialization, archive writing, or cancellation fails.
 	 *
-	 * @category ZIP frame-sequence export
-	 *
 	 * @example
 	 * {@includeCode ../examples/ExportPlugin/zipSequence/sketch.js}
 	 *
@@ -575,6 +639,8 @@ export interface TextmodeExportAPI {
 	 * ```ts
 	 * const archive = await t.toZipBlob({ format: 'svg', frameCount: 60, frameRate: 24 });
 	 * ```
+	 *
+	 * @category ZIP frame-sequence export
 	 */
 	toZipBlob(options: ZIPExportOptions): Promise<Blob>;
 }
