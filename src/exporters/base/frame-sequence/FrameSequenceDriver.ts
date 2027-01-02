@@ -1,8 +1,8 @@
 import type { Textmodifier } from 'textmode.js';
-import { createFrameSequenceAbortError } from './errors.js';
-import { frameTiming } from './FrameSchedule.js';
-import type { FrameSequenceRenderOptions, FrameSequenceStagingSurface, PostDrawSubscription } from './types.js';
-import { withAbortableFrameTimeout } from './withAbortableTimeout.js';
+import { createFrameSequenceAbortError } from './errors';
+import { frameTiming } from './FrameSchedule';
+import type { FrameSequenceRenderOptions, FrameSequenceStagingSurface, PostDrawSubscription } from './types';
+import { withAbortableFrameTimeout } from './withAbortableTimeout';
 
 const FRAME_RENDER_TIMEOUT_MS = 30_000;
 
@@ -40,7 +40,20 @@ interface FrameRenderRequest {
 	reject(error: unknown): void;
 }
 
-/** Drives deterministic export frames through public textmode.js lifecycle APIs. */
+/**
+ * Drives deterministic export frames through public textmode.js lifecycle APIs.
+ *
+ * Timing contract: `frameCount`/`millis`/`secs` are shadowed with own accessor
+ * properties backed by the synthetic timeline, `deltaTime()`/`frameRate()` are
+ * shadowed with deterministic values, and `resizeCanvas` is swallowed for the
+ * duration of the export. Snapshots capture own-property presence and
+ * descriptors before shadowing, and the `finally` block always restores them
+ * (deleting shadows that did not exist before, so prototype accessors apply
+ * again), restores the original target frame rate, and resumes the original
+ * looping state — on success, capture failure, and abort alike. This adapter
+ * is covered by `FrameSequenceDriver.test.ts`; no core extension point is
+ * needed while these restoration guarantees hold.
+ */
 export class FrameSequenceDriver {
 	public readonly canvas: HTMLCanvasElement;
 
@@ -185,7 +198,7 @@ export class FrameSequenceDriver {
 		return canvas;
 	}
 
-	private _captureMethodSnapshots(): Array<MethodSnapshot<MethodKey>> {
+	private _captureMethodSnapshots(): MethodSnapshot<MethodKey>[] {
 		return (['deltaTime', 'frameRate', 'resizeCanvas'] as const).map((key) => ({
 			key,
 			hadOwnProperty: Object.prototype.hasOwnProperty.call(this._textmodifier, key),
@@ -243,7 +256,7 @@ export class FrameSequenceDriver {
 		this._textmodifier.resizeCanvas = () => undefined;
 	}
 
-	private _restoreMethods(snapshots: Array<MethodSnapshot<MethodKey>>): void {
+	private _restoreMethods(snapshots: MethodSnapshot<MethodKey>[]): void {
 		const textmodifier = this._textmodifier as unknown as Record<MethodKey, unknown>;
 		for (const snapshot of snapshots) {
 			if (snapshot.hadOwnProperty) textmodifier[snapshot.key] = snapshot.value;

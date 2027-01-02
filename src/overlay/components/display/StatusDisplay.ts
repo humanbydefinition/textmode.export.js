@@ -1,5 +1,5 @@
-import { Component } from '../base/Component.js';
-import { overlayClasses } from '../../utils/classes.js';
+import { Component } from '../base/Component';
+import { overlayClasses } from '../../utils/classes';
 
 export type StatusVariant = 'neutral' | 'active' | 'alert';
 
@@ -26,7 +26,7 @@ export class StatusDisplay extends Component<StatusDisplayProps> {
 		this.props = props;
 	}
 
-	render(): HTMLElement {
+	public render(): HTMLElement {
 		this.container = document.createElement('div');
 		this.container.classList.add(overlayClasses.status);
 		if (this.props.context === 'gif') {
@@ -49,7 +49,7 @@ export class StatusDisplay extends Component<StatusDisplayProps> {
 		return this.container;
 	}
 
-	setMessage(message: string, variant: StatusVariant = 'neutral'): void {
+	public setMessage(message: string, variant: StatusVariant = 'neutral'): void {
 		this.messageElement.textContent = message;
 		this.applyVariant(variant);
 	}

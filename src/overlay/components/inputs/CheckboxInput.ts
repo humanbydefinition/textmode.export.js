@@ -1,5 +1,5 @@
-import { Component } from '../base/Component.js';
-import { overlayClasses } from '../../utils/classes.js';
+import { Component } from '../base/Component';
+import { overlayClasses } from '../../utils/classes';
 
 export interface CheckboxInputProps {
 	id?: string;
@@ -20,7 +20,7 @@ export class CheckboxInput extends Component<CheckboxInputProps> {
 		this.props = props;
 	}
 
-	render(): HTMLElement {
+	public render(): HTMLElement {
 		this.labelElement = document.createElement('label');
 		this.labelElement.classList.add(overlayClasses.checkbox);
 
@@ -42,18 +42,6 @@ export class CheckboxInput extends Component<CheckboxInputProps> {
 		return this.labelElement;
 	}
 
-	get inputElement(): HTMLInputElement {
-		return this.checkbox;
-	}
-
-	get checked(): boolean {
-		return this.checkbox.checked;
-	}
-
-	set checked(value: boolean) {
-		this.checkbox.checked = value;
-	}
-
 	protected override _onUnmount(): void {
 		this.checkbox.removeEventListener('change', this.handleChange);
 	}
@@ -68,5 +56,17 @@ export class CheckboxInput extends Component<CheckboxInputProps> {
 		if (this.labelElement.lastElementChild) {
 			this.labelElement.lastElementChild.textContent = props.label;
 		}
+	}
+
+	public get inputElement(): HTMLInputElement {
+		return this.checkbox;
+	}
+
+	public get checked(): boolean {
+		return this.checkbox.checked;
+	}
+
+	public set checked(value: boolean) {
+		this.checkbox.checked = value;
 	}
 }

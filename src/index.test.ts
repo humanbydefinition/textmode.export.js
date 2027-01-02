@@ -1,11 +1,11 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { TextmodePluginContext, Textmodifier } from 'textmode.js';
-import { ExportPlugin } from './index.js';
-import { TextmodeExportController } from './runtime/TextmodeExportController.js';
-import { ZIPExporter } from './exporters/zip/index.js';
-import { GIFExporter } from './exporters/gif/index.js';
-import { VideoExporter } from './exporters/video/VideoExporter.js';
+import { ExportPlugin } from '../src';
+import { TextmodeExportController } from './runtime/TextmodeExportController';
+import { ZIPExporter } from './exporters/zip';
+import { GIFExporter } from './exporters/gif';
+import { VideoExporter } from './exporters/video/VideoExporter';
 
 function createMockTextmodifier(): Textmodifier {
 	const canvas = document.createElement('canvas');
@@ -39,13 +39,13 @@ describe('ExportPlugin', () => {
 	afterEach(() => vi.restoreAllMocks());
 
 	it('registers all 18 export extension methods and overlay getter', async () => {
-		const definedExtensions: Array<{
+		const definedExtensions: {
 			target: string;
 			name: string;
 			descriptor: PropertyDescriptor;
 			isAccessor: boolean;
-		}> = [];
-		const postDrawHooks: Array<() => void> = [];
+		}[] = [];
+		const postDrawHooks: (() => void)[] = [];
 
 		const mockContext: TextmodePluginContext = {
 			defineExtension: vi.fn((target: string, name: string, descriptor: unknown) => {

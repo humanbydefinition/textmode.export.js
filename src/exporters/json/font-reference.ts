@@ -7,13 +7,16 @@ const references = new WeakMap<TextmodeFontSourceData, TextmodeDocumentFontRefer
 /**
  * Identify a loaded font once per immutable source and return an independent reference.
  *
- * @category JSON document data
- * @see {@link https://code.textmode.art/api/textmode.export.js/functions/getFontReference | getFontReference API reference}
+ * @param font - Loaded font whose source bytes identify it in the document.
+ * @returns A copy of the font reference that you can edit without changing the cached identity.
+ *
  * @example
  * ```ts
  * const reference = getFontReference(await t.loadFont('font.ttf'));
  * console.log(reference.id);
  * ```
+ *
+ * @category JSON document data
  */
 export function getFontReference(font: TextmodeFont): TextmodeDocumentFontReference {
 	const candidate = font as unknown as { sourceData?: { copyBytes?: unknown; copyTilePixels?: unknown } };

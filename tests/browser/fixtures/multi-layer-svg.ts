@@ -1,7 +1,7 @@
 import { LayerBlendMode, textmode } from 'textmode.js';
 import type { TextmodeLayer, Textmodifier } from 'textmode.js';
-import { ExportPlugin } from '../../../src/index.js';
-import type { SVGExportOptions, SVGExportTarget } from '../../../src/exporters/svg/types.js';
+import { ExportPlugin } from '../../../src/index';
+import type { SVGExportOptions, SVGExportTarget } from '../../../src/exporters/svg/types';
 
 interface CaptureResult {
 	width: number;

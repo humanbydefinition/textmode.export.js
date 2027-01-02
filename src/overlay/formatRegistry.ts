@@ -1,9 +1,8 @@
-import { GIFBlade, ImageBlade, JSONBlade, SVGBlade, TextBlade, VideoBlade } from './blades/index.js';
-import type { ExportFormat } from './types.js';
-import type { FormatDefinition } from './models/FormatDefinition.js';
-import type { LayerTargetProvider } from '../exporters/base/index.js';
-import type { ExportDefaults } from './types.js';
-import { createExportDefaults } from './config/ExportDefaults.js';
+import { GIFBlade, ImageBlade, JSONBlade, SVGBlade, TextBlade, VideoBlade } from './blades';
+import type { ExportDefaults, ExportFormat } from './types';
+import type { FormatDefinition } from './models/FormatDefinition';
+import type { LayerTargetProvider } from '../exporters/base';
+import { createExportDefaults } from './config/ExportDefaults';
 
 export type ExportDefaultsProvider = <TFormat extends ExportFormat>(format: TFormat) => ExportDefaults[TFormat];
 
@@ -17,7 +16,7 @@ export function getExportFormatDefinitions(
 	getDefaults: ExportDefaultsProvider = createStandaloneDefaultsProvider(),
 	videoDimensionsProvider?: () => { width: number; height: number },
 	videoDimensionsTarget?: Element
-): ReadonlyArray<FormatDefinition<ExportFormat>> {
+): readonly FormatDefinition<ExportFormat>[] {
 	return [
 		{
 			format: 'txt',

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
 import { describe, expect, it } from 'vitest';
-import { CURATED_DEFAULTS } from './ExportDefaults.js';
+import { CURATED_DEFAULTS } from './ExportDefaults';
 
 describe('CURATED_DEFAULTS', () => {
 	it('defines the default selected export format', () => {

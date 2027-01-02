@@ -1,12 +1,10 @@
-import type { ImageExportOptions, ImageFormat } from '../../exporters/image/index.js';
-import { IMAGE_EXTENSIONS } from '../../exporters/image/index.js';
-import { overlayClasses } from '../utils/classes.js';
-import { SelectInput } from '../components/inputs/SelectInput.js';
-import { NumberInput } from '../components/inputs/NumberInput.js';
-import { Field } from '../components/base/Field.js';
-import { Container } from '../components/base/Container.js';
-import type { BladeConfig } from './Blade.js';
-import { Blade } from './Blade.js';
+import { IMAGE_EXTENSIONS, type ImageExportOptions, type ImageFormat } from '../../exporters/image';
+import { overlayClasses } from '../utils/classes';
+import { SelectInput } from '../components/inputs/SelectInput';
+import { NumberInput } from '../components/inputs/NumberInput';
+import { Field } from '../components/base/Field';
+import { Container } from '../components/base/Container';
+import { Blade } from './Blade';
 
 export class ImageBlade extends Blade<ImageExportOptions> {
 	private formatSelect = this._manageComponent(
@@ -28,11 +26,7 @@ export class ImageBlade extends Blade<ImageExportOptions> {
 		})
 	);
 
-	constructor(config: BladeConfig<ImageExportOptions>) {
-		super(config);
-	}
-
-	render(): HTMLElement {
+	public render(): HTMLElement {
 		const container = document.createElement('div');
 		container.classList.add(overlayClasses.stack);
 
@@ -59,7 +53,7 @@ export class ImageBlade extends Blade<ImageExportOptions> {
 		return container;
 	}
 
-	getOptions(): ImageExportOptions {
+	public getOptions(): ImageExportOptions {
 		const parsedScale = Number.parseFloat(this.scaleInput.value);
 		return {
 			format: this.formatSelect.value,
@@ -67,17 +61,17 @@ export class ImageBlade extends Blade<ImageExportOptions> {
 		};
 	}
 
-	setDefaults(values: Partial<ImageExportOptions>): void {
+	public setDefaults(values: Partial<ImageExportOptions>): void {
 		Object.assign(this._config.defaultOptions, values);
 		this.reset();
 	}
 
-	reset(): void {
+	public reset(): void {
 		this.applyDefaults();
 		this.scaleInput.refresh();
 	}
 
-	validate(): boolean {
+	public validate(): boolean {
 		const scale = Number.parseFloat(this.scaleInput.value);
 		return Number.isFinite(scale) && scale > 0;
 	}

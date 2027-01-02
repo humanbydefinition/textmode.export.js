@@ -2,7 +2,7 @@
 
 import type { Textmodifier } from 'textmode.js';
 import { afterEach, beforeEach, describe, expect, it, type Mock, vi } from 'vitest';
-import { FrameSequenceDriver, type FrameSequenceError, type PostDrawSubscription } from '../base/index.js';
+import { FrameSequenceDriver, type FrameSequenceError, type PostDrawSubscription } from '../base';
 
 type PostDrawHook = Parameters<PostDrawSubscription>[0];
 
@@ -103,7 +103,7 @@ describe('FrameSequenceDriver', () => {
 			width: 320,
 			height: 240,
 		});
-		const frames: Array<{ frameIndex: number; frameCount: number; millis: number; secs: number }> = [];
+		const frames: { frameIndex: number; frameCount: number; millis: number; secs: number }[] = [];
 
 		await driver._render({
 			frameCount: 2,

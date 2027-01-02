@@ -6,8 +6,8 @@ export class FileHandler {
 	/**
 	 * Downloads content as a file
 	 *
-	 * @param blob The content to download
-	 * @param filename The filename to use for the downloaded file
+	 * @param blob - The content to download
+	 * @param filename - The filename to use for the downloaded file
 	 */
 	public _downloadFile(blob: Blob, filename: string | undefined, extension?: `.${string}`): void {
 		const sanitizedFilename = extension
@@ -28,4 +28,4 @@ export class FileHandler {
 		}
 	}
 }
-import { FilenamePolicy } from './FilenamePolicy.js';
+import { FilenamePolicy } from './FilenamePolicy';

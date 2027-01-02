@@ -1,7 +1,7 @@
-import type { FramebufferData, SVGCellData, CellTransform, CellPosition } from './types.js';
-import { DataExtractor } from '../base/index.js';
+import type { FramebufferData, SVGCellData, CellTransform, CellPosition } from './types';
+import { DataExtractor } from '../base';
 import type { TextmodeGrid } from 'textmode.js';
-import { pixelsToRGBA } from '../../utils/pixels.js';
+import { pixelsToRGBA } from '../../utils/pixels';
 
 /**
  * Extracts and processes data from framebuffers for SVG generation.
@@ -11,9 +11,9 @@ export class SVGDataExtractor extends DataExtractor {
 	/**
 	 * Calculates cell position information
 	 *
-	 * @param x Grid X coordinate
-	 * @param y Grid Y coordinate
-	 * @param gridInfo Grid information
+	 * @param x - Grid X coordinate
+	 * @param y - Grid Y coordinate
+	 * @param gridInfo - Grid information
 	 * @returns Position data object
 	 */
 	private _calculateCellPosition(x: number, y: number, gridInfo: TextmodeGrid): CellPosition {
@@ -28,8 +28,8 @@ export class SVGDataExtractor extends DataExtractor {
 	/**
 	 * Processes all grid cells and extracts SVG cell data
 	 *
-	 * @param framebufferData Raw pixel data from framebuffers
-	 * @param grid Grid information
+	 * @param framebufferData - Raw pixel data from framebuffers
+	 * @param grid - Grid information
 	 * @returns Array of SVG cell data objects
 	 */
 	public _extractSVGCellData(framebufferData: FramebufferData, grid: TextmodeGrid): SVGCellData[] {

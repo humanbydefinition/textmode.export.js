@@ -1,11 +1,10 @@
-import type { GIFExportOptions, GIFExportProgress, GIFRecordingState } from '../../exporters/gif/index.js';
-import { overlayClasses } from '../utils/classes.js';
-import { NumberInput } from '../components/inputs/NumberInput.js';
-import { Field } from '../components/base/Field.js';
-import { Container } from '../components/base/Container.js';
-import { StatusDisplay } from '../components/display/StatusDisplay.js';
-import type { BladeConfig } from './Blade.js';
-import { Blade } from './Blade.js';
+import type { GIFExportOptions, GIFExportProgress, GIFRecordingState } from '../../exporters/gif';
+import { overlayClasses } from '../utils/classes';
+import { NumberInput } from '../components/inputs/NumberInput';
+import { Field } from '../components/base/Field';
+import { Container } from '../components/base/Container';
+import { StatusDisplay } from '../components/display/StatusDisplay';
+import { Blade, type BladeConfig } from './Blade';
 
 export class GIFBlade extends Blade<GIFExportOptions> {
 	private frameCountInput = this._manageComponent(
@@ -57,7 +56,7 @@ export class GIFBlade extends Blade<GIFExportOptions> {
 		super(config, { recording: true });
 	}
 
-	render(): HTMLElement {
+	public render(): HTMLElement {
 		const container = document.createElement('div');
 		container.classList.add(overlayClasses.stack);
 
@@ -108,7 +107,7 @@ export class GIFBlade extends Blade<GIFExportOptions> {
 		return container;
 	}
 
-	getOptions(): GIFExportOptions {
+	public getOptions(): GIFExportOptions {
 		const defaults = this._config.defaultOptions;
 		return {
 			frameCount: this.safeParseInt(this.frameCountInput.value, defaults.frameCount ?? 300),
@@ -118,18 +117,18 @@ export class GIFBlade extends Blade<GIFExportOptions> {
 		};
 	}
 
-	setDefaults(values: Partial<GIFExportOptions>): void {
+	public setDefaults(values: Partial<GIFExportOptions>): void {
 		Object.assign(this._config.defaultOptions, values);
 		this.reset();
 	}
 
-	reset(): void {
+	public reset(): void {
 		this.recordingState = 'idle';
 		this.applyDefaults();
 		this.setRecordingState('idle');
 	}
 
-	validate(): boolean {
+	public validate(): boolean {
 		const parsedFrameCount = Number.parseInt(this.frameCountInput.value, 10);
 		const parsedFrameRate = Number.parseInt(this.frameRateInput.value, 10);
 		const parsedScale = Number.parseFloat(this.scaleInput.value);
@@ -143,11 +142,11 @@ export class GIFBlade extends Blade<GIFExportOptions> {
 		);
 	}
 
-	isRecording(): boolean {
+	public isRecording(): boolean {
 		return this.recordingState === 'recording' || this.recordingState === 'encoding';
 	}
 
-	setRecordingState(state: GIFRecordingState, progress?: GIFExportProgress): void {
+	public setRecordingState(state: GIFRecordingState, progress?: GIFExportProgress): void {
 		this.recordingState = state;
 		const disabled = state === 'recording' || state === 'encoding';
 		this.frameCountInput.inputElement.disabled = disabled;
@@ -189,7 +188,7 @@ export class GIFBlade extends Blade<GIFExportOptions> {
 		}
 	}
 
-	handleProgress(progress: GIFExportProgress): void {
+	public handleProgress(progress: GIFExportProgress): void {
 		if ((progress.state === 'recording' || progress.state === 'encoding') && progress.totalFrames) {
 			const action = progress.state === 'recording' ? 'recording' : 'encoding';
 			this.status.setMessage(`${action} ${progress.frameIndex ?? 0}/${progress.totalFrames}`, 'active');

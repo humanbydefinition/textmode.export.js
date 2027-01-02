@@ -1,8 +1,8 @@
 // Main exports for the SVG export module
-export { SVGExporter } from './SVGExporter.js';
-export { SVGDataExtractor } from './SVGDataExtractor.js';
-export { SVGContentGenerator } from './SVGContentGenerator.js';
-export { SVGPathGenerator } from './SVGPathGenerator.js';
+export { SVGExporter } from './SVGExporter';
+export { SVGDataExtractor } from './SVGDataExtractor';
+export { SVGContentGenerator } from './SVGContentGenerator';
+export { SVGPathGenerator } from './SVGPathGenerator';
 
 // Export types
 export type {
@@ -16,4 +16,4 @@ export type {
 	CellPosition,
 	CellTransform,
 	GlyphPath,
-} from './types.js';
+} from './types';

@@ -1,23 +1,23 @@
-export { DataExtractor } from './DataExtractor.js';
-export { FileHandler } from './FileHandler.js';
-export { FilenamePolicy } from './FilenamePolicy.js';
-export { getEncodedGlyphValueFromColor, resolveGlyphByEncodedValue } from './CharacterResolver.js';
+export { DataExtractor } from './DataExtractor';
+export { FileHandler } from './FileHandler';
+export { FilenamePolicy } from './FilenamePolicy';
+export { getEncodedGlyphValueFromColor, resolveGlyphByEncodedValue } from './CharacterResolver';
 export {
 	createLayerTargetProvider,
 	getLayerTargetId,
 	getLayerTargetOptions,
 	resolveLayerExportTarget,
 	resolveLayerStackExportTargets,
-} from './LayerTarget.js';
-export { LAYER_BLEND_MODE_NAMES, getLayerBlendModeName } from './LayerBlendModeNames.js';
+} from './LayerTarget';
+export { LAYER_BLEND_MODE_NAMES, getLayerBlendModeName } from './LayerBlendModeNames';
 export type {
 	LayerExportOptions,
 	LayerTargetOption,
 	LayerTargetProvider,
 	ResolvedLayerExportTarget,
 	ResolvedLayerStackExportTarget,
-} from './LayerTarget.js';
-export type { ExportFrameContext, PrepareExportFrame } from './FramePreparation.js';
+} from './LayerTarget';
+export type { ExportFrameContext, PrepareExportFrame } from './FramePreparation';
 export {
 	ExclusiveCaptureGate,
 	FrameSequenceDriver,
@@ -25,10 +25,10 @@ export {
 	createFrameSequenceAbortError,
 	frameTiming,
 	isFrameSequenceAbortError,
-} from './frame-sequence/index.js';
+} from './frame-sequence';
 export type {
 	FrameSequenceDriverLike,
 	FrameSequenceRenderOptions,
 	FrameSequenceStagingSurface,
 	PostDrawSubscription,
-} from './frame-sequence/index.js';
+} from './frame-sequence';

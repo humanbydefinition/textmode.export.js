@@ -7,10 +7,10 @@ import {
 	FrameSequenceError,
 	isFrameSequenceAbortError,
 	type PostDrawSubscription,
-} from '../base/index.js';
-import { createVideoEncodingPlan } from './VideoEncodingPolicy.js';
-import { VideoRecorder, type VideoOutputDestination } from './VideoRecorder.js';
-import { normalizeVideoExportError, VideoExportError } from './errors.js';
+} from '../base';
+import { createVideoEncodingPlan } from './VideoEncodingPolicy';
+import { VideoRecorder, type VideoOutputDestination } from './VideoRecorder';
+import { normalizeVideoExportError, VideoExportError } from './errors';
 import type {
 	VideoBitrateMode,
 	VideoExportFormat,
@@ -19,7 +19,7 @@ import type {
 	VideoHardwareAcceleration,
 	VideoQuality,
 	VideoQualityLevel,
-} from './types.js';
+} from './types';
 
 const DEFAULT_FRAME_RATE = 60;
 const DEFAULT_FRAME_COUNT = 300;
@@ -180,16 +180,18 @@ export class VideoExporter {
 		filename: string,
 		mimeType: string
 	): Promise<Extract<VideoOutputDestination, { kind: 'stream' }>> {
-		type WritableFile = {
+		interface WritableFile {
 			write(data: StreamTargetChunk): Promise<void>;
 			close(): Promise<void>;
 			abort(reason?: unknown): Promise<void>;
-		};
-		type SaveFileHandle = { createWritable(): Promise<WritableFile> };
+		}
+		interface SaveFileHandle {
+			createWritable(): Promise<WritableFile>;
+		}
 		const host = globalThis as typeof globalThis & {
 			showSaveFilePicker?: (options: {
 				suggestedName: string;
-				types: Array<{ description: string; accept: Record<string, string[]> }>;
+				types: { description: string; accept: Record<string, string[]> }[];
 			}) => Promise<SaveFileHandle>;
 		};
 		if (!host.showSaveFilePicker) {

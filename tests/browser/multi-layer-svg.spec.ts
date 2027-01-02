@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { unzipSync } from 'fflate';
 import type { TextmodeLayer, Textmodifier } from 'textmode.js';
-import type { SVGExportOptions, SVGExportTarget } from '../../src/exporters/svg/types.js';
+import type { SVGExportOptions, SVGExportTarget } from '../../src/exporters/svg/types';
 
 interface BrowserCapture {
 	width: number;

@@ -1,7 +1,6 @@
 import { LayerBlendMode, type TextmodeGrid } from 'textmode.js';
-import type { ResolvedLayerStackExportTarget } from '../base/index.js';
-import { getLayerBlendModeName } from '../base/index.js';
-import type { RGBA } from './types.js';
+import { getLayerBlendModeName, type ResolvedLayerStackExportTarget } from '../base';
+import type { RGBA } from './types';
 
 export interface SVGStackLayerContent {
 	target: ResolvedLayerStackExportTarget;
@@ -92,7 +91,7 @@ function transformedGridPath(target: ResolvedLayerStackExportTarget, canvasHeigh
 	const sin = Math.sin(angle);
 	const centerX = target.grid.width / 2;
 	const centerY = target.grid.height / 2;
-	const corners: Array<[number, number]> = [
+	const corners: [number, number][] = [
 		[0, 0],
 		[target.grid.width, 0],
 		[target.grid.width, target.grid.height],

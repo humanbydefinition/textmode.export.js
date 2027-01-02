@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { FilenamePolicy } from './FilenamePolicy.js';
+import { FilenamePolicy } from './FilenamePolicy';
 
 describe('FilenamePolicy', () => {
 	const createdAt = new Date('2026-08-28T12:34:56.000Z');

@@ -1,5 +1,5 @@
-import { IMAGE_MIME_TYPES, type ImageExportOptions, type ImageGenerationOptions } from './types.js';
-import { FileHandler } from '../base/index.js';
+import { IMAGE_MIME_TYPES, type ImageExportOptions, type ImageGenerationOptions } from './types';
+import { FileHandler } from '../base';
 
 /**
  * Main image exporter for the textmode.js library.
@@ -10,7 +10,7 @@ export class ImageExporter {
 	/**
 	 * Applies default values to image export options
 	 *
-	 * @param options User-provided options
+	 * @param options - User-provided options
 	 * @returns Complete options with defaults applied
 	 */
 	private _applyDefaultOptions(options: ImageExportOptions): ImageGenerationOptions {
@@ -24,7 +24,7 @@ export class ImageExporter {
 	/**
 	 * Validates export options and browser support
 	 *
-	 * @param options The options to validate
+	 * @param options - The options to validate
 	 * @throws {Error} If options are invalid or the format is not supported
 	 */
 	private _validateOptions(options: ImageGenerationOptions): void {
@@ -36,8 +36,8 @@ export class ImageExporter {
 	/**
 	 * Generates image blob from textmode rendering without saving to file
 	 *
-	 * @param canvas The canvas data containing the rendered textmode graphics
-	 * @param options Export options
+	 * @param canvas - The canvas data containing the rendered textmode graphics
+	 * @param options - Export options
 	 * @returns Promise that resolves to a Blob containing the image data
 	 */
 	public async _generateImageBlob(canvas: HTMLCanvasElement, options: ImageGenerationOptions): Promise<Blob> {
@@ -74,8 +74,8 @@ export class ImageExporter {
 	/**
 	 * Exports image to a downloadable file
 	 *
-	 * @param canvas The canvas data containing the rendered textmode graphics
-	 * @param options Export options
+	 * @param canvas - The canvas data containing the rendered textmode graphics
+	 * @param options - Export options
 	 */
 	public async _saveImage(canvas: HTMLCanvasElement, options: ImageExportOptions = {}): Promise<void> {
 		const _options = this._applyDefaultOptions(options);
@@ -96,8 +96,8 @@ export class ImageExporter {
 	/**
 	 * Copies the generated image to the clipboard using the modern Clipboard API
 	 *
-	 * @param canvas The source canvas element
-	 * @param options Export options
+	 * @param canvas - The source canvas element
+	 * @param options - Export options
 	 */
 	public async _copyImageToClipboard(canvas: HTMLCanvasElement, options: ImageExportOptions = {}): Promise<void> {
 		if (

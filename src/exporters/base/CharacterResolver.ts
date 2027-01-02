@@ -1,19 +1,19 @@
-type ResolvableGlyph = {
+interface ResolvableGlyph {
 	character: string;
 	color: [number, number, number];
 	glyphData?: unknown;
-};
+}
 
-type ResolvableFont = {
+interface ResolvableFont {
 	characters: readonly ResolvableGlyph[];
-};
+}
 
 const resolverCache = new WeakMap<ResolvableFont, Map<number, ResolvableGlyph>>();
 
 /**
  * Converts a normalized glyph identity color into the framebuffer value used by textmode.js.
  *
- * @param color Normalized RGB glyph identity color
+ * @param color - Normalized RGB glyph identity color
  * @returns Encoded framebuffer character value
  */
 export function getEncodedGlyphValueFromColor(color: [number, number, number]): number {
@@ -29,8 +29,8 @@ export function getEncodedGlyphValueFromColor(color: [number, number, number]): 
  * This resolver builds the inverse map from `font.characters[*].color` so JSON, SVG,
  * and TXT exports all decode glyph identity through the same contract.
  *
- * @param font Textmode font or tileset with character metadata
- * @param encodedValue Raw encoded framebuffer character value
+ * @param font - Textmode font or tileset with character metadata
+ * @param encodedValue - Raw encoded framebuffer character value
  * @returns Matching glyph, or undefined if the value does not map to a known glyph
  */
 export function resolveGlyphByEncodedValue(font: ResolvableFont, encodedValue: number): ResolvableGlyph | undefined {

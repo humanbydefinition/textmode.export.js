@@ -8,12 +8,8 @@ export class StateManager<TState extends object> {
 		this._state = initial;
 	}
 
-	get snapshot(): Readonly<TState> {
-		return Object.freeze({ ...this._state });
-	}
-
 	public _set(partial: Partial<TState>): void {
-		const keys = Object.keys(partial) as Array<keyof TState>;
+		const keys = Object.keys(partial) as (keyof TState)[];
 		if (keys.length === 0) {
 			return;
 		}
@@ -33,6 +29,7 @@ export class StateManager<TState extends object> {
 			try {
 				listener(snapshot);
 			} catch (error) {
+				// eslint-disable-next-line no-console -- Isolate subscriber failures in overlay state updates.
 				console.error('[textmode-export] State listener failed', error);
 			}
 		}
@@ -52,5 +49,9 @@ export class StateManager<TState extends object> {
 		for (const listener of [...this._listeners]) {
 			listener(snapshot);
 		}
+	}
+
+	public get snapshot(): Readonly<TState> {
+		return Object.freeze({ ...this._state });
 	}
 }

@@ -1,5 +1,5 @@
-export { ZIPExporter } from './ZIPExporter.js';
-export { ZIPExportError } from './errors.js';
+export { ZIPExporter } from './ZIPExporter';
+export { ZIPExportError } from './errors';
 export type {
 	ZIPCaptureOptions,
 	ZIPExportErrorCode,
@@ -8,4 +8,4 @@ export type {
 	ZIPExportState,
 	ZIPFrameFormat,
 	ZIPFrameOptionsMap,
-} from './types.js';
+} from './types';

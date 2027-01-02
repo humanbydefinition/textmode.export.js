@@ -2,56 +2,51 @@
 
 import type { Textmodifier } from 'textmode.js';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { TextmodeExportAPI } from '../../types.js';
-import type { BladeCapabilities, BladeConfig } from '../blades/index.js';
-import { Blade } from '../blades/index.js';
-import { DefaultsStore } from '../config/DefaultsStore.js';
-import type { FormatDefinition } from '../models/FormatDefinition.js';
-import type { OverlayEvents } from '../models/OverlayEvents.js';
-import { PositionService } from '../services/PositionService.js';
-import type { ExportFormat, ExportOptionsMap } from '../types.js';
-import { overlayClasses } from '../utils/classes.js';
-import type { EventBus } from './EventBus.js';
-import { OverlayController } from './OverlayController.js';
+import type { TextmodeExportAPI } from '../../types';
+import { Blade, type BladeConfig } from '../blades';
+import { DefaultsStore } from '../config/DefaultsStore';
+import type { FormatDefinition } from '../models/FormatDefinition';
+import type { OverlayEvents } from '../models/OverlayEvents';
+import { PositionService } from '../services/PositionService';
+import type { ExportFormat, ExportOptionsMap } from '../types';
+import { overlayClasses } from '../utils/classes';
+import type { EventBus } from './EventBus';
+import { OverlayController } from './OverlayController';
 
 class TestBlade extends Blade<Record<string, unknown>> {
-	resetCount = 0;
-	progressCount = 0;
+	public resetCount = 0;
+	public progressCount = 0;
 
-	constructor(config: BladeConfig<Record<string, unknown>>, capabilities?: Partial<BladeCapabilities>) {
-		super(config, capabilities);
-	}
-
-	render(): HTMLElement {
+	public render(): HTMLElement {
 		return document.createElement('div');
 	}
 
-	getOptions(): Record<string, unknown> {
+	public getOptions(): Record<string, unknown> {
 		return { ...this._config.defaultOptions };
 	}
 
-	setDefaults(values: Record<string, unknown>): void {
+	public setDefaults(values: Record<string, unknown>): void {
 		Object.assign(this._config.defaultOptions, values);
 		this.reset();
 	}
 
-	reset(): void {
+	public reset(): void {
 		this.resetCount += 1;
 	}
 
-	validate(): boolean {
+	public validate(): boolean {
 		return true;
 	}
 
-	isRecording(): boolean {
+	public isRecording(): boolean {
 		return false;
 	}
 
-	setRecordingState(): void {
+	public setRecordingState(): void {
 		// Test double
 	}
 
-	handleProgress(): void {
+	public handleProgress(): void {
 		this.progressCount += 1;
 	}
 }
@@ -141,7 +136,7 @@ function createHarness(
 			blades.set(format, blade);
 			return blade as unknown as Blade<ExportOptionsMap[ExportFormat]>;
 		},
-	})) satisfies Array<FormatDefinition<ExportFormat>>;
+	})) satisfies FormatDefinition<ExportFormat>[];
 
 	const controller = new OverlayController(createTextmodifier(), createExportAPI(), defaultsStore, definitions);
 	controller._mount();

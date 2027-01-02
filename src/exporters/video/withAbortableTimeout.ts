@@ -1,4 +1,4 @@
-import { createAbortError, createTimeoutError } from './errors.js';
+import { createAbortError, createTimeoutError } from './errors';
 
 export function withAbortableTimeout<T>(
 	promise: Promise<T>,

@@ -1,4 +1,4 @@
-import { createFrameSequenceAbortError, createFrameSequenceTimeoutError } from './errors.js';
+import { createFrameSequenceAbortError, createFrameSequenceTimeoutError } from './errors';
 
 export function withAbortableFrameTimeout<T>(
 	promise: Promise<T>,

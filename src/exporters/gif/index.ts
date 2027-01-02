@@ -1,3 +1,3 @@
-export { GIFExporter } from './GIFExporter.js';
+export { GIFExporter } from './GIFExporter';
 
-export type { GIFExportOptions, GIFExportProgress, GIFGenerationOptions, GIFRecordingState } from './types.js';
+export type { GIFExportOptions, GIFExportProgress, GIFGenerationOptions, GIFRecordingState } from './types';

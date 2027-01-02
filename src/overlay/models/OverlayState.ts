@@ -1,6 +1,6 @@
-import type { ExportFormat } from '../types.js';
-import type { GIFExportProgress, GIFRecordingState } from '../../exporters/gif/index.js';
-import type { VideoExportProgress, VideoRecordingState } from '../../exporters/video/index.js';
+import type { ExportFormat } from '../types';
+import type { GIFExportProgress, GIFRecordingState } from '../../exporters/gif';
+import type { VideoExportProgress, VideoRecordingState } from '../../exporters/video';
 
 export interface RecordingStateSnapshot {
 	gif: GIFRecordingState;

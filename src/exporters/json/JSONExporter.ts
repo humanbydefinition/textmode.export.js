@@ -5,27 +5,25 @@ import {
 	resolveLayerStackExportTargets,
 	type ResolvedLayerExportTarget,
 	type ResolvedLayerStackExportTarget,
-} from '../base/index.js';
-import { getFontReference } from './font-reference.js';
-import { getTilesetReference, isTilesetAtlas } from './tileset-reference.js';
-import { JSONDataExtractor } from './JSONDataExtractor.js';
+} from '../base';
+import { getFontReference } from './font-reference';
+import { getTilesetReference, isTilesetAtlas } from './tileset-reference';
+import { JSONDataExtractor } from './JSONDataExtractor';
 import packageJson from '../../../package.json' with { type: 'json' };
 import {
 	TEXTMODE_DOCUMENT_FORMAT,
 	TEXTMODE_DOCUMENT_FORMAT_VERSION,
 	TEXTMODE_OBJECT_ROWS_ENCODING,
 	isValidTextmodeDisplayName,
+	type TextmodeDocumentCellCollection,
+	type TextmodeDocumentColor,
+	type TextmodeDocumentMetadata,
+	type TextmodeDocumentGrid,
+	type TextmodeDocumentCell,
+	type TextmodeDocumentJSON,
+	type TextmodeDocumentLayer,
 } from '@textmode/document';
-import type { JSONCellData, JSONExportOptions, JSONGenerationOptions } from './types.js';
-import type {
-	TextmodeDocumentCellCollection,
-	TextmodeDocumentColor,
-	TextmodeDocumentMetadata,
-	TextmodeDocumentGrid,
-	TextmodeDocumentCell,
-	TextmodeDocumentJSON,
-	TextmodeDocumentLayer,
-} from '@textmode/document';
+import type { JSONCellData, JSONExportOptions, JSONGenerationOptions } from './types';
 
 /**
  * Main JSON exporter for the textmode.js library.
@@ -35,7 +33,7 @@ export class JSONExporter {
 	/**
 	 * Applies default values to JSON export options.
 	 *
-	 * @param options User-provided options
+	 * @param options - User-provided options
 	 * @returns Complete options with defaults applied
 	 */
 	private _applyDefaultOptions(options: JSONExportOptions): JSONGenerationOptions {
@@ -67,8 +65,8 @@ export class JSONExporter {
 	/**
 	 * Converts an RGBA color to the configured JSON representation.
 	 *
-	 * @param color Source color
-	 * @param colorMode Output color mode
+	 * @param color - Source color
+	 * @param colorMode - Output color mode
 	 * @returns JSON-ready color value
 	 */
 	private _formatColor(
@@ -88,10 +86,10 @@ export class JSONExporter {
 	/**
 	 * Creates the row-based cell encoding.
 	 *
-	 * @param cells Extracted cell data
-	 * @param cols Number of grid columns
-	 * @param rows Number of grid rows
-	 * @param colorMode Configured color mode
+	 * @param cells - Extracted cell data
+	 * @param cols - Number of grid columns
+	 * @param rows - Number of grid rows
+	 * @param colorMode - Configured color mode
 	 * @returns Readable row-based cell structure
 	 */
 	private _createObjectRowsCells(
@@ -170,8 +168,8 @@ export class JSONExporter {
 	/**
 	 * Generates structured JSON document data without serializing it.
 	 *
-	 * @param textmodifier The Textmodifier instance to extract data from
-	 * @param options Export options
+	 * @param textmodifier - The Textmodifier instance to extract data from
+	 * @param options - Export options
 	 * @returns Structured JSON document for the selected layer or layer stack
 	 */
 	public _generateJSONData(
@@ -208,8 +206,8 @@ export class JSONExporter {
 	/**
 	 * Generates the serialized JSON string for the selected layer or layer stack.
 	 *
-	 * @param textmodifier The Textmodifier instance to extract data from
-	 * @param options Export options
+	 * @param textmodifier - The Textmodifier instance to extract data from
+	 * @param options - Export options
 	 * @returns Serialized JSON string
 	 */
 	public _generateJSONString(
@@ -227,8 +225,8 @@ export class JSONExporter {
 	/**
 	 * Exports the generated JSON to a downloadable file.
 	 *
-	 * @param textmodifier The Textmodifier instance to extract data from
-	 * @param options Export options
+	 * @param textmodifier - The Textmodifier instance to extract data from
+	 * @param options - Export options
 	 */
 	public _saveJSON(textmodifier: Textmodifier, options: JSONExportOptions = {}): void {
 		const generationOptions = this._applyDefaultOptions(options);

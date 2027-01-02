@@ -1,6 +1,6 @@
-import type { TXTExportOptions, TXTGenerationOptions } from './types.js';
+import type { TXTExportOptions, TXTGenerationOptions } from './types';
 import type { Textmodifier } from 'textmode.js';
-import { DataExtractor, FileHandler, resolveGlyphByEncodedValue, resolveLayerExportTarget } from '../base/index.js';
+import { DataExtractor, FileHandler, resolveGlyphByEncodedValue, resolveLayerExportTarget } from '../base';
 
 /**
  * TXT exporter for the textmode.js library.
@@ -11,7 +11,7 @@ export class TXTExporter {
 	/**
 	 * Applies default values to TXT export options
 	 *
-	 * @param options User-provided options
+	 * @param options - User-provided options
 	 * @returns Complete options with defaults applied
 	 */
 	private _applyDefaultOptions(options: TXTExportOptions): TXTGenerationOptions {
@@ -26,8 +26,8 @@ export class TXTExporter {
 	/**
 	 * Generates TXT content from textmode rendering data
 	 *
-	 * @param textmodifier The Textmodifier instance to extract data from
-	 * @param options Export options with defaults applied
+	 * @param textmodifier - The Textmodifier instance to extract data from
+	 * @param options - Export options with defaults applied
 	 * @returns TXT content as string
 	 */
 	private _createTXTContent(textmodifier: Textmodifier, options: TXTGenerationOptions): string {
@@ -70,8 +70,8 @@ export class TXTExporter {
 	/**
 	 * Generates TXT content from textmode rendering data without saving to file
 	 *
-	 * @param textmodifier The Textmodifier instance to extract data from
-	 * @param options Export options
+	 * @param textmodifier - The Textmodifier instance to extract data from
+	 * @param options - Export options
 	 * @returns TXT content as string
 	 */
 	public _generateTXT(textmodifier: Textmodifier, options: TXTExportOptions = {}): string {
@@ -81,8 +81,8 @@ export class TXTExporter {
 	/**
 	 * Exports TXT content to a downloadable file
 	 *
-	 * @param textmodifier The Textmodifier instance to extract data from
-	 * @param options Export options
+	 * @param textmodifier - The Textmodifier instance to extract data from
+	 * @param options - Export options
 	 */
 	public _saveTXT(textmodifier: Textmodifier, options: TXTExportOptions = {}): void {
 		const generationOptions = this._applyDefaultOptions(options);

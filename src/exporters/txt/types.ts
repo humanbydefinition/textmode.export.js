@@ -1,11 +1,9 @@
-import type { LayerExportOptions } from '../base/index.js';
+import type { LayerExportOptions } from '../base';
 
 /**
  * Options for exporting the textmode content to TXT format.
  *
  * @category Layer data export
- *
- * @see {@link https://code.textmode.art/api/textmode.export.js/type-aliases/TXTExportOptions | TXTExportOptions API reference}
  */
 export type TXTExportOptions = LayerExportOptions & {
 	/**
@@ -44,4 +42,4 @@ export interface TXTGenerationOptions {
 /**
  * Re-export shared types from SVG module that are also used by TXT exporter
  */
-export type { FramebufferData } from '../svg/types.js';
+export type { FramebufferData } from '../svg/types';

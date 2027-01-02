@@ -1,4 +1,4 @@
-export { VideoExportError } from './errors.js';
+export { VideoExportError } from './errors';
 export type {
 	VideoBitrateMode,
 	VideoEncodingPlan,
@@ -15,4 +15,4 @@ export type {
 	VideoGenerationOptions,
 	VideoRecordingState,
 	VideoRenderFrameOptions,
-} from './types.js';
+} from './types';

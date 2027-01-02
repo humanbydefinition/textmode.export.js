@@ -1,11 +1,10 @@
-import type { LayerExportOptions } from '../base/index.js';
+import type { LayerExportOptions, PrepareExportFrame } from '../base';
 import type { TextmodeDocumentCellTransform, TextmodeDocumentRGBAColor } from '@textmode/document';
 
 /**
  * Layer selection for export; never serialized into the document.
  *
  * @category JSON document data
- * @see {@link https://code.textmode.art/api/textmode.export.js/type-aliases/JSONExportTarget | JSONExportTarget API reference}
  */
 export type JSONExportTarget = 'selected' | 'all';
 
@@ -14,7 +13,6 @@ export type JSONExportTarget = 'selected' | 'all';
  * RGBA channel objects.
  *
  * @category JSON document data
- * @see {@link https://code.textmode.art/api/textmode.export.js/type-aliases/JSONExportColorMode | JSONExportColorMode API reference}
  */
 export type JSONExportColorMode = 'hex' | 'rgba';
 
@@ -22,7 +20,6 @@ export type JSONExportColorMode = 'hex' | 'rgba';
  * Options for exporting textmode content to JSON.
  *
  * @category JSON document data
- * @see {@link https://code.textmode.art/api/textmode.export.js/type-aliases/JSONExportOptions | JSONExportOptions API reference}
  */
 export type JSONExportOptions = LayerExportOptions & {
 	/**
@@ -71,7 +68,6 @@ export interface JSONCellData {
  * Progress emitted by JSON frame-sequence capture.
  *
  * @category JSON frame-sequence export
- * @see {@link https://code.textmode.art/api/textmode.export.js/interfaces/JSONSequenceExportProgress | JSONSequenceExportProgress API reference}
  */
 export interface JSONSequenceExportProgress {
 	state: 'capturing' | 'finalizing' | 'completed' | 'error';
@@ -85,12 +81,11 @@ export interface JSONSequenceExportProgress {
  * Options for deterministic, fixed-rate JSON sequence capture.
  *
  * @category JSON frame-sequence export
- * @see {@link https://code.textmode.art/api/textmode.export.js/type-aliases/JSONSequenceExportOptions | JSONSequenceExportOptions API reference}
  */
 export type JSONSequenceExportOptions = JSONExportOptions & {
 	frameCount?: number;
 	frameRate?: number;
-	prepareFrame?: import('../base/index.js').PrepareExportFrame;
+	prepareFrame?: PrepareExportFrame;
 	signal?: AbortSignal;
 	onProgress?: (progress: JSONSequenceExportProgress) => void;
 };
@@ -99,7 +94,6 @@ export type JSONSequenceExportOptions = JSONExportOptions & {
  * Machine-readable JSON sequence failure.
  *
  * @category JSON frame-sequence export
- * @see {@link https://code.textmode.art/api/textmode.export.js/type-aliases/JSONSequenceExportErrorCode | JSONSequenceExportErrorCode API reference}
  */
 export type JSONSequenceExportErrorCode =
 	| 'JSON_SEQUENCE_INVALID_OPTIONS'

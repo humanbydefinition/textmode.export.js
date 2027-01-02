@@ -1,11 +1,10 @@
-import type { TXTExportOptions } from '../../exporters/txt/index.js';
-import { overlayClasses } from '../utils/classes.js';
-import { CheckboxInput } from '../components/inputs/CheckboxInput.js';
-import { TextInput } from '../components/inputs/TextInput.js';
-import { Field } from '../components/base/Field.js';
-import { LayerTargetSelect } from '../components/inputs/LayerTargetSelect.js';
-import type { BladeConfig } from './Blade.js';
-import { Blade } from './Blade.js';
+import type { TXTExportOptions } from '../../exporters/txt';
+import { overlayClasses } from '../utils/classes';
+import { CheckboxInput } from '../components/inputs/CheckboxInput';
+import { TextInput } from '../components/inputs/TextInput';
+import { Field } from '../components/base/Field';
+import { LayerTargetSelect } from '../components/inputs/LayerTargetSelect';
+import { Blade, type BladeConfig } from './Blade';
 
 export class TextBlade extends Blade<TXTExportOptions> {
 	private readonly layerTarget?: LayerTargetSelect;
@@ -37,7 +36,7 @@ export class TextBlade extends Blade<TXTExportOptions> {
 		}
 	}
 
-	render(): HTMLElement {
+	public render(): HTMLElement {
 		const container = document.createElement('div');
 		container.classList.add(overlayClasses.stack);
 
@@ -55,7 +54,7 @@ export class TextBlade extends Blade<TXTExportOptions> {
 		return container;
 	}
 
-	getOptions(): TXTExportOptions {
+	public getOptions(): TXTExportOptions {
 		const defaults = this._config.defaultOptions;
 		const value = this.emptyCharacter.value || defaults.emptyCharacter;
 		return {
@@ -65,21 +64,21 @@ export class TextBlade extends Blade<TXTExportOptions> {
 		};
 	}
 
-	setDefaults(values: Partial<TXTExportOptions>): void {
+	public setDefaults(values: Partial<TXTExportOptions>): void {
 		Object.assign(this._config.defaultOptions, values);
 		this.reset();
 	}
 
-	reset(): void {
+	public reset(): void {
 		this.applyDefaults();
 	}
 
-	validate(): boolean {
+	public validate(): boolean {
 		const value = this.emptyCharacter.value;
 		return value.length <= 1;
 	}
 
-	refreshLayerTargets(): void {
+	public refreshLayerTargets(): void {
 		this.layerTarget?.refresh();
 	}
 

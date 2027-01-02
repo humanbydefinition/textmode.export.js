@@ -1,4 +1,4 @@
-import type { ExportDefaults } from '../types.js';
+import type { ExportDefaults } from '../types';
 
 export const CURATED_DEFAULTS: Readonly<ExportDefaults> = Object.freeze({
 	format: 'txt',

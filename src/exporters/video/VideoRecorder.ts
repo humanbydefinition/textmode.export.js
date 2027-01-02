@@ -10,11 +10,11 @@ import {
 	type StreamTargetChunk,
 	type VideoCodec as MediabunnyVideoCodec,
 } from 'mediabunny';
-import { frameTiming } from '../base/index.js';
-import { VideoExportError, createAbortError, normalizeVideoExportError } from './errors.js';
-import { createVideoEncodingPlan } from './VideoEncodingPolicy.js';
-import type { VideoEncodingPlan, VideoExportProgress, VideoFrameDriverLike, VideoGenerationOptions } from './types.js';
-import { withAbortableTimeout } from './withAbortableTimeout.js';
+import { frameTiming } from '../base';
+import { VideoExportError, createAbortError, normalizeVideoExportError } from './errors';
+import { createVideoEncodingPlan } from './VideoEncodingPolicy';
+import type { VideoEncodingPlan, VideoExportProgress, VideoFrameDriverLike, VideoGenerationOptions } from './types';
+import { withAbortableTimeout } from './withAbortableTimeout';
 
 const WEBM_CODEC_PREFERENCES: MediabunnyVideoCodec[] = ['vp9', 'vp8'];
 const MP4_CODEC_PREFERENCES: MediabunnyVideoCodec[] = ['avc'];
@@ -233,6 +233,7 @@ export class VideoRecorder {
 	}
 
 	private _log(options: VideoGenerationOptions, ...args: unknown[]): void {
+		// eslint-disable-next-line no-console -- Opt-in debug logging for video recording.
 		if (options.debugLogging) console.debug('[textmode-export]', ...args);
 	}
 }

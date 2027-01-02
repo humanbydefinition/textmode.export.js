@@ -2,9 +2,9 @@
 
 import { describe, expect, it } from 'vitest';
 import type { TextmodeLayer } from 'textmode.js';
-import { SVGBlade } from './SVGBlade.js';
-import type { LayerTargetProvider } from '../../exporters/base/index.js';
-import { createExportDefaults } from '../config/ExportDefaults.js';
+import { SVGBlade } from './SVGBlade';
+import type { LayerTargetProvider } from '../../exporters/base';
+import { createExportDefaults } from '../config/ExportDefaults';
 
 function layer(): TextmodeLayer {
 	return {} as TextmodeLayer;

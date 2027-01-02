@@ -1,10 +1,10 @@
-import type { ExportDefaults, ExportDefaultsPatch, ExportFormat } from '../types.js';
-import { createExportDefaults } from './ExportDefaults.js';
+import type { ExportDefaults, ExportDefaultsPatch, ExportFormat } from '../types';
+import { createExportDefaults } from './ExportDefaults';
 
 export type ExportDefaultsResetTarget = ExportFormat | 'format';
 
 function replaceObject<TValue extends object>(target: TValue, source: TValue): void {
-	for (const key of Object.keys(target) as Array<keyof TValue>) {
+	for (const key of Object.keys(target) as (keyof TValue)[]) {
 		delete target[key];
 	}
 	Object.assign(target, source);
@@ -29,19 +29,15 @@ export class DefaultsStore {
 		this._defaults = createExportDefaults();
 	}
 
-	get current(): Readonly<ExportDefaults> {
-		return this.snapshot();
-	}
-
-	snapshot(): ExportDefaults {
+	public snapshot(): ExportDefaults {
 		return cloneDefaults(this._defaults);
 	}
 
-	get<TFormat extends ExportFormat>(format: TFormat): ExportDefaults[TFormat] {
+	public get<TFormat extends ExportFormat>(format: TFormat): ExportDefaults[TFormat] {
 		return this._defaults[format];
 	}
 
-	merge(patch: ExportDefaultsPatch): void {
+	public merge(patch: ExportDefaultsPatch): void {
 		const { target: svgTarget, ...svgOptions } = patch.svg ?? {};
 		if (svgTarget !== undefined && svgTarget !== 'selected' && svgTarget !== 'all') {
 			throw new TypeError("[textmode-export] SVG target must be 'selected' or 'all'.");
@@ -56,7 +52,7 @@ export class DefaultsStore {
 		if (patch.video) Object.assign(this._defaults.video, patch.video);
 	}
 
-	reset(target?: ExportDefaultsResetTarget): void {
+	public reset(target?: ExportDefaultsResetTarget): void {
 		const curated = createExportDefaults();
 		if (!target) {
 			this._defaults.format = curated.format;
@@ -91,5 +87,9 @@ export class DefaultsStore {
 				replaceObject(this._defaults.video, curated.video);
 				break;
 		}
+	}
+
+	public get current(): Readonly<ExportDefaults> {
+		return this.snapshot();
 	}
 }

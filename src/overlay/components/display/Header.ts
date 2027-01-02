@@ -1,5 +1,5 @@
-import { Component } from '../base/Component.js';
-import { overlayClasses } from '../../utils/classes.js';
+import { Component } from '../base/Component';
+import { overlayClasses } from '../../utils/classes';
 
 type IconPath = Record<string, string>;
 
@@ -7,14 +7,7 @@ export class Header extends Component<void> {
 	private static readonly _iconNamespace = 'http://www.w3.org/2000/svg';
 	private _dragHandle?: HTMLButtonElement;
 
-	get dragHandleElement(): HTMLButtonElement {
-		if (!this._dragHandle) {
-			throw new Error('Header drag handle is not mounted yet');
-		}
-		return this._dragHandle;
-	}
-
-	render(): HTMLElement {
+	public render(): HTMLElement {
 		this._dragHandle = undefined;
 		const container = document.createElement('div');
 		container.classList.add(overlayClasses.stack, overlayClasses.stackDense, overlayClasses.header);
@@ -54,24 +47,7 @@ export class Header extends Component<void> {
 			]
 		);
 
-		const supportLink = this._createLink(
-			'https://code.textmode.art/docs/support',
-			'Support textmode.export.js',
-			overlayClasses.supportIcon,
-			[
-				{ d: 'M0 0h24v24H0z', fill: 'none', stroke: 'none' },
-				{
-					d: 'M3 14c.83 .642 2.077 1.017 3.5 1c1.423 .017 2.67 -.358 3.5 -1c.83 -.642 2.077 -1.017 3.5 -1c1.423 -.017 2.67 .358 3.5 1',
-				},
-				{ d: 'M8 3a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2' },
-				{ d: 'M12 3a2.4 2.4 0 0 0 -1 2a2.4 2.4 0 0 0 1 2' },
-				{ d: 'M3 10h14v5a6 6 0 0 1 -6 6h-2a6 6 0 0 1 -6 -6v-5z' },
-				{ d: 'M16.746 16.726a3 3 0 1 0 .252 -5.555' },
-			]
-		);
-
 		links.appendChild(githubLink);
-		links.appendChild(supportLink);
 
 		identity.appendChild(dragHandle);
 		identity.appendChild(title);
@@ -102,7 +78,7 @@ export class Header extends Component<void> {
 		link.href = href;
 		link.target = '_blank';
 		link.rel = 'noopener noreferrer';
-		link.classList.add(overlayClasses.supportLink);
+		link.classList.add(overlayClasses.headerLink);
 		link.setAttribute('aria-label', ariaLabel);
 		link.appendChild(this._createIcon(iconClass, paths));
 		return link;
@@ -130,5 +106,12 @@ export class Header extends Component<void> {
 		}
 
 		return svg;
+	}
+
+	public get dragHandleElement(): HTMLButtonElement {
+		if (!this._dragHandle) {
+			throw new Error('Header drag handle is not mounted yet');
+		}
+		return this._dragHandle;
 	}
 }

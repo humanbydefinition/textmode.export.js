@@ -1,5 +1,5 @@
-import { Component } from '../base/Component.js';
-import { overlayClasses } from '../../utils/classes.js';
+import { Component } from '../base/Component';
+import { overlayClasses } from '../../utils/classes';
 
 export interface SelectOption<TValue extends string = string> {
 	value: TValue;
@@ -24,7 +24,7 @@ export class SelectInput<TValue extends string = string> extends Component<Selec
 		this.props = props;
 	}
 
-	render(): HTMLElement {
+	public render(): HTMLElement {
 		this.select = document.createElement('select');
 		this.select.classList.add(overlayClasses.input);
 		if (this.props.id) {
@@ -33,21 +33,6 @@ export class SelectInput<TValue extends string = string> extends Component<Selec
 		this.populateOptions();
 		this.select.addEventListener('change', this.handleChange);
 		return this.select;
-	}
-
-	get selectElement(): HTMLSelectElement {
-		return this.select;
-	}
-
-	get value(): TValue {
-		return this.select.value as TValue;
-	}
-
-	set value(next: TValue) {
-		if (this.select) {
-			this.select.value = next;
-		}
-		this.props.defaultValue = next;
 	}
 
 	protected override _onUnmount(): void {
@@ -62,7 +47,7 @@ export class SelectInput<TValue extends string = string> extends Component<Selec
 		}
 	}
 
-	override update(partial: Partial<SelectInputProps<TValue>>): void {
+	public override update(partial: Partial<SelectInputProps<TValue>>): void {
 		this.props = { ...this.props, ...partial };
 		if (!this.select) {
 			return;
@@ -92,5 +77,20 @@ export class SelectInput<TValue extends string = string> extends Component<Selec
 		if (this.props.defaultValue) {
 			this.select.value = this.props.defaultValue;
 		}
+	}
+
+	public get selectElement(): HTMLSelectElement {
+		return this.select;
+	}
+
+	public get value(): TValue {
+		return this.select.value as TValue;
+	}
+
+	public set value(next: TValue) {
+		if (this.select) {
+			this.select.value = next;
+		}
+		this.props.defaultValue = next;
 	}
 }

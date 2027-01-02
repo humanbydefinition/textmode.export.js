@@ -1,25 +1,23 @@
 import type { Textmodifier } from 'textmode.js';
-import type { TextmodeExportAPI } from '../../types.js';
-import type { ExportDefaults, ExportDefaultsPatch, ExportFormat, ExportOptionsMap } from '../types.js';
-import { overlayClasses } from '../utils/classes.js';
-import { Header } from '../components/display/Header.js';
-import { Field } from '../components/base/Field.js';
-import { SelectInput } from '../components/inputs/SelectInput.js';
-import { Button } from '../components/actions/Button.js';
-import { EventBus } from './EventBus.js';
-import { StateManager } from './StateManager.js';
-import type { OverlayEvents } from '../models/OverlayEvents.js';
-import type { OverlayState } from '../models/OverlayState.js';
-import { createInitialOverlayState } from '../models/OverlayState.js';
-import type { FormatDefinition } from '../models/FormatDefinition.js';
-import { ClipboardService } from '../services/ClipboardService.js';
-import { ExportService } from '../services/ExportService.js';
-import { PositionService, type OverlayPosition } from '../services/PositionService.js';
-import type { Blade } from '../blades/index.js';
-import { isRecordingBlade } from '../blades/index.js';
-import type { GIFExportProgress } from '../../exporters/gif/index.js';
-import type { VideoExportProgress } from '../../exporters/video/index.js';
-import { DefaultsStore } from '../config/DefaultsStore.js';
+import type { TextmodeExportAPI } from '../../types';
+import type { ExportDefaults, ExportDefaultsPatch, ExportFormat, ExportOptionsMap } from '../types';
+import { overlayClasses } from '../utils/classes';
+import { Header } from '../components/display/Header';
+import { Field } from '../components/base/Field';
+import { SelectInput } from '../components/inputs/SelectInput';
+import { Button } from '../components/actions/Button';
+import { EventBus } from './EventBus';
+import { StateManager } from './StateManager';
+import type { OverlayEvents } from '../models/OverlayEvents';
+import { createInitialOverlayState, type OverlayState } from '../models/OverlayState';
+import type { FormatDefinition } from '../models/FormatDefinition';
+import { ClipboardService } from '../services/ClipboardService';
+import { ExportService } from '../services/ExportService';
+import { PositionService, type OverlayPosition } from '../services/PositionService';
+import { isRecordingBlade, type Blade } from '../blades';
+import type { GIFExportProgress } from '../../exporters/gif';
+import type { VideoExportProgress } from '../../exporters/video';
+import type { DefaultsStore } from '../config/DefaultsStore';
 import overlayStyles from '../style.css?inline';
 
 const COPY_BUTTON_LABEL = 'copy to clipboard';
@@ -48,9 +46,9 @@ export class OverlayController {
 	private readonly _events: EventBus<OverlayEvents>;
 	private readonly _exportService: ExportService;
 	private readonly _clipboardService: ClipboardService;
-	private readonly _definitions: ReadonlyArray<FormatDefinition>;
+	private readonly _definitions: readonly FormatDefinition[];
 	private readonly _formats = new Map<ExportFormat, FormatContext>();
-	private readonly _eventUnsubscribers: Array<() => void> = [];
+	private readonly _eventUnsubscribers: (() => void)[] = [];
 
 	private _shadowHost!: HTMLDivElement;
 	private _shadowRoot!: ShadowRoot;
@@ -66,6 +64,7 @@ export class OverlayController {
 		id: 'textmode-export-format',
 		options: [],
 	});
+
 	private _exportButton = new Button({ label: 'download file', fullWidth: true, variant: 'primary' });
 	private _copyButton = new Button({ label: COPY_BUTTON_LABEL, fullWidth: true, variant: 'primary' });
 
@@ -80,12 +79,14 @@ export class OverlayController {
 
 	private readonly _handleExportClickSafe = () => {
 		this._handleExportClick().catch((error) => {
+			// eslint-disable-next-line no-console -- Surface unhandled async overlay export failures.
 			console.error('[textmode-export] Export failed', error);
 		});
 	};
 
 	private readonly _handleCopyClickSafe = () => {
 		this._handleCopyClick().catch((error) => {
+			// eslint-disable-next-line no-console -- Surface unhandled async overlay copy failures.
 			console.error('[textmode-export] Copy failed', error);
 		});
 	};
@@ -94,7 +95,7 @@ export class OverlayController {
 		textmodifier: Textmodifier,
 		exportAPI: TextmodeExportAPI,
 		defaultsStore: DefaultsStore,
-		definitions: ReadonlyArray<FormatDefinition>
+		definitions: readonly FormatDefinition[]
 	) {
 		this._textmodifier = textmodifier;
 		this._defaultsStore = defaultsStore;
@@ -173,7 +174,7 @@ export class OverlayController {
 	 * visible blade is updated immediately; other formats pick up
 	 * the new defaults when the user switches to them.
 	 */
-	setDefaults(patch: ExportDefaultsPatch): void {
+	public setDefaults(patch: ExportDefaultsPatch): void {
 		if (patch.format) {
 			this._assertKnownFormat(patch.format);
 		}
@@ -187,14 +188,14 @@ export class OverlayController {
 	/**
 	 * Read the current effective defaults for every format.
 	 */
-	getDefaults(): Readonly<ExportDefaults> {
+	public getDefaults(): Readonly<ExportDefaults> {
 		return this._defaultsStore.current;
 	}
 
 	/**
 	 * Restore one or all formats to the library's curated defaults.
 	 */
-	resetDefaults(target?: keyof ExportDefaults): void {
+	public resetDefaults(target?: keyof ExportDefaults): void {
 		this._defaultsStore.reset(target);
 		if (target === 'format') {
 			this._handleFormatChange(this._defaultsStore.current.format);
@@ -236,7 +237,7 @@ export class OverlayController {
 
 	// ---- Private helpers -------------------------------------------------------
 
-	private _resetAffectedBlades(formats?: ReadonlyArray<ExportFormat>): void {
+	private _resetAffectedBlades(formats?: readonly ExportFormat[]): void {
 		const affected = new Set<ExportFormat>(formats ?? this._formats.keys());
 		for (const [format, context] of this._formats) {
 			if (!affected.has(format)) {
@@ -265,7 +266,7 @@ export class OverlayController {
 
 	private _resolveInitialFormat(
 		requestedFormat: ExportFormat,
-		definitions: ReadonlyArray<FormatDefinition>
+		definitions: readonly FormatDefinition[]
 	): ExportFormat {
 		return definitions.some((definition) => definition.format === requestedFormat)
 			? requestedFormat
@@ -455,6 +456,7 @@ export class OverlayController {
 		const svgRequest = format === 'svg' ? this._beginSVGAction() : undefined;
 
 		if (!this._currentBlade.blade.validate()) {
+			// eslint-disable-next-line no-console -- Report invalid overlay export options.
 			console.warn('[textmode-export] Export options failed validation');
 			if (format === 'svg') {
 				this._setSVGStatus(
@@ -540,6 +542,7 @@ export class OverlayController {
 			if (this._copyRequest === request) this._copyButton.setLabel('copied!');
 		} catch (error) {
 			if (this._copyRequest !== request) return;
+			// eslint-disable-next-line no-console -- Report clipboard copy failures from overlay UI.
 			console.error('[textmode-export] Failed to copy to clipboard', error);
 			this._copyButton.setLabel('copy failed!');
 			this._setSVGStatus(error, svgRequest);

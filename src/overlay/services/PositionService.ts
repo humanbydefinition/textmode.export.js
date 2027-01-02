@@ -1,6 +1,6 @@
 import type { Textmodifier } from 'textmode.js';
-import { overlayClasses } from '../utils/classes.js';
-import { OverlayPositionStorage } from './OverlayPositionStorage.js';
+import { overlayClasses } from '../utils/classes';
+import { OverlayPositionStorage } from './OverlayPositionStorage';
 
 const DEFAULT_OFFSET = 8;
 const VIEWPORT_PADDING = 8;
@@ -62,11 +62,11 @@ export class PositionService {
 		this.renderedOffset = { offsetX: this.position.offsetX, offsetY: this.position.offsetY };
 	}
 
-	getPosition(): Readonly<OverlayPosition> {
+	public getPosition(): Readonly<OverlayPosition> {
 		return Object.freeze({ ...this.position });
 	}
 
-	setPosition(position: Pick<OverlayPosition, 'offsetX' | 'offsetY'>, options: SetPositionOptions = {}): void {
+	public setPosition(position: Pick<OverlayPosition, 'offsetX' | 'offsetY'>, options: SetPositionOptions = {}): void {
 		if (!Number.isFinite(position.offsetX) || !Number.isFinite(position.offsetY)) {
 			return;
 		}
@@ -81,7 +81,7 @@ export class PositionService {
 		}
 	}
 
-	resetPosition(): void {
+	public resetPosition(): void {
 		this.position = {
 			mode: 'auto',
 			offsetX: DEFAULT_OFFSET,
@@ -91,14 +91,14 @@ export class PositionService {
 		this.scheduleUpdate();
 	}
 
-	scheduleUpdate(): void {
+	public scheduleUpdate(): void {
 		if (this.animationFrameId !== null) {
 			cancelAnimationFrame(this.animationFrameId);
 		}
 		this.animationFrameId = requestAnimationFrame(() => this.update());
 	}
 
-	bind(): void {
+	public bind(): void {
 		if (this.bound) {
 			return;
 		}
@@ -108,7 +108,7 @@ export class PositionService {
 		this.handleUpdate();
 	}
 
-	attachDragHandle(handle: HTMLElement): void {
+	public attachDragHandle(handle: HTMLElement): void {
 		if (this.dragHandle === handle) {
 			return;
 		}
@@ -257,7 +257,7 @@ export class PositionService {
 		return Math.min(Math.max(value, min), max);
 	}
 
-	dispose(): void {
+	public dispose(): void {
 		if (this.animationFrameId !== null) {
 			cancelAnimationFrame(this.animationFrameId);
 			this.animationFrameId = null;

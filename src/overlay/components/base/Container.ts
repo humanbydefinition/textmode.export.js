@@ -1,5 +1,5 @@
-import { overlayClasses } from '../../utils/classes.js';
-import { Component } from './Component.js';
+import { overlayClasses } from '../../utils/classes';
+import { Component } from './Component';
 
 export type ContainerVariant = 'stack' | 'stackDense' | 'stackCompact' | 'row' | 'section';
 
@@ -13,7 +13,7 @@ export class Container extends Component<void> {
 		this.additionalClasses = additionalClasses;
 	}
 
-	render(): HTMLElement {
+	public render(): HTMLElement {
 		const element = document.createElement('div');
 		const classes = [
 			this.variant === 'stack' ? overlayClasses.stack : undefined,

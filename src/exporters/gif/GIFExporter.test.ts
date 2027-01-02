@@ -15,7 +15,7 @@ const { render } = vi.hoisted(() => ({
 
 vi.mock('../base/frame-sequence/FrameSequenceDriver', () => ({
 	FrameSequenceDriver: class {
-		readonly canvas = {
+		public readonly canvas = {
 			width: 1,
 			height: 1,
 			getContext: () => ({
@@ -23,11 +23,11 @@ vi.mock('../base/frame-sequence/FrameSequenceDriver', () => ({
 			}),
 		};
 
-		_render = render;
+		public _render = render;
 	},
 }));
 
-import { GIFExporter } from './GIFExporter.js';
+import { GIFExporter } from './GIFExporter';
 
 describe('GIFExporter', () => {
 	beforeEach(() => {

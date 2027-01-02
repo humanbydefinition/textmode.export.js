@@ -2,11 +2,10 @@
 
 import type { Textmodifier } from 'textmode.js';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { FileHandler } from '../base/index.js';
-import type { PostDrawSubscription } from '../base/index.js';
-import { VideoExporter } from './VideoExporter.js';
-import { VideoRecorder } from './VideoRecorder.js';
-import type { VideoGenerationOptions } from './types.js';
+import { FileHandler, type PostDrawSubscription } from '../base';
+import { VideoExporter } from './VideoExporter';
+import { VideoRecorder } from './VideoRecorder';
+import type { VideoGenerationOptions } from './types';
 
 function createTextmodifier(): Textmodifier {
 	const canvas = document.createElement('canvas');
@@ -30,7 +29,7 @@ describe('VideoExporter', () => {
 	let getContextSpy: { mockRestore(): void };
 	let downloadSpy: ReturnType<typeof vi.spyOn>;
 	let recordSpy: {
-		mock: { calls: Array<[VideoGenerationOptions, unknown?, unknown?, unknown?]> };
+		mock: { calls: [VideoGenerationOptions, unknown?, unknown?, unknown?][] };
 		mockRestore(): void;
 	};
 

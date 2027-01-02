@@ -1,5 +1,5 @@
-import type { ExportFormat, ExportOptionsMap } from '../types.js';
-import type { Blade } from '../blades/index.js';
+import type { ExportFormat, ExportOptionsMap } from '../types';
+import type { Blade } from '../blades';
 
 export interface FormatDefinition<TFormat extends ExportFormat = ExportFormat> {
 	readonly format: TFormat;

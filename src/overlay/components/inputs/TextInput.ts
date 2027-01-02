@@ -1,5 +1,5 @@
-import { Component } from '../base/Component.js';
-import { overlayClasses } from '../../utils/classes.js';
+import { Component } from '../base/Component';
+import { overlayClasses } from '../../utils/classes';
 
 export interface TextInputProps {
 	id?: string;
@@ -19,7 +19,7 @@ export class TextInput extends Component<TextInputProps> {
 		this.props = props;
 	}
 
-	render(): HTMLElement {
+	public render(): HTMLElement {
 		this.input = document.createElement('input');
 		this.input.type = 'text';
 		this.input.classList.add(overlayClasses.input);
@@ -34,18 +34,6 @@ export class TextInput extends Component<TextInputProps> {
 		}
 		this.input.addEventListener('input', this.handleInput);
 		return this.input;
-	}
-
-	get inputElement(): HTMLInputElement {
-		return this.input;
-	}
-
-	get value(): string {
-		return this.input.value;
-	}
-
-	set value(next: string) {
-		this.input.value = next;
 	}
 
 	protected override _onUnmount(): void {
@@ -63,5 +51,17 @@ export class TextInput extends Component<TextInputProps> {
 		if (props.defaultValue !== undefined) {
 			this.input.value = props.defaultValue;
 		}
+	}
+
+	public get inputElement(): HTMLInputElement {
+		return this.input;
+	}
+
+	public get value(): string {
+		return this.input.value;
+	}
+
+	public set value(next: string) {
+		this.input.value = next;
 	}
 }

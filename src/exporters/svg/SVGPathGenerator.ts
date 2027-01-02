@@ -1,4 +1,4 @@
-import type { GlyphPath } from './types.js';
+import type { GlyphPath } from './types';
 import type { TextmodeFont } from 'textmode.js';
 
 /**
@@ -48,11 +48,11 @@ export class SVGPathGenerator {
 	/**
 	 * Creates a path object for a glyph
 	 *
-	 * @param fontData Font data object
-	 * @param glyphData Glyph data from font
-	 * @param x X position
-	 * @param y Y position
-	 * @param fontSize Font size
+	 * @param fontData - Font data object
+	 * @param glyphData - Glyph data from font
+	 * @param x - X position
+	 * @param y - Y position
+	 * @param fontSize - Font size
 	 * @returns Path object with bounding box and SVG methods
 	 */
 	private _createGlyphPath(
@@ -82,10 +82,10 @@ export class SVGPathGenerator {
 	/**
 	 * Converts glyph data to SVG path string
 	 *
-	 * @param glyphData Glyph data from font
-	 * @param x X position
-	 * @param y Y position
-	 * @param scale Scale factor
+	 * @param glyphData - Glyph data from font
+	 * @param x - X position
+	 * @param y - Y position
+	 * @param scale - Scale factor
 	 * @returns SVG path data string
 	 */
 	private _glyphToSVGPath(glyphData: GlyphData, x: number, y: number, scale: number): string {
@@ -150,14 +150,14 @@ export class SVGPathGenerator {
 	 * Uses the same baseline math as the canvas texture atlas renderer
 	 * (TextureAtlas._renderCharacters) for consistent vertical placement.
 	 *
-	 * @param _character The character to render
-	 * @param font The font data
-	 * @param cellX Cell X position
-	 * @param cellY Cell Y position
-	 * @param cellWidth Cell width
-	 * @param _cellHeight Cell height
-	 * @param fontSize Font size
-	 * @param glyphData Character glyph data
+	 * @param _character - The character to render
+	 * @param font - The font data
+	 * @param cellX - Cell X position
+	 * @param cellY - Cell Y position
+	 * @param cellWidth - Cell width
+	 * @param _cellHeight - Cell height
+	 * @param fontSize - Font size
+	 * @param glyphData - Character glyph data
 	 * @returns SVG path data string or null if generation fails
 	 */
 	public _generatePositionedCharacterPath(

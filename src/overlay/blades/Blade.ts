@@ -1,6 +1,6 @@
-import type { ExportFormat } from '../types.js';
-import { Component } from '../components/base/Component.js';
-import type { LayerTargetProvider } from '../../exporters/base/index.js';
+import type { ExportFormat } from '../types';
+import { Component } from '../components/base/Component';
+import type { LayerTargetProvider } from '../../exporters/base';
 
 interface ManagedComponent {
 	unmount(): void;
@@ -24,7 +24,7 @@ export interface BladeConfig<TOptions> {
 }
 
 export abstract class Blade<TOptions> extends Component<void> {
-	readonly capabilities: BladeCapabilities;
+	public readonly capabilities: BladeCapabilities;
 	protected _config: BladeConfig<TOptions>;
 	private readonly _managedComponents = new Set<ManagedComponent>();
 
@@ -39,10 +39,10 @@ export abstract class Blade<TOptions> extends Component<void> {
 		};
 	}
 
-	abstract getOptions(): TOptions;
-	abstract reset(): void;
-	abstract validate(): boolean;
-	abstract setDefaults(values: Partial<TOptions>): void;
+	public abstract getOptions(): TOptions;
+	public abstract reset(): void;
+	public abstract validate(): boolean;
+	public abstract setDefaults(values: Partial<TOptions>): void;
 
 	protected _manageComponent<TComponent extends ManagedComponent>(component: TComponent): TComponent {
 		this._managedComponents.add(component);

@@ -1,20 +1,20 @@
-import type { ImageExportOptions } from '../exporters/image/index.js';
-import type { TXTExportOptions } from '../exporters/txt/index.js';
-import type { SVGExportOptions } from '../exporters/svg/index.js';
-import type { GIFExportOptions } from '../exporters/gif/index.js';
-import type { VideoExportOptions } from '../exporters/video/index.js';
-import type { JSONExportOptions } from '../exporters/json/index.js';
+import type { ImageExportOptions } from '../exporters/image';
+import type { TXTExportOptions } from '../exporters/txt';
+import type { SVGExportOptions } from '../exporters/svg';
+import type { GIFExportOptions } from '../exporters/gif';
+import type { VideoExportOptions } from '../exporters/video';
+import type { JSONExportOptions } from '../exporters/json';
 
 export type ExportFormat = 'txt' | 'json' | 'image' | 'gif' | 'video' | 'svg';
 
-export type ExportOptionsMap = {
+export interface ExportOptionsMap {
 	txt: TXTExportOptions;
 	json: JSONExportOptions;
 	image: ImageExportOptions;
 	gif: GIFExportOptions;
 	video: VideoExportOptions;
 	svg: SVGExportOptions;
-};
+}
 
 export type TXTOverlayDefaults = Pick<TXTExportOptions, 'preserveTrailingSpaces' | 'emptyCharacter'>;
 export type JSONOverlayDefaults = Pick<JSONExportOptions, 'target' | 'pretty' | 'includeMetadata' | 'colorMode'>;
@@ -36,7 +36,7 @@ export type VideoOverlayDefaults = Pick<
  * that the overlay exposes as inputs.  These are the values applied when the
  * overlay first mounts and after a {@link OverlayController.resetDefaults}.
  */
-export type ExportDefaults = {
+export interface ExportDefaults {
 	format: ExportFormat;
 	txt: TXTOverlayDefaults;
 	json: JSONOverlayDefaults;
@@ -44,7 +44,7 @@ export type ExportDefaults = {
 	svg: SVGOverlayDefaults;
 	gif: GIFOverlayDefaults;
 	video: VideoOverlayDefaults;
-};
+}
 
 /**
  * Partial patch accepted by {@link OverlayController.setDefaults}.
